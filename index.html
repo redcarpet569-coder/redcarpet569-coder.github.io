@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>레드카펫 안내 홈페이지</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="레드카펫 안내 홈페이지">
+<meta property="og:description" content="부동산 현장 안내 · 생활안전 · 테크앤머니">
+<meta property="og:url" content="https://redcarpet569-coder.github.io/">
+<meta property="og:image" content="https://redcarpet569-coder.github.io/daebang-hero.png">
+<meta name="description" content="부동산 현장 안내 · 생활안전 · 테크앤머니">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131924'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='700' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --icon: #1E293B;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --icon: #E2E8F0;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hero {
+  background-color: #131924;
+  background-image: linear-gradient(135deg, #131924 0%, #1E293B 60%, #0F172A 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 24px 20px 20px;
+  overflow: hidden;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hero-pic {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: rgb(255 255 255 / .78);
+}
+.hero-desc {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgb(255 255 255 / .92);
+}
+.hero-actions {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.btn:active { transform: scale(.97); }
+.btn-white {
+  background: #FFFFFF;
+  color: #111214;
+}
+.btn-glass {
+  background: rgb(255 255 255 / .16);
+  color: #FFFFFF;
+}
+.btn-key {
+  background: var(--key);
+  color: var(--on-key);
+  width: 100%;
+}
+.btn-soft {
+  background: var(--fill);
+  color: var(--text);
+  width: 100%;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: var(--card);
+  padding: 6px;
+  border-radius: 16px;
+}
+.tab {
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 150ms ease-out;
+}
+.tab:active { transform: scale(.97); }
+.tab.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.panel { display: none; flex-direction: column; gap: 12px; }
+.panel.active { display: flex; }
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px;
+}
+.card-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.card-pic {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  object-fit: contain;
+  color: var(--icon);
+}
+.glyph {
+  width: 20px;
+  height: 20px;
+}
+.card-title-wrap { flex: 1; min-width: 0; }
+.card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.card-meta {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--faint);
+  flex-shrink: 0;
+}
+.card-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.photo-strip {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.photo-thumb {
+  width: 112px;
+  height: 84px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--fill);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  overflow: hidden;
+  transition: transform 120ms ease-out;
+}
+.photo-thumb:active { transform: scale(.96); }
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.banner-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--fill);
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.banner-btn:active { transform: scale(.985); }
+.banner-btn img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.item-showcase {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+.item-photo-btn {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / .06);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.item-photo-btn:active { transform: scale(.96); }
+.item-photo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  background: var(--fill);
+  color: var(--text);
+  border: none;
+  border-radius: 999px;
+  padding: 0 13px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.pill-btn:active { transform: scale(.96); }
+.pill-btn svg {
+  width: 14px;
+  height: 14px;
+  color: var(--quiet);
+}
+.card-foot {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+}
+.price {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 8px;
+  letter-spacing: -0.01em;
+}
+.notice {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--quiet);
+  padding: 4px 6px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.list-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--fill);
+  color: var(--text);
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 14.5px;
+  line-height: 1.5;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 120ms ease-out;
+}
+.list-btn:active { transform: scale(.98); }
+.list-btn strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 15px;
+}
+
+.sheet-bg {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / .45);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+}
+.sheet-bg.open { display: flex; }
+.sheet {
+  width: 100%;
+  max-width: 640px;
+  background: var(--card);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / .18);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.sheet-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.sheet-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.sheet-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--quiet);
+}
+.sheet-close {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 999px;
+  border: none;
+  background: var(--fill);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sheet-photos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.sheet-photos img {
+  width: 100%;
+  border-radius: 14px;
+  display: block;
+  cursor: pointer;
+}
+.sheet-body {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  white-space: pre-line;
+}
+.sheet-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zoom-bg {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / .92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 80;
+  padding: 16px;
+}
+.zoom-bg.open { display: flex; }
+.zoom-bg img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 10px;
+  object-fit: contain;
+}
+.zoom-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: none;
+  background: rgb(255 255 255 / .18);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <svg class="hero-pic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4.5" y="6.5" width="26" height="18" rx="3.5"/>
+        <path d="M9.5 12.5h12M9.5 17h8"/>
+        <rect x="17" y="23" width="26.5" height="18.5" rx="3.5"/>
+        <circle cx="25" cy="29.8" r="2.3"/>
+        <path d="M21.4 37c.9-2.1 2.9-3.2 3.6-3.2s2.7 1.1 3.6 3.2M33 29.5h6M33 34.5h6"/>
+      </svg>
+      <div>
+        <h1>레드카펫</h1>
+        <p class="hero-sub">부동산 현장 안내 · 생활안전 · 테크앤머니</p>
+      </div>
+    </div>
+    <p class="hero-desc">현장에서 직접 보고 확인한 이야기만 정직하게 정리해 나눕니다. 궁금한 항목이나 사진을 누르면 크게 볼 수 있어요.</p>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="https://open.kakao.com/o/s3XfPB1i">카카오톡 문의</a>
+      <a class="btn btn-glass" href="https://m.blog.naver.com/redcarpet1_">블로그 바로가기</a>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="안내 메뉴">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="estate">부동산 현장</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="items">추천 상품</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="safety">안전·보험</button>
+  </nav>
+
+  <section class="panel active" id="panel-estate">
+    <article class="card">
+      <button class="card-link" data-detail="sillim">
+        <div class="card-head">
+          <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.8 11 4l8 6.8"/>
+          <path d="M5 9.6V19a1 1 0 0 0 1 1h5"/>
+          <circle cx="16" cy="16.2" r="3.3"/>
+          <path d="m18.4 18.6 2.1 2.1"/>
+        </svg>
+          <div class="card-title-wrap">
+            <h2 class="card-title">서울 관악구 신림동 · 신림뉴타운</h2>
+            <p class="card-meta">도림천 남측 · 신림5구역 맞은편</p>
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </div>
+        <p class="card-body">신림뉴타운 약 7천 세대 조성 계획과 2호선·신림선·서부선 등 교통 호재가 한꺼번에 진행되는 서울 서남권 핵심 현장입니다.</p>
+      </button>
+      <div class="photo-strip">
+        <button class="photo-thumb" data-zoom="sillim-news.jpg"><img src="sillim-news.jpg" alt="신림동 호재 안내"></button>
+        <button class="photo-thumb" data-zoom="sillim-reason.jpg"><img src="sillim-reason.jpg" alt="신림동 투자 포인트"></button>
+      </div>
+      <div class="pill-row">
+        <button class="pill-btn" data-detail="sillim-news">신림동 호재 요약 <svg aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+        <button class="pill-btn" data-detail="sillim-reason">현장 입지·계약 안내 <svg aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">신림동 자료 문의하기</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <button class="card-link" data-detail="daebang">
+        <div class="card-head">
+          <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h7A1.5 1.5 0 0 1 14 6.5V21"/>
+          <path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/>
+          <path d="M2.5 21h19"/>
+          <path d="M7.5 9h3M7.5 12.5h3M7.5 16h3M16.5 14h1M16.5 17.5h1"/>
+        </svg>
+          <div class="card-title-wrap">
+            <h2 class="card-title">서울 대방역세권 · 노량진뉴타운</h2>
+            <p class="card-meta">여의도 한 정거장 · 핵심 도심 현장</p>
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </div>
+        <p class="card-body">1호선과 신림선이 만나는 대방역 일대와 약 9천 세대 규모 노량진뉴타운의 최신 흐름을 현장에서 살피고 있습니다.</p>
+      </button>
+      <button class="banner-btn" data-zoom="daebang-hero.png"><img src="daebang-hero.png" alt="대방역세권 여의도 인접 도심 풍경"></button>
+      <div class="pill-row">
+        <button class="pill-btn" data-detail="daebang-station">여의도 한 정거장 <svg aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+        <button class="pill-btn" data-detail="noryangjin">노량진 1·4구역 <svg aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+        <button class="pill-btn" data-detail="analysis">권리분석 자료 <svg aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">현장 자료 문의하기</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <button class="card-link" data-detail="gogi">
+        <div class="card-head">
+          <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11 12 3.5 21 11"/>
+          <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/>
+          <path d="M9.5 21v-5.5h5V21"/>
+        </svg>
+          <div class="card-title-wrap">
+            <h2 class="card-title">용인 고기동 · 남판교 생활권</h2>
+            <p class="card-meta">판교 인접 · 자연과 주거 개발 호재</p>
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </div>
+        <p class="card-body">남판교와 맞닿은 용인 수지구 고기동 일대 개발 흐름과 최근 분양을 앞둔 '남판교 더힐' 892세대 소식을 정리해 드립니다.</p>
+      </button>
+      <button class="banner-btn" data-zoom="gogidong-hero.png"><img src="gogidong-hero.png" alt="용인 고기동 남판교 숲세권 주거지 풍경"></button>
+      <div class="pill-row">
+        <button class="pill-btn" data-detail="gogi-pangyo">남판교 인접 입지 <svg aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+        <button class="pill-btn" data-detail="gogi-thehill">남판교 더힐 소식 <svg aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">자세히 물어보기</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <button class="card-link" data-detail="chungung">
+        <div class="card-head">
+          <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s6.5-5.4 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.6 12 21 12 21Z"/>
+          <circle cx="12" cy="10.5" r="2.3"/>
+        </svg>
+          <div class="card-title-wrap">
+            <h2 class="card-title">하남 교산 · 춘궁동 토지</h2>
+            <p class="card-meta">마감 직전 소량 남음 · 2026 교통망 개선도</p>
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </div>
+        <p class="card-body">3기 신도시 교산지구 바로 옆 춘궁동 토지는 대부분 주인을 찾고 아주 적은 자리만 남아 있습니다.</p>
+      </button>
+      <div class="photo-strip">
+        <button class="photo-thumb" data-zoom="hanam-map.jpg"><img src="hanam-map.jpg" alt="하남시 교산지구 도로망 개선도"></button>
+        <button class="photo-thumb" data-zoom="hanam-view.jpg"><img src="hanam-view.jpg" alt="하남 춘궁동 현장 전경"></button>
+        <button class="photo-thumb" data-zoom="hanam-welcome.jpg"><img src="hanam-welcome.jpg" alt="하남시 안내 표지"></button>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-soft" href="https://m.blog.naver.com/redcarpet1_/224521260219">블로그 글 읽기</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel" id="panel-items">
+    <article class="card">
+      <div class="card-head">
+        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="9" width="14" height="10.5" rx="2.5"/>
+          <path d="M7 9V7.2A1.2 1.2 0 0 1 8.2 6h7.6A1.2 1.2 0 0 1 17 7.2V9"/>
+          <path d="M5 12.5h14M10.5 15.5h3"/>
+        </svg>
+        <div class="card-title-wrap">
+          <h2 class="card-title">홀드랩 써마3 + 리프팅 젤 세트</h2>
+          <p class="card-meta">화이트 · 1세트 · 브랜드 공식 판매 · 무료배송</p>
+        </div>
+      </div>
+      <div class="item-showcase">
+        <button class="item-photo-btn" data-zoom="item-holdlab.jpg"><img src="item-holdlab.jpg" alt="홀드랩 써마3 리프팅 젤 세트"></button>
+        <div class="item-info">
+          <p class="card-body">집에서도 편하게 얼굴 탄력과 윤곽 관리를 할 수 있는 리프팅 기기와 전용 젤 세트입니다. 단품보다 1만 원만 더하면 전용 젤까지 함께 받는 구성이에요.</p>
+          <div class="price">129,000원</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-key" href="https://link.coupang.com/a/jCbmnxaFzM">상품 보러가기</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22v-5"/>
+          <path d="M9 8V2"/>
+          <path d="M15 8V2"/>
+          <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>
+        </svg>
+        <div class="card-title-wrap">
+          <h2 class="card-title">현대일렉트릭 국산 과부하차단 멀티탭</h2>
+          <p class="card-meta">개별 스위치 · 3구 · 1.5미터</p>
+        </div>
+      </div>
+      <div class="item-showcase">
+        <button class="item-photo-btn" data-zoom="item-multitap.jpg"><img src="item-multitap.jpg" alt="현대일렉트릭 과부하차단 멀티탭"></button>
+        <div class="item-info">
+          <p class="card-body">겨울철 전열기구 과부하를 막기 위해 꼭 확인해야 할 차단 기능과 개별 스위치를 갖춘 기본형 국산 제품입니다.</p>
+          <div class="price">13,200원</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-key" href="https://link.coupang.com/a/jBxHq7vtuu">상품 보러가기</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8.5" y="8.5" width="7" height="12.5" rx="2"/>
+          <path d="M10.5 8.5V6.5h3v2"/>
+          <path d="M15.5 5.5 18 4.5"/>
+          <path d="M13.5 6.5c2.5 0 4.5 1.6 5 4"/>
+          <path d="M6 12.5h2.5"/>
+          <path d="M14 12h1.6M14 15h1.6"/>
+        </svg>
+        <div class="card-title-wrap">
+          <h2 class="card-title">아이로드 자동차겸용 분말 소화기</h2>
+          <p class="card-meta">1.5킬로그램 · 5인승 이상 의무 비치</p>
+        </div>
+      </div>
+      <div class="item-showcase">
+        <button class="item-photo-btn" data-zoom="item-extinguisher.jpg"><img src="item-extinguisher.jpg" alt="아이로드 자동차겸용 분말 소화기"></button>
+        <div class="item-info">
+          <p class="card-body">작년 12월부터 5인승 이상 승용차도 차량용 소화기가 의무화되었습니다. 운전석 가까이 두기 좋은 규격 제품입니다.</p>
+          <div class="price">23,500원</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-key" href="https://link.coupang.com/a/jzMoY0Cn2B">상품 보러가기</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="10.5" width="10" height="10.5" rx="2.5"/>
+          <path d="M9.5 13.5v3.5"/>
+          <path d="M12 3.5c-1.2 1.6-1.8 2.6-1.8 3.4a1.8 1.8 0 0 0 3.6 0c0-.8-.6-1.8-1.8-3.4Z"/>
+          <path d="M12 17.5h1"/>
+        </svg>
+        <div class="card-title-wrap">
+          <h2 class="card-title">듀플렉스 3.5리터 초음파 가습기</h2>
+          <p class="card-meta">위에서 물 붓는 방식 · 넉넉한 용량</p>
+        </div>
+      </div>
+      <div class="item-showcase">
+        <button class="item-photo-btn" data-zoom="item-humidifier.jpg"><img src="item-humidifier.jpg" alt="듀플렉스 3.5리터 초음파 가습기"></button>
+        <div class="item-info">
+          <p class="card-body">건조한 사무실 책상이나 안방에 두고 쓰기 편한 대용량 가습기입니다.</p>
+          <div class="price">23,800원</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-key" href="https://naver.me/FIcB21LJ">상품 보러가기</a>
+      </div>
+    </article>
+
+    <p class="notice">위 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받으며, 네이버 링크는 네이버 쇼핑 커넥트 활동의 일환으로 판매 발생 시 수수료를 제공받습니다.</p>
+  </section>
+
+  <section class="panel" id="panel-safety">
+    <article class="card">
+      <div class="card-head">
+        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6.2L12 3.5Z"/>
+          <path d="m8.8 12 2.2 2.2 4.2-4.4"/>
+        </svg>
+        <div class="card-title-wrap">
+          <h2 class="card-title">겨울철 집과 이웃을 지키는 상식</h2>
+          <p class="card-meta">항목을 누르면 자세한 안내가 열립니다</p>
+        </div>
+      </div>
+      <button class="banner-btn" data-zoom="safety-hero.png"><img src="safety-hero.png" alt="겨울철 따뜻한 거실과 생활 안전"></button>
+      <div class="list">
+        <button class="list-btn" data-detail="safety-heater">
+          <div>
+            <strong>1. 전기히터는 벽 콘센트에 바로 꽂기</strong>
+            문어발 멀티탭 화재 예방법 보기
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </button>
+        <button class="list-btn" data-detail="safety-car">
+          <div>
+            <strong>2. 5인승 이상 승용차 소화기 의무</strong>
+            차량 화재 대비와 비치 기준 보기
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </button>
+        <button class="list-btn" data-detail="safety-liability">
+          <div>
+            <strong>3. 화재배상 vs 일상생활 배상 구분하기</strong>
+            우리 집 불이나 누수로 이웃집에 피해가 갔을 때
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </button>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">안전·보험 상식 물어보기</a>
+      </div>
+    </article>
+  </section>
+</div>
+
+<div class="sheet-bg" id="sheet-bg">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-top">
+      <div>
+        <h3 class="sheet-title" id="sheet-title"></h3>
+        <p class="sheet-sub" id="sheet-sub"></p>
+      </div>
+      <button class="sheet-close" id="sheet-close" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-photos" id="sheet-photos"></div>
+    <div class="sheet-body" id="sheet-body"></div>
+    <div class="sheet-actions" id="sheet-actions"></div>
+  </div>
+</div>
+
+<div class="zoom-bg" id="zoom-bg">
+  <button class="zoom-close" id="zoom-close" aria-label="닫기">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+  </button>
+  <img id="zoom-img" src="" alt="">
+</div>
+
+<script>
+const DETAILS = {
+  sillim: {
+    title: '서울 관악구 신림동 · 신림뉴타운',
+    sub: '재개발과 교통 호재가 모이는 핵심 입지',
+    photos: ['sillim-news.jpg', 'sillim-reason.jpg'],
+    body: '신림뉴타운 약 7천 세대, 신림4구역(최고 32층·992세대), 신림5·8구역(총 6,230가구) 등 굵직한 재개발 사업과 2호선·신림선·난곡선·서부선 교통망이 함께 진행되고 있습니다.\n\n사진을 누르시면 크게 보실 수 있어요.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_',
+    blogLabel: '블로그에서 현장 소식 보기'
+  },
+  'sillim-news': {
+    title: '지금, 신림동이 뜨는 이유',
+    sub: '재개발 확정 · 트리플 환승 거점',
+    photos: ['sillim-news.jpg'],
+    body: '• 신림뉴타운 약 7,000세대 조성 계획 확정\n• 신림4구역 최고 32층·992세대 신속통합기획 확정\n• 신림5·8구역 총 6,230가구 정비구역 지정 완료\n• 2호선·신림선 운행 중 + 난곡선·서부선 재추진으로 교통망 강화',
+    blogUrl: null
+  },
+  'sillim-reason': {
+    title: '신림동 현장 입지 · 계약 안내',
+    sub: '도림천 남측 · 신림5구역 맞은편',
+    photos: ['sillim-reason.jpg'],
+    body: '• 도림천 바로 건너 신림5구역 맞은편 입지\n• 노후도 60% 이상으로 재개발 요건 충족\n• 상습침수구역 지정에 따른 재개발 방재·배수 개선 기대\n• 재개발 추진위원장과 직접 협의·계약 진행 가능',
+    blogUrl: null
+  },
+  daebang: {
+    title: '서울 대방역세권 · 노량진뉴타운',
+    sub: '핵심 도심 현장 안내',
+    body: '대방역은 여의도까지 한 정거장 거리라 직장인 수요가 꾸준한 곳입니다.\n\n주변 대방 공공주택지구와 노량진뉴타운 재개발이 맞물려 서남권 핵심 주거 벨트로 주목받고 있습니다.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_',
+    blogLabel: '대방·노량진 블로그 글 보기'
+  },
+  'daebang-station': {
+    title: '여의도 한 정거장, 대방역세권',
+    sub: '교통 입지 포인트',
+    body: '지하철 1호선과 신림선이 지나는 대방역은 여의도·용산·강남 접근성이 모두 뛰어납니다.\n\n앞으로 서부선 경전철까지 이어지면 서울 서남부에서 여의도와 신촌을 잇는 핵심 환승 거점으로 가치가 더 커질 전망입니다.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_',
+    blogLabel: '블로그에서 자세히 보기'
+  },
+  noryangjin: {
+    title: '노량진뉴타운 1·4구역 현황',
+    sub: '최근 사업 진행 소식',
+    body: '노량진뉴타운 전체 약 9천 세대 가운데 가장 규모가 큰 1구역(2,992세대)은 이주가 막바지 단계에 들어섰습니다.\n\n4구역은 동작구에서 착공신고필증을 받아 연말 조합 총회를 거쳐 착공 준비를 마쳤습니다.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_',
+    blogLabel: '최신 정리 글 보러가기'
+  },
+  analysis: {
+    title: '권리분석 · 현장 안내 자료',
+    sub: '1:1 맞춤 확인',
+    body: '공개된 기사만으로는 알기 어려운 실제 지분 구조, 입지 조건, 주의할 점은 직접 자료를 보며 설명해 드리고 있습니다.\n\n카카오톡으로 편하게 말씀 주시면 현장 자료를 챙겨 보내 드릴게요.',
+    blogUrl: null
+  },
+  gogi: {
+    title: '용인 고기동 · 남판교 생활권',
+    sub: '현장 특징 요약',
+    body: '용인시 수지구 고기동은 판교 테크노밸리와 가까우면서도 쾌적한 자연환경을 갖춘 곳입니다.\n\n최근 남판교 더힐 등 굵직한 주거 개발 소식이 이어지며 실거주와 투자 문의가 꾸준히 늘고 있습니다.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_',
+    blogLabel: '고기동 블로그 글 보기'
+  },
+  'gogi-pangyo': {
+    title: '남판교 인접 입지',
+    sub: '판교·분당 생활권 공유',
+    body: '서판교와 바로 맞닿아 있어 판교·분당의 생활 편의시설을 누리면서도 여유로운 주거 환경을 찾을 때 많이 검토하는 지역입니다.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_',
+    blogLabel: '블로그 글 보러가기'
+  },
+  'gogi-thehill': {
+    title: '남판교 더힐 분양 소식',
+    sub: '용인 고기동 892세대 규모',
+    body: '고기동 일대에 892세대 규모로 공급이 예고된 대형 주거 단지로, 주변 상권과 교통 여건에 대한 관심이 높습니다.\n\n세부 일정이 나오는 대로 블로그와 안내 페이지에 바로 반영해 드릴게요.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_',
+    blogLabel: '연말 현장 글 읽기'
+  },
+  chungung: {
+    title: '하남 교산 · 춘궁동 토지',
+    sub: '마감 직전 소량 남음 · 2026 교통 개선도',
+    photos: ['hanam-map.jpg', 'hanam-view.jpg', 'hanam-welcome.jpg'],
+    body: '3기 신도시 교산지구 바로 인접지인 춘궁동 현장입니다. 송파~하남 도시철도와 도로 확장 사업 등 광역교통망 호재가 집중된 곳으로, 현재 아주 적은 자리만 남아 있습니다.\n\n지도를 누르시면 크게 보실 수 있어요.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224521260219',
+    blogLabel: '춘궁동 안내 글 읽기'
+  },
+  'safety-heater': {
+    title: '전기히터 · 멀티탭 화재 예방법',
+    sub: '겨울철 생활 안전 수칙',
+    body: '전기히터나 온풍기처럼 열을 내는 가전은 전기를 많이 먹습니다. 반드시 벽면 콘센트에 단독으로 꽂아 쓰시고, 멀티탭을 쓰실 때는 과부하 차단 기능이 있는지 확인해 주세요.\n\n먼지가 쌓인 낡은 멀티탭은 1~2년마다 새것으로 바꿔 주는 것이 안전합니다.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224522910128',
+    blogLabel: '관련 블로그 글 읽기'
+  },
+  'safety-car': {
+    title: '5인승 이상 승용차 소화기 의무',
+    sub: '겨울철 차량 화재 대비',
+    body: '작년 12월부터 5인승 이상 모든 승용차에도 차량용 소화기 비치가 의무화되었습니다.\n\n트렁크 깊숙이 넣기보다 운전석이나 조수석 아래처럼 위급할 때 바로 꺼낼 수 있는 곳에 두셔야 제 역할을 합니다.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224521738493',
+    blogLabel: '차량 안전 글 읽기'
+  },
+  'safety-liability': {
+    title: '화재배상 vs 일상생활 배상',
+    sub: '이웃집 피해에 대비하는 상식',
+    body: '우리 집 전열기구 불이 옆집으로 번졌을 때는 일반 일상생활 배상책임이 아니라 주택화재배상책임이 적용되는 경우가 많습니다.\n\n아파트 단체보험에는 세대 내부 살림이나 옆집 배상이 빠진 경우가 많으니 미리 증권을 확인해 두시는 게 좋습니다.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224522910128',
+    blogLabel: '배상 책임 글 읽기'
+  }
+};
+
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.panel');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const id = tab.dataset.tab;
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on);
+    });
+    panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+  });
+});
+
+const sheetBg = document.getElementById('sheet-bg');
+const sheetTitle = document.getElementById('sheet-title');
+const sheetSub = document.getElementById('sheet-sub');
+const sheetPhotos = document.getElementById('sheet-photos');
+const sheetBody = document.getElementById('sheet-body');
+const sheetActions = document.getElementById('sheet-actions');
+
+const zoomBg = document.getElementById('zoom-bg');
+const zoomImg = document.getElementById('zoom-img');
+
+function openZoom(src) {
+  zoomImg.src = src;
+  zoomBg.classList.add('open');
+}
+
+document.querySelectorAll('[data-zoom]').forEach(el => {
+  el.addEventListener('click', () => openZoom(el.dataset.zoom));
+});
+
+document.getElementById('zoom-close').addEventListener('click', () => {
+  zoomBg.classList.remove('open');
+});
+zoomBg.addEventListener('click', e => {
+  if (e.target === zoomBg) zoomBg.classList.remove('open');
+});
+
+function openDetail(key) {
+  const item = DETAILS[key];
+  if (!item) return;
+  sheetTitle.textContent = item.title;
+  sheetSub.textContent = item.sub;
+  sheetPhotos.innerHTML = '';
+  if (item.photos && item.photos.length) {
+    item.photos.forEach(src => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = item.title;
+      img.addEventListener('click', () => openZoom(src));
+      sheetPhotos.appendChild(img);
+    });
+  }
+  sheetBody.textContent = item.body;
+  sheetActions.innerHTML = '';
+  if (item.blogUrl) {
+    const a = document.createElement('a');
+    a.className = 'btn btn-soft';
+    a.href = item.blogUrl;
+    a.textContent = item.blogLabel || '블로그에서 보기';
+    sheetActions.appendChild(a);
+  }
+  const kakao = document.createElement('a');
+  kakao.className = 'btn btn-key';
+  kakao.href = 'https://open.kakao.com/o/s3XfPB1i';
+  kakao.textContent = '카카오톡으로 바로 물어보기';
+  sheetActions.appendChild(kakao);
+  sheetBg.classList.add('open');
+}
+
+document.querySelectorAll('[data-detail]').forEach(el => {
+  el.addEventListener('click', () => openDetail(el.dataset.detail));
+});
+
+document.getElementById('sheet-close').addEventListener('click', () => {
+  sheetBg.classList.remove('open');
+});
+sheetBg.addEventListener('click', e => {
+  if (e.target === sheetBg) sheetBg.classList.remove('open');
+});
+</script>
+</body>
+</html>
