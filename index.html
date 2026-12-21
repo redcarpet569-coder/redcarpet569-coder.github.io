@@ -152,6 +152,22 @@ body {
   width: 100%;
 }
 .btn-soft:hover { filter: brightness(1.06); }
+.btn-video {
+  background: var(--card);
+  color: var(--key);
+  border: 1.5px solid var(--key);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  width: 100%;
+}
+.btn-video:hover { background: var(--fill); }
+.btn-video svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -934,7 +950,9 @@ const DETAILS = {
     photos: ['hanam-map.jpg', 'hanam-view.jpg', 'hanam-welcome.jpg'],
     body: '• 위치: 경기도 하남시 춘궁동\n• 지목·용도지역: 임야 · 자연녹지지역\n• 면적·가격: 약 500평 · 평당 295만 원\n• 교통: 5호선 하남시청역 운행 중, 3호선(송파하남선) 2032년 개통 목표 추진 중, 9호선 하남 연장과 광역급행철도(디·이·에프 노선) 검토\n• 주변 개발: 하남교산 3기 신도시(약 208만 평), 춘궁저수지 수변공원, 인공지능 혁신클러스터, 미사 일대 케이스타월드 추진 등\n\n교통과 개발 사업은 공식 발표와 추진 계획을 기준으로 정리한 것이며, 세부 일정과 내용은 바뀔 수 있습니다. 현재 남은 자리는 아주 적습니다.\n\n지도를 누르시면 크게 보실 수 있어요.',
     blogUrl: 'https://m.blog.naver.com/redcarpet1_/224521260219',
-    blogLabel: '춘궁동 안내 글 읽기'
+    blogLabel: '춘궁동 안내 글 읽기',
+    videoUrl: 'https://youtu.be/PMCWsvfxLDE',
+    videoLabel: '하남도시공사 공식 소개 영상 보기'
   },
   'safety-heater': {
     title: '전기히터 · 멀티탭 화재 예방법',
@@ -1036,6 +1054,16 @@ function openDetail(key) {
     a.href = item.blogUrl;
     a.textContent = item.blogLabel || '블로그에서 보기';
     sheetActions.appendChild(a);
+  }
+  if (item.videoUrl) {
+    const v = document.createElement('a');
+    v.className = 'btn btn-video';
+    v.href = item.videoUrl;
+    v.target = '_blank';
+    v.rel = 'noopener';
+    v.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+    v.appendChild(document.createTextNode(item.videoLabel || '공식 소개 영상 보기'));
+    sheetActions.appendChild(v);
   }
   const kakao = document.createElement('a');
   kakao.className = 'btn btn-key';
