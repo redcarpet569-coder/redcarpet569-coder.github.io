@@ -527,6 +527,24 @@ body {
 
   <section class="panel active" id="panel-estate">
     <article class="card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <h2 class="card-title">최근 부동산 소식</h2>
+          <p class="card-meta">새 소식이 올라오면 이곳에서 바로 안내해 드립니다</p>
+        </div>
+      </div>
+      <div class="list">
+        <button class="list-btn" data-detail="land-permit">
+          <div>
+            <strong>서울 전역·경기 12곳 토지거래허가구역 6개월 연장</strong>
+            2027년 1월 1일~6월 30일 재지정 · 실거주 의무 등 핵심 정리
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </button>
+      </div>
+    </article>
+
+    <article class="card">
       <button class="card-link" data-detail="sillim">
         <div class="card-head">
           <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -776,6 +794,13 @@ body {
           </div>
           <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </button>
+        <button class="list-btn" data-detail="safety-ice">
+          <div>
+            <strong>4. 겨울철 도로 살얼음, 맑은 날 더 위험합니다</strong>
+            빙판길 대처와 자동차보험·운전자보험 상식 보기
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </button>
       </div>
       <div class="card-foot">
         <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">안전·보험 상식 물어보기</a>
@@ -810,6 +835,13 @@ body {
 
 <script>
 const DETAILS = {
+  'land-permit': {
+    title: '서울 전역·경기 12곳 토지거래허가구역 6개월 연장',
+    sub: '2027년 1월 1일~6월 30일 재지정 · 연말 거래 전에 챙길 것들',
+    body: '• 국토교통부 12월 18일 발표: 서울 25개 자치구 전역과 경기 12개 지역이 2027년 1월 1일부터 6월 30일까지 6개월 연장·재지정\n• 경기 12곳: 과천·광명·성남 분당·수정·중원, 수원 영통·장안·팔달, 안양 동안, 용인 수지, 의왕, 하남\n• 투기과열지구·조정대상지역은 현행 유지, 화성 동탄구·용인 기흥구·구리시는 2027년 12월 31일까지 유지\n• 허가 대상: 아파트, 같은 단지에 아파트가 있는 연립·다세대 / 대지지분이 주거 6제곱미터(상업·공업 15, 녹지 20)를 넘으면 대상\n• 계약 전에 매도인·매수인이 함께 구청에 신청해 허가를 받은 뒤 계약(원칙 15일 처리). 허가 없이 맺은 계약은 효력 없음\n• 실거주 의무: 허가일부터 4개월 안에 취득·등기·입주, 취득일부터 2년 직접 거주. 기존 주택은 허가일부터 6개월 기준 처리계획 제출\n• 허가 없이 계약하면 2년 이하 징역 또는 토지가격 30퍼센트 이하 벌금, 목적 외 이용 시 취득가액의 10퍼센트 범위 이행강제금\n\n개별 주소가 어느 구역에 들어가는지는 토지이음이나 서울부동산정보광장에서, 허가 가능 여부는 관할 구청에서 확인하시는 것이 가장 정확합니다.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224524768769',
+    blogLabel: '토지거래허가구역 글 보기'
+  },
   sillim: {
     title: '서울 관악구 신림동 · 신림뉴타운',
     sub: '재개발과 교통 호재가 모이는 핵심 입지',
@@ -909,6 +941,13 @@ const DETAILS = {
     body: '우리 집 전열기구 불이 옆집으로 번졌을 때는 일반 일상생활 배상책임이 아니라 주택화재배상책임이 적용되는 경우가 많습니다.\n\n아파트 단체보험에는 세대 내부 살림이나 옆집 배상이 빠진 경우가 많으니 미리 증권을 확인해 두시는 게 좋습니다.',
     blogUrl: 'https://m.blog.naver.com/redcarpet1_/224522910128',
     blogLabel: '배상 책임 글 읽기'
+  },
+  'safety-ice': {
+    title: '겨울철 도로 살얼음, 맑은 날 더 위험한 빙판길',
+    sub: '빙판길 대처와 자동차보험·운전자보험 상식',
+    body: '• 최근 5년 도로 결빙 교통사고 4,620건, 사망 81명. 숨진 사람은 맑은 날이 41퍼센트로 가장 많았습니다.\n• 빙판길 제동거리는 시속 30킬로미터에서 마른 노면 1.5미터, 빙판 10.7미터로 약 7배 늘어납니다.\n• 결빙 구간에서는 제한속도의 절반으로 줄이고, 앞차와는 평소보다 두 배 이상 거리를 두며 급제동·급핸들 조작을 피합니다.\n• 혼자 미끄러진 단독 사고는 내 차 수리비(자기차량손해, 단독 사고 보장 특약 확인)와 내 몸(자기신체사고와 자동차상해 중 무엇을 가입했는지 확인)이 따로 처리됩니다.\n• 상대를 다치게 해 12대 중과실(중앙선 침범 등)에 해당하면 자동차보험과 별개로 운전자보험의 형사합의금·벌금 특약을 함께 확인해야 합니다.',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224523893462',
+    blogLabel: '빙판길·보험 글 읽기'
   }
 };
 
