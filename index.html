@@ -140,8 +140,10 @@ body {
   width: 100%;
 }
 .btn-soft {
-  background: var(--fill);
-  color: var(--text);
+  background: linear-gradient(135deg, #F0F7FF 0%, #DFEEFF 100%);
+  color: #15448F;
+  border: 1px solid #C8DFFF;
+  box-shadow: 0 2px 8px rgb(29 111 232 / .10);
   width: 100%;
 }
 .tabs {
@@ -637,11 +639,11 @@ body {
         </svg>
           <div class="card-title-wrap">
             <h2 class="card-title">하남 교산 · 춘궁동 토지</h2>
-            <p class="card-meta">마감 직전 소량 남음 · 2026 교통망 개선도</p>
+            <p class="card-meta">임야 · 자연녹지지역 · 약 500평 · 평당 295만 원</p>
           </div>
           <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </div>
-        <p class="card-body">3기 신도시 교산지구 바로 옆 춘궁동 토지는 대부분 주인을 찾고 아주 적은 자리만 남아 있습니다.</p>
+        <p class="card-body">3기 신도시 교산지구 바로 옆 춘궁동 임야 500평입니다. 5호선 하남시청역을 이용할 수 있고, 교산 신도시와 춘궁저수지 수변공원·인공지능 혁신클러스터·케이스타월드 등 개발 소식이 이어지는 자리입니다. 현재 남은 자리는 아주 적습니다.</p>
       </button>
       <div class="photo-strip">
         <button class="photo-thumb" data-zoom="hanam-map.jpg"><img src="hanam-map.jpg" alt="하남시 교산지구 도로망 개선도"></button>
@@ -801,6 +803,13 @@ body {
           </div>
           <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </button>
+        <button class="list-btn" data-detail="safety-fall">
+          <div>
+            <strong>5. 겨울철 빙판길 낙상, 손목·고관절 골절 예방</strong>
+            낙상 예방 수칙과 골절진단비·실손보험 상식 보기
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </button>
       </div>
       <div class="card-foot">
         <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">안전·보험 상식 물어보기</a>
@@ -915,9 +924,9 @@ const DETAILS = {
   },
   chungung: {
     title: '하남 교산 · 춘궁동 토지',
-    sub: '마감 직전 소량 남음 · 2026 교통 개선도',
+    sub: '경기도 하남시 춘궁동 · 임야 · 자연녹지지역',
     photos: ['hanam-map.jpg', 'hanam-view.jpg', 'hanam-welcome.jpg'],
-    body: '3기 신도시 교산지구 바로 인접지인 춘궁동 현장입니다. 송파~하남 도시철도와 도로 확장 사업 등 광역교통망 호재가 집중된 곳으로, 현재 아주 적은 자리만 남아 있습니다.\n\n지도를 누르시면 크게 보실 수 있어요.',
+    body: '• 위치: 경기도 하남시 춘궁동\n• 지목·용도지역: 임야 · 자연녹지지역\n• 면적·가격: 약 500평 · 평당 295만 원\n• 교통: 5호선 하남시청역 운행 중, 3호선(송파하남선) 2032년 개통 목표 추진 중, 9호선 하남 연장과 광역급행철도(디·이·에프 노선) 검토\n• 주변 개발: 하남교산 3기 신도시(약 208만 평), 춘궁저수지 수변공원, 인공지능 혁신클러스터, 미사 일대 케이스타월드 추진 등\n\n교통과 개발 사업은 공식 발표와 추진 계획을 기준으로 정리한 것이며, 세부 일정과 내용은 바뀔 수 있습니다. 현재 남은 자리는 아주 적습니다.\n\n지도를 누르시면 크게 보실 수 있어요.',
     blogUrl: 'https://m.blog.naver.com/redcarpet1_/224521260219',
     blogLabel: '춘궁동 안내 글 읽기'
   },
@@ -948,6 +957,13 @@ const DETAILS = {
     body: '• 최근 5년 도로 결빙 교통사고 4,620건, 사망 81명. 숨진 사람은 맑은 날이 41퍼센트로 가장 많았습니다.\n• 빙판길 제동거리는 시속 30킬로미터에서 마른 노면 1.5미터, 빙판 10.7미터로 약 7배 늘어납니다.\n• 결빙 구간에서는 제한속도의 절반으로 줄이고, 앞차와는 평소보다 두 배 이상 거리를 두며 급제동·급핸들 조작을 피합니다.\n• 혼자 미끄러진 단독 사고는 내 차 수리비(자기차량손해, 단독 사고 보장 특약 확인)와 내 몸(자기신체사고와 자동차상해 중 무엇을 가입했는지 확인)이 따로 처리됩니다.\n• 상대를 다치게 해 12대 중과실(중앙선 침범 등)에 해당하면 자동차보험과 별개로 운전자보험의 형사합의금·벌금 특약을 함께 확인해야 합니다.',
     blogUrl: 'https://m.blog.naver.com/redcarpet1_/224523893462',
     blogLabel: '빙판길·보험 글 읽기'
+  },
+  'safety-fall': {
+    title: '겨울철 빙판길 낙상, 손목·고관절 골절 예방',
+    sub: '낙상 예방 수칙과 골절진단비·실손보험 상식',
+    body: '• 2024년 응급실 낙상 환자 약 2만 6천 명, 70세 이상이 35.3퍼센트. 낙상 장소는 인도·도로·공원 43.2퍼센트, 화장실·욕실 18.9퍼센트\n• 겨울철 낙상 입원율 51.7퍼센트로 다른 계절보다 높고, 65세 이상 겨울 낙상 입원환자의 고관절 골절 평균 입원일수는 25일\n• 빙판길에서는 보폭을 10~20퍼센트 줄이고, 장갑을 끼어 손을 주머니 밖에 두며, 계단과 건물 입구에서는 난간·바닥을 확인\n• 넘어질 때 손으로 짚으면 몸무게의 약 3배 충격을 완화. 통증이 심하거나 고관절·머리·목이 의심되면 움직이지 말고 119\n• 골절진단비는 골절 진단이 확정되면 정액으로 지급(계약마다 별도, 깁스·수술 여부보다 진단 확정이 기준). 깁스치료비는 통깁스만 인정하는 약관이 많아 처치명 확인\n• 실손의료비 자기부담금: 4세대 급여 20퍼센트·비급여 30퍼센트, 5세대는 비급여를 중증(30퍼센트)과 비중증(50퍼센트)으로 구분. 여러 개 가입 시 비례 분담',
+    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224525221708',
+    blogLabel: '낙상·보험 글 읽기'
   }
 };
 
