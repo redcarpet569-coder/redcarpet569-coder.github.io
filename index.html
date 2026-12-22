@@ -558,6 +558,13 @@ body {
         </div>
       </div>
       <div class="list">
+        <button class="list-btn" data-detail="asan-fez">
+          <div>
+            <strong>충남 천안·아산·서산·당진 8.36㎢, 12년 만에 경제자유구역 지정</strong>
+            2026년 12월 21일 의결 · 아산 인주지구 차세대 디스플레이 거점 등 4개 지구
+          </div>
+          <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </button>
         <button class="list-btn" data-detail="land-permit">
           <div>
             <strong>서울 전역·경기 12곳 토지거래허가구역 6개월 연장</strong>
@@ -866,6 +873,13 @@ body {
 
 <script>
 const DETAILS = {
+  'asan-fez': {
+    title: '충남 천안·아산·서산·당진 8.36㎢, 12년 만에 경제자유구역 지정',
+    sub: '2026년 12월 21일 제150차 경제자유구역위원회 의결 · 충남도 전망 기준',
+    body: '• 2026년 12월 21일 산업통상부 장관 주재로 열린 제150차 경제자유구역위원회에서 충남경제자유구역 지정안이 원안 의결됐습니다.\n• 2014년 황해경제자유구역 해제 이후 12년 만이고, 비수도권 단일 시·도 지정 가운데 가장 큰 8.36제곱킬로미터 규모입니다.\n• 4개 지구는 동천안(반도체), 아산 인주(첨단소재·부품산업과 연계한 차세대 디스플레이), 당진 송산(수소), 서산 지곡(이차전지)이며 서로 연계해 조성할 계획입니다.\n• 충남도 전망 기준 생산유발 32조 2천억 원, 취업유발 9만 7천 명 규모입니다(전망치).\n• 산업통상부는 2027년 상반기 지정 고시, 하반기 충남경제자유구역청 개청 절차를 이어간다고 밝혔습니다.\n\n지구별 개발계획과 사업시행자 확보 등은 앞으로 정해질 사항이어서, 확정된 내용은 정부·충남도 발표로 확인하시는 것이 정확합니다.',
+    newsUrl: 'https://www.yna.co.kr/view/AKR20261221133200063',
+    newsLabel: '연합뉴스 원문 기사 보기'
+  },
   'land-permit': {
     title: '서울 전역·경기 12곳 토지거래허가구역 6개월 연장',
     sub: '2027년 1월 1일~6월 30일 재지정 · 연말 거래 전에 챙길 것들',
@@ -1054,6 +1068,15 @@ function openDetail(key) {
     a.href = item.blogUrl;
     a.textContent = item.blogLabel || '블로그에서 보기';
     sheetActions.appendChild(a);
+  }
+  if (item.newsUrl) {
+    const n = document.createElement('a');
+    n.className = 'btn btn-soft';
+    n.href = item.newsUrl;
+    n.target = '_blank';
+    n.rel = 'noopener';
+    n.textContent = item.newsLabel || '원문 기사 보기';
+    sheetActions.appendChild(n);
   }
   if (item.videoUrl) {
     const v = document.createElement('a');
