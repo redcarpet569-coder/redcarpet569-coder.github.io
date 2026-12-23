@@ -428,6 +428,15 @@ body {
 }
 .card-news .list-btn strong { color: #1E293B; }
 .card-news .list-btn .chevron { color: #C22A5D; }
+.card-partner {
+  background: linear-gradient(180deg, var(--card) 0%, rgb(29 111 232 / .06) 100%);
+  border: 1.5px solid rgb(29 111 232 / .22);
+  box-shadow: 0 8px 20px rgb(29 111 232 / .10);
+}
+.card-partner .card-pic { color: var(--key); }
+@media (prefers-color-scheme: dark) {
+  .card-partner { border-color: rgb(96 165 250 / .28); }
+}
 
 .sheet-bg {
   position: fixed;
@@ -881,6 +890,23 @@ body {
   </section>
 
   <section class="panel" id="panel-safety">
+    <article class="card card-partner">
+      <div class="card-head">
+        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6.2L12 3.5Z"/>
+          <path d="m8.8 12 2.2 2.2 4.2-4.4"/>
+        </svg>
+        <div class="card-title-wrap">
+          <h2 class="card-title">메리츠화재 파트너스</h2>
+          <p class="card-meta">레드카펫 · 정식 설계사</p>
+        </div>
+      </div>
+      <p class="card-body">화재·운전자·실손보험 등 생활 속 보험 상담을 도와드립니다. 가입하신 보험의 궁금한 점이 있으셔도 편하게 물어보세요.</p>
+      <div class="card-foot">
+        <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">카카오톡으로 보험 상담하기</a>
+      </div>
+    </article>
+
     <article class="card">
       <div class="card-head">
         <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -944,8 +970,9 @@ body {
           <svg class="chevron" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </button>
       </div>
-      <div class="card-foot">
+      <div class="card-foot" style="flex-direction:column">
         <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">안전·보험 상식 물어보기</a>
+        <p class="notice" style="text-align:center;padding:2px 0 0">보험 상담 · 메리츠화재 파트너스 레드카펫</p>
       </div>
     </article>
   </section>
