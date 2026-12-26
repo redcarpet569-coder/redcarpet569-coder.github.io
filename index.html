@@ -173,21 +173,24 @@ body {
 }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
   background: var(--card);
-  padding: 6px;
+  padding: 5px;
   border-radius: 16px;
 }
 .tab {
   min-height: 44px;
+  padding: 0 2px;
   border: none;
   border-radius: 12px;
   background: transparent;
   color: var(--quiet);
   font-family: inherit;
-  font-size: 15px;
+  font-size: clamp(12px, 3.5vw, 15px);
   font-weight: 600;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
   cursor: pointer;
   transition: transform 120ms ease-out, background 150ms ease-out;
 }
@@ -438,6 +441,120 @@ body {
   .card-partner { border-color: rgb(96 165 250 / .28); }
 }
 
+.store-head {
+  background: linear-gradient(135deg, #2E86F5 0%, #1D6FE8 55%, #1560D6 100%);
+  border: 1px solid rgb(255 255 255 / .28);
+  box-shadow: 0 10px 26px rgb(29 111 232 / .28), 0 2px 8px rgb(29 111 232 / .18);
+  color: #FFFFFF;
+}
+.store-head .card-title { color: #FFFFFF; text-shadow: 0 1px 2px rgb(6 35 100 / .32); }
+.store-head .card-meta { color: rgb(255 255 255 / .94); text-shadow: 0 1px 2px rgb(6 35 100 / .28); }
+.store-head .card-body { color: #FFFFFF; font-size: 14.5px; text-shadow: 0 1px 2px rgb(6 35 100 / .28); }
+.store-head .card-pic { color: #FFFFFF; }
+.store-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-btn {
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgb(29 111 232 / .32);
+  background: var(--card);
+  color: var(--key);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 150ms ease-out;
+}
+.filter-btn:active { transform: scale(.96); }
+.filter-btn.active {
+  background: var(--key);
+  border-color: var(--key);
+  color: var(--on-key);
+}
+@media (prefers-color-scheme: dark) {
+  .filter-btn { border-color: rgb(96 165 250 / .38); }
+}
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 560px) {
+  .store-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.store-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 10px 12px;
+  border-radius: 18px;
+  min-width: 0;
+}
+.store-card[hidden] { display: none; }
+.store-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / .06);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.store-photo:active { transform: scale(.97); }
+.store-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.store-name {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.store-line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+.store-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+.store-price {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.store-was {
+  font-size: 12px;
+  color: var(--faint);
+  text-decoration: line-through;
+}
+.store-go {
+  min-height: 44px;
+  padding: 0 6px;
+  border-radius: 12px;
+  font-size: 13.5px;
+}
+
 .sheet-bg {
   position: fixed;
   inset: 0;
@@ -581,6 +698,7 @@ body {
     <button class="tab active" role="tab" aria-selected="true" data-tab="estate">부동산 현장</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="items">추천 상품</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="safety">안전·보험</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="store">내 스토어</button>
   </nav>
 
   <section class="panel active" id="panel-estate">
@@ -921,32 +1039,16 @@ body {
       </div>
     </article>
 
-    <article class="card">
+        <article class="card">
       <div class="card-head">
-        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4.5 7h15"/>
-          <path d="M9.5 7V5.3A1.3 1.3 0 0 1 10.8 4h2.4a1.3 1.3 0 0 1 1.3 1.3V7"/>
-          <path d="M6.5 7l.9 12.1a1.8 1.8 0 0 0 1.8 1.6h5.6a1.8 1.8 0 0 0 1.8-1.6L17.5 7"/>
-          <path d="M10 10.8v5.8M14 10.8v5.8"/>
-          <path d="M9.5 22.4h5"/>
-        </svg>
         <div class="card-title-wrap">
-          <h2 class="card-title">무소음 스텐페달휴지통 30리터</h2>
-          <p class="card-meta">실버 · 30리터 · 스테인리스 페달형 · 무료배송</p>
+          <h2 class="card-title">테크앤머니 내 스토어</h2>
+          <p class="card-meta">직접 고른 생활용품 10선</p>
         </div>
       </div>
-      <div class="item-showcase">
-        <button class="item-photo-btn" data-zoom="item-trashcan.jpg"><img src="item-trashcan.jpg" alt="무소음 스텐페달휴지통 30리터"></button>
-        <div class="item-info">
-          <p class="card-body">발로 밟아 여는 페달식에 뚜껑이 소리 없이 부드럽게 닫히는 무소음 구조라 손을 대지 않고 열고 닫을 수 있어요. 스테인리스 스틸에 지문이 잘 묻지 않는 코팅을 입혔고, 바깥통과 내부 통이 분리돼 봉투를 끼우기 편하며 안쪽 통만 빼서 씻을 수 있습니다. 바퀴는 달려 있지 않아요.</p>
-          <div class="price">59,800원</div>
-          <p class="card-meta">정상가 69,900원 · 12월 24일 기준</p>
-        </div>
-      </div>
-      <p class="card-meta" style="margin-top:10px">테크앤머니가 직접 운영하는 쿠팡 스토어에서 직접 판매하는 상품입니다.</p>
-      <div class="card-foot" style="flex-direction:column">
-        <a class="btn btn-key" href="https://www.coupang.com/vp/products/9745386754?itemId=29173609672&amp;vendorItemId=96517727262">스토어에서 보기</a>
-        <a class="btn btn-soft" href="https://m.blog.naver.com/redcarpet1_/224529451501">블로그 글 읽기</a>
+      <p class="card-body">테크앤머니가 직접 판매하는 생활용품 열 가지는 「내 스토어」 탭에 따로 모아 두었어요. 휴지통 30리터도 그곳에서 보실 수 있습니다.</p>
+      <div class="card-foot">
+        <button class="btn btn-key" data-goto="store">내 스토어 보러가기</button>
       </div>
     </article>
 
@@ -1055,6 +1157,134 @@ body {
     </article>
   </section>
 </div>
+
+  <section class="panel" id="panel-store">
+    <article class="card store-head">
+      <div class="card-head">
+        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/>
+          <path d="M9 8V6.4a3 3 0 0 1 6 0V8"/>
+        </svg>
+        <div class="card-title-wrap">
+          <h2 class="card-title">테크앤머니 스토어</h2>
+          <p class="card-meta">직접 선별한 생활용품 10선</p>
+        </div>
+      </div>
+      <p class="card-body">테크앤머니가 직접 골라 쿠팡에서 판매하는 생활용품 열 가지입니다. 모두 무료배송이고, 사진을 누르면 크게 볼 수 있어요. 가격은 12월 26일 오전 기준입니다.</p>
+    </article>
+
+    <div class="store-filter" role="group" aria-label="상품 분류">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">전체(10)</button>
+      <button class="filter-btn" data-filter="storage" aria-pressed="false">수납·선반(6)</button>
+      <button class="filter-btn" data-filter="kitchen" aria-pressed="false">주방·생활(4)</button>
+    </div>
+
+    <div class="store-grid" id="store-grid">
+    <article class="card store-card" data-cat="kitchen">
+      <button class="store-photo" data-zoom="item-trashcan.jpg" aria-label="무소음 스텐페달휴지통 30리터 사진 크게 보기"><img src="item-trashcan.jpg" alt="무소음 스텐페달휴지통 30리터"></button>
+      <h3 class="store-name">무소음 스텐페달휴지통 30리터</h3>
+      <p class="store-line">발로 밟아 열고 소리 없이 닫히는 스테인리스 30리터 휴지통</p>
+      <div class="store-price-row">
+        <span class="store-price">59,800원</span>
+        <span class="store-was">69,900원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9745386754?itemId=29173609672&amp;vendorItemId=96517727262">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <button class="store-photo" data-zoom="store-shelf.jpg" aria-label="5단 메탈 철제선반 사진 크게 보기"><img src="store-shelf.jpg" alt="5단 메탈 철제선반"></button>
+      <h3 class="store-name">5단 메탈 철제선반</h3>
+      <p class="store-line">좁은 자리도 위로 쌓아 쓰는 900×400×1800 철제 선반</p>
+      <div class="store-price-row">
+        <span class="store-price">64,690원</span>
+        <span class="store-was">79,000원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9762686280?itemId=29221498477&amp;vendorItemId=96517750131">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <button class="store-photo" data-zoom="store-grill.jpg" aria-label="자연석 돌 구이판 사진 크게 보기"><img src="store-grill.jpg" alt="자연석 돌 구이판"></button>
+      <h3 class="store-name">자연석 돌 구이판</h3>
+      <p class="store-line">가스불 위에서도 고르게 익는 두툼한 자연석 구이판</p>
+      <div class="store-price-row">
+        <span class="store-price">82,000원~</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884591096?itemId=29615542619&amp;vendorItemId=96517786404">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <button class="store-photo" data-zoom="store-cereal.jpg" aria-label="대용량 시리얼 디스펜서 사진 크게 보기"><img src="store-cereal.jpg" alt="대용량 시리얼 디스펜서"></button>
+      <h3 class="store-name">대용량 시리얼 디스펜서</h3>
+      <p class="store-line">눌러서 한 잔씩 덜어 먹는 유리 시리얼 통, 5·7.5·10리터</p>
+      <div class="store-price-row">
+        <span class="store-price">82,800원~</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/8911707043?itemId=27169279995&amp;vendorItemId=96517810874">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <button class="store-photo" data-zoom="store-bookcart.jpg" aria-label="국산 북카트 트롤리 사진 크게 보기"><img src="store-bookcart.jpg" alt="국산 북카트 트롤리"></button>
+      <h3 class="store-name">국산 북카트 트롤리</h3>
+      <p class="store-line">책과 잡지를 세워 꽂아 두는 바퀴 달린 2단 국산 북카트</p>
+      <div class="store-price-row">
+        <span class="store-price">69,900원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884605361?itemId=29615597875&amp;vendorItemId=96517839866">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <button class="store-photo" data-zoom="store-soundproof.jpg" aria-label="방마다방음 현관문 방음재 사진 크게 보기"><img src="store-soundproof.jpg" alt="방마다방음 현관문 방음재"></button>
+      <h3 class="store-name">방마다방음 현관문 방음재</h3>
+      <p class="store-line">현관문에 붙여 문 여닫는 소리와 바깥 소음을 줄이는 방음판</p>
+      <div class="store-price-row">
+        <span class="store-price">158,900원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/8665917196?itemId=16836983925&amp;vendorItemId=96518328298">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <button class="store-photo" data-zoom="store-washerangle.jpg" aria-label="세탁기앵글90 2단 180 사진 크게 보기"><img src="store-washerangle.jpg" alt="세탁기앵글90 2단 180"></button>
+      <h3 class="store-name">세탁기앵글90 2단 180</h3>
+      <p class="store-line">세탁기 위 빈 공간을 2단 수납장으로 바꾸는 철제 앵글</p>
+      <div class="store-price-row">
+        <span class="store-price">86,600원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9797663241?itemId=29337324138&amp;vendorItemId=96518320202">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <button class="store-photo" data-zoom="store-trolley3.jpg" aria-label="월넛우드 3단 대 트롤리 사진 크게 보기"><img src="store-trolley3.jpg" alt="월넛우드 3단 대 트롤리"></button>
+      <h3 class="store-name">월넛우드 3단 대 트롤리</h3>
+      <p class="store-line">넓은 3단 상판에 손잡이와 바퀴를 더한 원목 트롤리</p>
+      <div class="store-price-row">
+        <span class="store-price">158,400원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9561619528?itemId=28534004817&amp;vendorItemId=96518312055">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <button class="store-photo" data-zoom="store-trolley2.jpg" aria-label="월넛우드 2단 중 트롤리 사진 크게 보기"><img src="store-trolley2.jpg" alt="월넛우드 2단 중 트롤리"></button>
+      <h3 class="store-name">월넛우드 2단 중 트롤리</h3>
+      <p class="store-line">좁은 자리에도 들어가는 2단 원목 트롤리</p>
+      <div class="store-price-row">
+        <span class="store-price">126,900원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/8644840678?itemId=25091138722&amp;vendorItemId=96518304673">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <button class="store-photo" data-zoom="store-pp3.jpg" aria-label="플라스틱 피피 3단 특대 트롤리 사진 크게 보기"><img src="store-pp3.jpg" alt="플라스틱 피피 3단 특대 트롤리"></button>
+      <h3 class="store-name">플라스틱 피피 3단 특대 트롤리</h3>
+      <p class="store-line">물기 많은 주방에도 부담 없는 플라스틱 3단 대형 트롤리</p>
+      <div class="store-price-row">
+        <span class="store-price">103,900원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884743603?itemId=29616072273&amp;vendorItemId=96518291599">스토어에서 보기</a>
+    </article>
+    </div>
+
+    <p class="notice">가격과 재고는 쿠팡 사정에 따라 바뀔 수 있어요. 실제 가격은 「스토어에서 보기」를 눌러 쿠팡 상품 화면에서 확인해 주세요.</p>
+  </section>
 
 <div class="sheet-bg" id="sheet-bg">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
@@ -1295,6 +1525,27 @@ tabs.forEach(tab => {
       t.setAttribute('aria-selected', on);
     });
     panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+  });
+});
+
+const filterBtns = document.querySelectorAll('.filter-btn');
+const storeCards = document.querySelectorAll('.store-card');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    filterBtns.forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    storeCards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.cat === f); });
+  });
+});
+
+document.querySelectorAll('[data-goto]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = document.querySelector('.tab[data-tab="' + btn.dataset.goto + '"]');
+    if (t) t.click();
   });
 });
 
