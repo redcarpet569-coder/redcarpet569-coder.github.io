@@ -932,6 +932,9 @@ body.zoom-open { overflow: hidden; }
   }
   fromHash();
   apply();
+  window.addEventListener('hashchange', function () {
+    if (location.hash) fromHash();
+  });
 
   // 사진 크게 보기
   var zoomBg = document.getElementById('zoom-bg');
