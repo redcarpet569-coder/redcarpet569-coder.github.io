@@ -1261,7 +1261,7 @@ body {
         <span class="store-num" aria-hidden="true">01번</span>
       </div>
       <h3 class="store-name">키밍 욕실 ㄷ자 샤워커튼봉</h3>
-      <p class="store-line">벽에 구멍 없이 코너에 다는 ㄷ자 스테인리스 샤워커튼봉 110cm, 커튼 별도</p>
+      <p class="store-line">욕실 코너에 다는 ㄷ자 스테인리스 샤워커튼봉 110cm, 커튼 별도</p>
       <div class="store-price-row">
         <span class="store-price">56,780원</span>
         <span class="store-was">72,900원</span>
@@ -1289,7 +1289,7 @@ body {
         <span class="store-num" aria-hidden="true">03번</span>
       </div>
       <h3 class="store-name">접이식 간이 가판대</h3>
-      <p class="store-line">트렁크에 접어 싣는 50×90cm 행사용 가판대·이동식 진열대</p>
+      <p class="store-line">접어서 가방에 넣어 이동하는 50×90cm 알루미늄 간이 가판대</p>
       <div class="store-price-row">
         <span class="store-price">71,500원</span>
         <span class="store-was">79,900원</span>
@@ -1722,6 +1722,24 @@ tabs.forEach(tab => {
     panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
   });
 });
+
+function openTabFromAddress() {
+  let want = '';
+  try {
+    want = new URLSearchParams(location.search).get('tab') || '';
+  } catch (e) {}
+  const rawHash = location.hash.replace(/^#/, '');
+  if (rawHash) {
+    const m = rawHash.match(/^(?:tab=|panel-)?([a-z-]+)$/i);
+    if (m) want = m[1];
+  }
+  want = (want || '').toLowerCase();
+  if (!want) return;
+  const target = Array.prototype.find.call(tabs, t => t.dataset.tab === want);
+  if (target) target.click();
+}
+openTabFromAddress();
+window.addEventListener('hashchange', openTabFromAddress);
 
 const filterBtns = document.querySelectorAll('.filter-btn');
 const storeCards = document.querySelectorAll('.store-card');
