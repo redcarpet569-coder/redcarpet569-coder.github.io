@@ -496,6 +496,26 @@ body {
   min-width: 0;
 }
 .store-card[hidden] { display: none; }
+.store-thumb {
+  position: relative;
+}
+.store-num {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  min-width: 42px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #1D6FE8;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .22);
+  pointer-events: none;
+}
 .store-photo {
   display: block;
   width: 100%;
@@ -1222,89 +1242,152 @@ body {
         </svg>
         <div class="card-title-wrap">
           <h2 class="card-title">테크앤머니 스토어</h2>
-          <p class="card-meta">직접 선별한 생활용품 10선</p>
+          <p class="card-meta">직접 선별한 생활용품 13선</p>
         </div>
       </div>
-      <p class="card-body">테크앤머니가 직접 골라 쿠팡에서 판매하는 생활용품 열 가지입니다. 모두 무료배송이고, 사진을 누르면 크게 볼 수 있어요. 가격은 12월 26일 오전 기준입니다.</p>
+      <p class="card-body">테크앤머니가 직접 골라 쿠팡에서 판매하는 생활용품 열세 가지입니다. 인스타그램 릴스에 나온 01번~10번 번호 그대로 상품을 찾을 수 있어요. 모두 무료배송이고, 사진을 누르면 크게 볼 수 있어요. 가격은 12월 29일 밤 기준입니다.</p>
     </article>
 
     <div class="store-filter" role="group" aria-label="상품 분류">
-      <button class="filter-btn active" data-filter="all" aria-pressed="true">전체(10)</button>
-      <button class="filter-btn" data-filter="storage" aria-pressed="false">수납·선반(6)</button>
-      <button class="filter-btn" data-filter="kitchen" aria-pressed="false">주방·생활(4)</button>
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">전체(13)</button>
+      <button class="filter-btn" data-filter="storage" aria-pressed="false">수납·선반(8)</button>
+      <button class="filter-btn" data-filter="kitchen" aria-pressed="false">주방·생활(5)</button>
     </div>
 
     <div class="store-grid" id="store-grid">
     <article class="card store-card" data-cat="kitchen">
-      <button class="store-photo" data-zoom="item-trashcan.jpg" aria-label="무소음 스텐페달휴지통 30리터 사진 크게 보기"><img src="item-trashcan.jpg" alt="무소음 스텐페달휴지통 30리터"></button>
-      <h3 class="store-name">무소음 스텐페달휴지통 30리터</h3>
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-shower-rod.jpg" aria-label="01번 키밍 욕실 ㄷ자 샤워커튼봉 사진 크게 보기"><img src="store-shower-rod.jpg" alt="01번 키밍 욕실 ㄷ자 샤워커튼봉"></button>
+        <span class="store-num" aria-hidden="true">01번</span>
+      </div>
+      <h3 class="store-name">키밍 욕실 ㄷ자 샤워커튼봉</h3>
+      <p class="store-line">벽에 구멍 없이 코너에 다는 ㄷ자 스테인리스 샤워커튼봉 110cm, 커튼 별도</p>
+      <div class="store-price-row">
+        <span class="store-price">56,780원</span>
+        <span class="store-was">72,900원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9121047459?itemId=27448323563&amp;vendorItemId=96531850414" aria-label="01번 키밍 욕실 ㄷ자 샤워커튼봉 스토어에서 보기">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-hanger.jpg" aria-label="02번 회전식 트리플 옷걸이 행거 사진 크게 보기"><img src="store-hanger.jpg" alt="02번 회전식 트리플 옷걸이 행거"></button>
+        <span class="store-num" aria-hidden="true">02번</span>
+      </div>
+      <h3 class="store-name">회전식 트리플 옷걸이 행거</h3>
+      <p class="store-line">360도 회전하는 2단 옷걸이 행거, 블랙·화이트와 바퀴 유무 선택</p>
+      <div class="store-price-row">
+        <span class="store-price">47,000원~</span>
+        <span class="store-was">55,900원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/7735228505?itemId=17971669599&amp;vendorItemId=96531871905" aria-label="02번 회전식 트리플 옷걸이 행거 스토어에서 보기">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-booth.jpg" aria-label="03번 접이식 간이 가판대 사진 크게 보기"><img src="store-booth.jpg" alt="03번 접이식 간이 가판대"></button>
+        <span class="store-num" aria-hidden="true">03번</span>
+      </div>
+      <h3 class="store-name">접이식 간이 가판대</h3>
+      <p class="store-line">트렁크에 접어 싣는 50×90cm 행사용 가판대·이동식 진열대</p>
+      <div class="store-price-row">
+        <span class="store-price">71,500원</span>
+        <span class="store-was">79,900원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/8853427997?itemId=28215805584&amp;vendorItemId=96531894326" aria-label="03번 접이식 간이 가판대 스토어에서 보기">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="item-trashcan.jpg" aria-label="04번 무소음 스텐페달휴지통 30L 사진 크게 보기"><img src="item-trashcan.jpg" alt="04번 무소음 스텐페달휴지통 30L"></button>
+        <span class="store-num" aria-hidden="true">04번</span>
+      </div>
+      <h3 class="store-name">무소음 스텐페달휴지통 30L</h3>
       <p class="store-line">발로 밟아 열고 소리 없이 닫히는 스테인리스 30리터 휴지통</p>
       <div class="store-price-row">
         <span class="store-price">59,800원</span>
         <span class="store-was">69,900원</span>
       </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9745386754?itemId=29173609672&amp;vendorItemId=96517727262">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="storage">
-      <button class="store-photo" data-zoom="store-shelf.jpg" aria-label="5단 메탈 철제선반 사진 크게 보기"><img src="store-shelf.jpg" alt="5단 메탈 철제선반"></button>
-      <h3 class="store-name">5단 메탈 철제선반</h3>
-      <p class="store-line">좁은 자리도 위로 쌓아 쓰는 900×400×1800 철제 선반</p>
-      <div class="store-price-row">
-        <span class="store-price">64,690원</span>
-        <span class="store-was">79,000원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9762686280?itemId=29221498477&amp;vendorItemId=96517750131">스토어에서 보기</a>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9745386754?itemId=29173609672&amp;vendorItemId=96517727262" aria-label="04번 무소음 스텐페달휴지통 30L 스토어에서 보기">스토어에서 보기</a>
     </article>
 
     <article class="card store-card" data-cat="kitchen">
-      <button class="store-photo" data-zoom="store-grill.jpg" aria-label="자연석 돌 구이판 사진 크게 보기"><img src="store-grill.jpg" alt="자연석 돌 구이판"></button>
-      <h3 class="store-name">자연석 돌 구이판</h3>
-      <p class="store-line">가스불 위에서도 고르게 익는 두툼한 자연석 구이판</p>
-      <div class="store-price-row">
-        <span class="store-price">82,000원~</span>
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-soundproof.jpg" aria-label="05번 방마다방음 현관문 방음재 사진 크게 보기"><img src="store-soundproof.jpg" alt="05번 방마다방음 현관문 방음재"></button>
+        <span class="store-num" aria-hidden="true">05번</span>
       </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884591096?itemId=29615542619&amp;vendorItemId=96517786404">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="kitchen">
-      <button class="store-photo" data-zoom="store-cereal.jpg" aria-label="대용량 시리얼 디스펜서 사진 크게 보기"><img src="store-cereal.jpg" alt="대용량 시리얼 디스펜서"></button>
-      <h3 class="store-name">대용량 시리얼 디스펜서</h3>
-      <p class="store-line">눌러서 한 잔씩 덜어 먹는 유리 시리얼 통, 5·7.5·10리터</p>
-      <div class="store-price-row">
-        <span class="store-price">82,800원~</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/8911707043?itemId=27169279995&amp;vendorItemId=96517810874">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="storage">
-      <button class="store-photo" data-zoom="store-bookcart.jpg" aria-label="국산 북카트 트롤리 사진 크게 보기"><img src="store-bookcart.jpg" alt="국산 북카트 트롤리"></button>
-      <h3 class="store-name">국산 북카트 트롤리</h3>
-      <p class="store-line">책과 잡지를 세워 꽂아 두는 바퀴 달린 2단 국산 북카트</p>
-      <div class="store-price-row">
-        <span class="store-price">69,900원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884605361?itemId=29615597875&amp;vendorItemId=96517839866">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="kitchen">
-      <button class="store-photo" data-zoom="store-soundproof.jpg" aria-label="방마다방음 현관문 방음재 사진 크게 보기"><img src="store-soundproof.jpg" alt="방마다방음 현관문 방음재"></button>
       <h3 class="store-name">방마다방음 현관문 방음재</h3>
       <p class="store-line">현관문에 붙여 문 여닫는 소리와 바깥 소음을 줄이는 방음판</p>
       <div class="store-price-row">
         <span class="store-price">158,900원</span>
       </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/8665917196?itemId=16836983925&amp;vendorItemId=96518328298">스토어에서 보기</a>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/8665917196?itemId=16836983925&amp;vendorItemId=96518328298" aria-label="05번 방마다방음 현관문 방음재 스토어에서 보기">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-cereal.jpg" aria-label="06번 대용량 시리얼 디스펜서 사진 크게 보기"><img src="store-cereal.jpg" alt="06번 대용량 시리얼 디스펜서"></button>
+        <span class="store-num" aria-hidden="true">06번</span>
+      </div>
+      <h3 class="store-name">대용량 시리얼 디스펜서</h3>
+      <p class="store-line">눌러서 한 잔씩 덜어 먹는 유리 시리얼 통, 7.5·10리터</p>
+      <div class="store-price-row">
+        <span class="store-price">87,800원~</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884597445?itemId=29615568281&amp;vendorItemId=96517810875" aria-label="06번 대용량 시리얼 디스펜서 스토어에서 보기">스토어에서 보기</a>
     </article>
 
     <article class="card store-card" data-cat="storage">
-      <button class="store-photo" data-zoom="store-washerangle.jpg" aria-label="세탁기앵글90 2단 180 사진 크게 보기"><img src="store-washerangle.jpg" alt="세탁기앵글90 2단 180"></button>
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-shelf.jpg" aria-label="07번 5단 메탈 철제선반 사진 크게 보기"><img src="store-shelf.jpg" alt="07번 5단 메탈 철제선반"></button>
+        <span class="store-num" aria-hidden="true">07번</span>
+      </div>
+      <h3 class="store-name">5단 메탈 철제선반</h3>
+      <p class="store-line">좁은 자리도 위로 쌓아 쓰는 900×400×1800 철제 선반</p>
+      <div class="store-price-row">
+        <span class="store-price">59,590원~</span>
+        <span class="store-was">79,000원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9762686280?itemId=29221498477&amp;vendorItemId=96517750131" aria-label="07번 5단 메탈 철제선반 스토어에서 보기">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-washerangle.jpg" aria-label="08번 세탁기앵글90 2단 180 사진 크게 보기"><img src="store-washerangle.jpg" alt="08번 세탁기앵글90 2단 180"></button>
+        <span class="store-num" aria-hidden="true">08번</span>
+      </div>
       <h3 class="store-name">세탁기앵글90 2단 180</h3>
       <p class="store-line">세탁기 위 빈 공간을 2단 수납장으로 바꾸는 철제 앵글</p>
       <div class="store-price-row">
         <span class="store-price">86,600원</span>
       </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9797663241?itemId=29337324138&amp;vendorItemId=96518320202">스토어에서 보기</a>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9797663241?itemId=29337324138&amp;vendorItemId=96518320202" aria-label="08번 세탁기앵글90 2단 180 스토어에서 보기">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-grill.jpg" aria-label="09번 자연석 돌 구이판 사진 크게 보기"><img src="store-grill.jpg" alt="09번 자연석 돌 구이판"></button>
+        <span class="store-num" aria-hidden="true">09번</span>
+      </div>
+      <h3 class="store-name">자연석 돌 구이판</h3>
+      <p class="store-line">가스불 위에서도 고르게 익는 두툼한 자연석 구이판</p>
+      <div class="store-price-row">
+        <span class="store-price">82,000원~</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884591096?itemId=29615542619&amp;vendorItemId=96517786404" aria-label="09번 자연석 돌 구이판 스토어에서 보기">스토어에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-bookcart.jpg" aria-label="10번 국산 북카트 북선반 트롤리 사진 크게 보기"><img src="store-bookcart.jpg" alt="10번 국산 북카트 북선반 트롤리"></button>
+        <span class="store-num" aria-hidden="true">10번</span>
+      </div>
+      <h3 class="store-name">국산 북카트 북선반 트롤리</h3>
+      <p class="store-line">책과 잡지를 세워 꽂아 두는 바퀴 달린 2단 국산 북카트</p>
+      <div class="store-price-row">
+        <span class="store-price">69,900원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884605361?itemId=29615597875&amp;vendorItemId=96517839866" aria-label="10번 국산 북카트 북선반 트롤리 스토어에서 보기">스토어에서 보기</a>
     </article>
 
     <article class="card store-card" data-cat="storage">
