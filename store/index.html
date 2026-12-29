@@ -1,1856 +1,970 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <base href="../">
-<!-- /store/ 전용 페이지 · scripts/build_store_page.py 로 루트 index.html 에서 생성 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>레드카펫 안내 홈페이지</title>
+<title>🛍️ 꿀템상점 | 영상 속 신기한 생활꿀템 모음</title>
+<meta name="description" content="영상 속 신기한 생활꿀템 모음 · 무료배송. 릴스에서 본 번호를 누르거나 검색하시면 쿠팡 최저가 페이지로 바로 연결돼요!">
+<meta name="theme-color" content="#FF5C8A">
 <meta property="og:type" content="website">
-<meta property="og:title" content="레드카펫 안내 홈페이지">
-<meta property="og:description" content="부동산 현장 안내 · 생활안전 · 테크앤머니">
-<meta property="og:url" content="https://redcarpet569-coder.github.io/">
-<meta property="og:image" content="https://redcarpet569-coder.github.io/daebang-hero.png">
-<meta name="description" content="부동산 현장 안내 · 생활안전 · 테크앤머니">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D6FE8'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='700' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3ER%3C/text%3E%3C/svg%3E">
+<meta property="og:site_name" content="꿀템상점">
+<meta property="og:title" content="🛍️ 꿀템상점">
+<meta property="og:description" content="영상 속 신기한 생활꿀템 모음 · 무료배송">
+<meta property="og:url" content="https://redcarpet569-coder.github.io/store/">
+<meta property="og:image" content="https://redcarpet569-coder.github.io/store-shower-rod.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23FF5C8A%27%2F%3E%3Cpath%20d%3D%27M18%2024h28l-2.4%2024.5a4%204%200%200%201-4%203.5H24.4a4%204%200%200%201-4-3.5L18%2024Z%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M25%2024v-3a7%207%200%200%201%2014%200v3%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+<!-- 🛍️ 꿀템상점 전용 /store/ 페이지 · scripts/build_store_page.py 가 루트 index.html 의 #store-grid 를 읽어 자동 생성 -->
 <style>
 :root {
-  --ground: #F2F7FD;
+  --ground: #FFF6F8;
+  --ground-2: #F4F8FF;
   --card: #FFFFFF;
-  --fill: #EDF3FA;
-  --text: #111827;
-  --quiet: #5B6678;
-  --faint: #8C97A8;
-  --key: #1D6FE8;
-  --on-key: #FFFFFF;
-  --icon: #1D6FE8;
+  --fill: #FFF0F4;
+  --text: #1E1B2E;
+  --quiet: #655F72;
+  --faint: #9A93A6;
+  --line: #F4DCE4;
+  --brand: #FF5C8A;
+  --brand-2: #FF8A5B;
+  --brand-deep: #E0336A;
+  --good: #0E9F6E;
+  --shadow: 0 10px 26px rgb(232 56 107 / .10), 0 2px 6px rgb(30 27 46 / .05);
+  --toolbar: rgb(255 246 248 / .92);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #0F141C;
-    --card: #18202C;
-    --fill: rgb(255 255 255 / .08);
-    --text: #F4F7FB;
-    --quiet: #B4C0D0;
-    --faint: #7E8B9E;
-    --key: #3B82F6;
-    --on-key: #FFFFFF;
-    --icon: #60A5FA;
+    --ground: #151019;
+    --ground-2: #1A1622;
+    --card: #231C28;
+    --fill: #2E2434;
+    --text: #FBF5F8;
+    --quiet: #CDBFD0;
+    --faint: #95879C;
+    --line: #3D2E3B;
+    --brand: #FF5C8A;
+    --brand-2: #FF8A5B;
+    --brand-deep: #FF86AC;
+    --good: #34D399;
+    --shadow: 0 10px 24px rgb(0 0 0 / .35);
+    --toolbar: rgb(21 16 25 / .9);
   }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--ground);
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 8% -80px, #FFE0EA 0%, rgb(255 224 234 / 0) 62%),
+    radial-gradient(760px 420px at 104% 26%, #FFEED8 0%, rgb(255 238 216 / 0) 58%),
+    linear-gradient(180deg, var(--ground) 0%, var(--ground-2) 100%);
+  background-attachment: fixed;
   color: var(--text);
-  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
   overflow-wrap: break-word;
   -webkit-tap-highlight-color: transparent;
 }
+@media (prefers-color-scheme: dark) {
+  body {
+    background:
+      radial-gradient(900px 420px at 8% -80px, rgb(255 92 138 / .16) 0%, transparent 62%),
+      radial-gradient(760px 420px at 104% 26%, rgb(255 138 91 / .12) 0%, transparent 58%),
+      linear-gradient(180deg, var(--ground) 0%, var(--ground-2) 100%);
+  }
+}
 .wrap {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  padding: 16px 14px calc(40px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
+
+/* ── 상단 헤더 (꿀템상점 프로필) ── */
 .hero {
-  background-color: #1D6FE8;
-  background-image:
-    linear-gradient(180deg, rgb(5 24 84 / .25) 0%, rgb(5 24 84 / .08) 38%, rgb(5 24 84 / 0) 66%),
-    linear-gradient(135deg, rgb(14 52 160 / .38) 0%, rgb(22 95 215 / .24) 55%, rgb(38 145 230 / .14) 100%),
-    url("hero-bg.jpg?v=3");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: #FFFFFF;
-  border-radius: 20px;
-  padding: 24px 20px 20px;
+  position: relative;
   overflow: hidden;
-  box-shadow: 0 10px 26px rgb(29 111 232 / .18);
+  border-radius: 28px;
+  padding: 26px 20px 22px;
+  text-align: center;
+  color: #FFFFFF;
+  background:
+    radial-gradient(220px 170px at 88% 6%, rgb(255 255 255 / .34), transparent 70%),
+    radial-gradient(240px 190px at 4% 98%, rgb(255 226 150 / .36), transparent 70%),
+    linear-gradient(135deg, #FF6FA5 0%, #FF5C8A 42%, #FF8A5B 100%);
+  box-shadow: 0 16px 36px rgb(232 56 107 / .26);
 }
-.hero-top {
+.hero-avatar {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 12px;
+  border-radius: 23px;
+  background: rgb(255 255 255 / .22);
+  border: 1.5px solid rgb(255 255 255 / .48);
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), 0 8px 18px rgb(150 20 60 / .22);
 }
-.hero-pic {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  object-fit: contain;
-}
+.hero-avatar svg { width: 36px; height: 36px; }
 .hero h1 {
   margin: 0;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  text-shadow: 0 1px 6px rgb(5 20 60 / .78), 0 0 2px rgb(5 20 60 / .55);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 10px rgb(150 20 60 / .28);
 }
 .hero-sub {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: rgb(255 255 255 / .95);
-  text-shadow: 0 1px 6px rgb(5 20 60 / .78), 0 0 2px rgb(5 20 60 / .55);
-}
-.hero-desc {
-  margin: 16px 0 0;
+  margin: 7px 0 0;
   font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgb(255 255 255 / .96);
+  text-shadow: 0 1px 6px rgb(150 20 60 / .2);
+}
+.hero-guide {
+  margin: 16px auto 0;
+  max-width: 480px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / .18);
+  border: 1px solid rgb(255 255 255 / .36);
+  font-size: 14.5px;
+  font-weight: 600;
   line-height: 1.55;
-  color: rgb(255 255 255 / .98);
-  text-shadow: 0 1px 6px rgb(5 20 60 / .78), 0 0 2px rgb(5 20 60 / .55);
+  color: #FFFFFF;
 }
-.hero-actions {
-  margin-top: 18px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+.hero-tags {
+  margin-top: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
 }
-.btn {
+.hero-tags span {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .2);
+  border: 1px solid rgb(255 255 255 / .3);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* ── 붙박이 검색 + 번호 칩 ── */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin: 0 -14px;
+  padding: 10px 14px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: var(--toolbar);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.search { position: relative; display: flex; align-items: center; }
+.search-icon {
+  position: absolute;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  color: var(--brand-deep);
+  pointer-events: none;
+}
+.search input {
+  width: 100%;
+  height: 48px;
+  padding: 0 46px 0 42px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgb(232 56 107 / .07);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.search input::placeholder { color: var(--faint); font-weight: 500; }
+.search input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgb(255 92 138 / .16);
+}
+.search-clear {
+  position: absolute;
+  right: 7px;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: none;
+  background: var(--fill);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 46px;
-  padding: 0 14px;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: transform 120ms ease-out, opacity 120ms ease-out;
 }
-.btn:active { transform: scale(.97); }
-.btn-white {
-  background: #FFFFFF;
-  color: #1453B8;
-}
-.btn-glass {
-  background: rgb(9 48 135 / .58);
-  color: #FFFFFF;
-  border: 1px solid rgb(255 255 255 / .55);
-}
-.btn-key {
-  background: var(--key);
-  color: var(--on-key);
-  width: 100%;
-}
-.btn-soft {
-  background: linear-gradient(135deg, #2E86F5 0%, #1D6FE8 55%, #1560D6 100%);
-  color: #FFFFFF;
-  border: 1px solid rgb(255 255 255 / .32);
-  border-radius: 14px;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 2px rgb(6 35 100 / .32);
-  box-shadow: 0 6px 16px rgb(29 111 232 / .34), 0 2px 4px rgb(29 111 232 / .22), inset 0 1px 0 rgb(255 255 255 / .28);
-  width: 100%;
-}
-.btn-soft:hover { filter: brightness(1.06); }
-.btn-video {
-  background: linear-gradient(135deg, #D6366B 0%, #C92B5B 55%, #B4224E 100%);
-  color: #FFFFFF;
-  border: 1px solid rgb(255 255 255 / .32);
-  border-radius: 14px;
-  min-height: 46px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 2px rgb(95 8 35 / .35);
-  box-shadow: 0 6px 16px rgb(214 54 107 / .34), 0 2px 4px rgb(214 54 107 / .22), inset 0 1px 0 rgb(255 255 255 / .28);
-  width: 100%;
-}
-.btn-video:hover { filter: brightness(1.06); }
-.btn-video svg {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-  background: var(--card);
-  padding: 5px;
-  border-radius: 16px;
-}
-.tab {
-  min-height: 44px;
-  padding: 0;
-  border: none;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--quiet);
-  font-family: inherit;
-  font-size: clamp(11.5px, 3.5vw, 15px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform 120ms ease-out, background 150ms ease-out;
-}
-.tab:active { transform: scale(.97); }
-.tab.active {
-  background: var(--key);
-  color: var(--on-key);
-}
-.panel { display: none; flex-direction: column; gap: 12px; }
-.panel.active { display: flex; }
-.card {
-  background: var(--card);
-  border-radius: 20px;
-  padding: 20px;
-}
-.card-link {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  padding: 0;
-  color: inherit;
-  font-family: inherit;
-  cursor: pointer;
-}
-.card-head {
+.chips {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.card-pic {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  object-fit: contain;
-  color: var(--icon);
-}
-.glyph {
-  width: 20px;
-  height: 20px;
-}
-.card-title-wrap { flex: 1; min-width: 0; }
-.card-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.3;
-  text-wrap: balance;
-}
-.card-meta {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--quiet);
-}
-.chevron {
-  width: 20px;
-  height: 20px;
-  color: var(--faint);
-  flex-shrink: 0;
-}
-.card-body {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text);
-}
-.photo-strip {
-  display: flex;
-  gap: 8px;
-  margin-top: 14px;
+  gap: 7px;
   overflow-x: auto;
-  padding-bottom: 2px;
+  padding: 1px 0 3px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
-.photo-thumb {
-  width: 112px;
-  height: 84px;
-  border-radius: 12px;
-  object-fit: cover;
-  flex-shrink: 0;
-  background: var(--fill);
-  cursor: pointer;
-  border: none;
-  padding: 0;
-  overflow: hidden;
-  transition: transform 120ms ease-out;
-}
-.photo-thumb:active { transform: scale(.96); }
-.photo-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.banner-btn {
-  display: block;
-  width: 100%;
-  margin-top: 14px;
-  padding: 0;
-  border: none;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--fill);
-  cursor: pointer;
-  transition: transform 120ms ease-out;
-}
-.banner-btn:active { transform: scale(.985); }
-.banner-btn img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-}
-.item-showcase {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  margin-top: 12px;
-}
-.item-photo-btn {
-  width: 96px;
-  height: 96px;
-  flex-shrink: 0;
-  padding: 0;
-  border: 1px solid rgb(0 0 0 / .06);
-  border-radius: 14px;
-  overflow: hidden;
-  background: #FFFFFF;
-  cursor: pointer;
-  transition: transform 120ms ease-out;
-}
-.item-photo-btn:active { transform: scale(.96); }
-.item-photo-btn img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.item-info {
-  flex: 1;
-  min-width: 0;
-}
-.pill-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 38px;
-  background: var(--fill);
-  color: var(--text);
-  border: none;
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  min-width: 46px;
+  height: 40px;
+  padding: 0 14px;
   border-radius: 999px;
-  padding: 0 13px;
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 120ms ease-out;
-}
-.pill-btn:active { transform: scale(.96); }
-.pill-btn svg {
-  width: 14px;
-  height: 14px;
-  color: var(--quiet);
-}
-.card-foot {
-  margin-top: 14px;
-  display: flex;
-  gap: 8px;
-}
-.price {
-  font-size: 20px;
-  font-weight: 700;
-  margin-top: 8px;
-  letter-spacing: -0.01em;
-}
-.notice {
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--quiet);
-  padding: 4px 6px;
-}
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
-}
-.list-btn {
-  width: 100%;
-  text-align: left;
-  background: var(--fill);
-  color: var(--text);
-  border: none;
-  border-radius: 12px;
-  padding: 14px;
-  font-family: inherit;
-  font-size: 14.5px;
-  line-height: 1.5;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  transition: transform 120ms ease-out;
-}
-.list-btn:active { transform: scale(.98); }
-.list-btn strong {
-  display: block;
-  margin-bottom: 3px;
-  font-size: 15px;
-}
-.card-news {
-  background: linear-gradient(135deg, #CA2F63 0%, #B22253 100%);
-  border: 1px solid rgb(255 255 255 / .28);
-  box-shadow: 0 10px 26px rgb(194 42 93 / .30), 0 2px 8px rgb(194 42 93 / .18);
-  color: #FFFFFF;
-}
-.card-news .card-title {
-  color: #FFFFFF;
-  text-shadow: 0 1px 2px rgb(95 8 35 / .38);
-}
-.card-news .card-meta {
-  color: rgb(255 255 255 / .92);
-  text-shadow: 0 1px 2px rgb(95 8 35 / .32);
-}
-.card-news .list-btn {
-  background: #FFFFFF;
-  border: 1px solid #FFFFFF;
-  color: #1E293B;
-  box-shadow: 0 2px 8px rgb(95 8 35 / .22);
-}
-.card-news .list-btn strong { color: #1E293B; }
-.card-news .list-btn .chevron { color: #C22A5D; }
-.card-partner {
-  background: linear-gradient(180deg, var(--card) 0%, rgb(29 111 232 / .06) 100%);
-  border: 1.5px solid rgb(29 111 232 / .22);
-  box-shadow: 0 8px 20px rgb(29 111 232 / .10);
-}
-.card-partner .card-pic { color: var(--key); }
-@media (prefers-color-scheme: dark) {
-  .card-partner { border-color: rgb(96 165 250 / .28); }
-}
-
-.store-head {
-  background: linear-gradient(135deg, #2E86F5 0%, #1D6FE8 55%, #1560D6 100%);
-  border: 1px solid rgb(255 255 255 / .28);
-  box-shadow: 0 10px 26px rgb(29 111 232 / .28), 0 2px 8px rgb(29 111 232 / .18);
-  color: #FFFFFF;
-}
-.store-head .card-title { color: #FFFFFF; text-shadow: 0 1px 2px rgb(6 35 100 / .32); }
-.store-head .card-meta { color: rgb(255 255 255 / .94); text-shadow: 0 1px 2px rgb(6 35 100 / .28); }
-.store-head .card-body { color: #FFFFFF; font-size: 14.5px; text-shadow: 0 1px 2px rgb(6 35 100 / .28); }
-.store-head .card-pic { color: #FFFFFF; }
-.store-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.filter-btn {
-  min-height: 44px;
-  padding: 0 15px;
-  border-radius: 999px;
-  border: 1.5px solid rgb(29 111 232 / .32);
+  border: 1.5px solid var(--line);
   background: var(--card);
-  color: var(--key);
+  color: var(--quiet);
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   cursor: pointer;
-  transition: transform 120ms ease-out, background 150ms ease-out;
+  transition: transform .12s ease-out, background .15s, color .15s, border-color .15s, box-shadow .15s;
 }
-.filter-btn:active { transform: scale(.96); }
-.filter-btn.active {
-  background: var(--key);
-  border-color: var(--key);
-  color: var(--on-key);
+.chip:active { transform: scale(.95); }
+.chip.active {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgb(232 56 107 / .28);
 }
-@media (prefers-color-scheme: dark) {
-  .filter-btn { border-color: rgb(96 165 250 / .38); }
+
+/* ── 카테고리 필터 + 상태줄 ── */
+.section-bar { display: flex; flex-direction: column; gap: 8px; }
+.cat-chips .chip { height: 38px; font-size: 13.5px; padding: 0 13px; }
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+  min-height: 36px;
 }
+.status { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--quiet); }
+.reset {
+  flex: 0 0 auto;
+  border: none;
+  background: var(--fill);
+  color: var(--brand-deep);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 0 13px;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ── 상품 카드 ── */
 .store-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
+  scroll-margin-top: 136px;
 }
 @media (min-width: 560px) {
-  .store-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .store-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 }
 .store-card {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  padding: 10px 10px 12px;
-  border-radius: 18px;
+  padding: 9px 9px 10px;
   min-width: 0;
+  background: var(--card);
+  border: 1px solid rgb(232 56 107 / .09);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+@media (hover: hover) {
+  .store-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgb(232 56 107 / .14); }
 }
 .store-card[hidden] { display: none; }
-.store-thumb {
-  position: relative;
-}
-.store-num {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  min-width: 42px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: #1D6FE8;
-  color: #FFFFFF;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-align: center;
-  box-shadow: 0 2px 8px rgb(0 0 0 / .22);
-  pointer-events: none;
-}
-.store-photo {
+.thumb { position: relative; }
+.photo {
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   padding: 0;
-  border: 1px solid rgb(0 0 0 / .06);
+  border: none;
   border-radius: 14px;
   overflow: hidden;
-  background: #FFFFFF;
-  cursor: pointer;
-  transition: transform 120ms ease-out;
+  background: #FBECF0;
+  cursor: zoom-in;
+  transition: transform .12s ease-out;
 }
-.store-photo:active { transform: scale(.97); }
-.store-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.store-name {
-  margin: 2px 0 0;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.32;
+.photo:active { transform: scale(.97); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.num {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  min-width: 46px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FF5C8A 0%, #FF8A5B 100%);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.01em;
+  text-align: center;
+  box-shadow: 0 3px 10px rgb(180 30 70 / .35);
+  pointer-events: none;
+}
+.num.trolley {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+  font-size: 12px;
+  box-shadow: 0 3px 10px rgb(70 50 180 / .3);
+}
+.ship {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .94);
+  color: #0B8A5F;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .12);
+  pointer-events: none;
+}
+.name {
+  margin: 2px 2px 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.34;
+  letter-spacing: -0.02em;
+  color: var(--text);
   text-wrap: balance;
 }
-.store-line {
-  margin: 0;
-  font-size: 12.5px;
+.line {
+  margin: 0 2px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--quiet);
 }
-.store-price-row {
+.price-row {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 3px 6px;
   margin-top: auto;
-  padding-top: 2px;
+  padding: 4px 2px 2px;
 }
-.store-price {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-.store-was {
-  font-size: 12px;
-  color: var(--faint);
-  text-decoration: line-through;
-}
-.store-go {
-  min-height: 44px;
-  padding: 0 6px;
-  border-radius: 12px;
-  font-size: 13.5px;
-}
-
-.sheet-bg {
-  position: fixed;
-  inset: 0;
-  background: rgb(0 0 0 / .45);
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-  z-index: 50;
-  padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
-}
-.sheet-bg.open { display: flex; }
-.sheet {
-  width: 100%;
-  max-width: 640px;
-  background: var(--card);
-  border-radius: 22px;
-  padding: 20px;
-  box-shadow: 0 8px 28px rgb(0 0 0 / .18);
-  max-height: 85vh;
-  overflow-y: auto;
-}
-.sheet-top {
+.rate { font-size: 14.5px; font-weight: 800; color: var(--brand-deep); letter-spacing: -0.02em; }
+.price { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--text); }
+.was { font-size: 12px; color: var(--faint); text-decoration: line-through; }
+.go {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.sheet-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-.sheet-sub {
-  margin: 4px 0 0;
-  font-size: 13.5px;
-  color: var(--quiet);
-}
-.sheet-close {
-  min-width: 40px;
-  min-height: 40px;
-  border-radius: 999px;
-  border: none;
-  background: var(--fill);
-  color: var(--text);
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  gap: 3px;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #FF6A3D 0%, #E5253D 100%);
+  color: #FFFFFF;
+  font-size: clamp(12px, 3.4vw, 13.5px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgb(229 37 61 / .28);
+  transition: transform .12s ease-out, filter .15s;
 }
-.sheet-photos {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.sheet-photos img {
-  width: 100%;
-  border-radius: 14px;
-  display: block;
-  cursor: pointer;
-}
-.sheet-body {
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--text);
-  white-space: pre-line;
-}
-.sheet-actions {
-  margin-top: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.go:active { transform: scale(.97); }
+.go .arrow { font-size: 1.1em; line-height: 1; }
+@media (hover: hover) {
+  .go:hover { filter: brightness(1.05); }
 }
 
+/* ── 검색 결과 없음 ── */
+.empty {
+  text-align: center;
+  padding: 34px 16px 30px;
+  background: var(--card);
+  border: 1.5px dashed var(--line);
+  border-radius: 20px;
+}
+.empty-icon { font-size: 34px; line-height: 1; }
+.empty h2 { margin: 10px 0 4px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.empty p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--quiet); }
+.empty button {
+  margin-top: 14px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ── 하단 안내 ── */
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 2px 0;
+  text-align: center;
+}
+.notice {
+  margin: 0;
+  max-width: 540px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.foot-brand { margin: 0; font-size: 13px; font-weight: 800; color: var(--brand-deep); letter-spacing: -0.01em; }
+
+/* ── 사진 크게 보기 ── */
 .zoom-bg {
   position: fixed;
   inset: 0;
-  background: rgb(0 0 0 / .92);
+  z-index: 100;
   display: none;
   align-items: center;
   justify-content: center;
-  z-index: 80;
-  padding: 16px;
+  padding: 18px;
+  background: rgb(20 12 18 / .93);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 .zoom-bg.open { display: flex; }
+body.zoom-open { overflow: hidden; }
+.zoom-inner {
+  margin: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
 .zoom-bg img {
   max-width: 100%;
-  max-height: 90vh;
-  border-radius: 10px;
+  max-height: 76vh;
+  border-radius: 16px;
   object-fit: contain;
+  background: #FFFFFF;
+  box-shadow: 0 20px 50px rgb(0 0 0 / .5);
+}
+.zoom-cap {
+  max-width: 560px;
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
 }
 .zoom-close {
   position: fixed;
-  top: 16px;
-  right: 16px;
-  min-width: 44px;
-  min-height: 44px;
+  top: calc(14px + env(safe-area-inset-top));
+  right: 14px;
+  width: 46px;
+  height: 46px;
   border-radius: 999px;
   border: none;
-  background: rgb(255 255 255 / .18);
+  background: rgb(255 255 255 / .2);
   color: #FFFFFF;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
-    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  </defs>
-</svg>
 <div class="wrap">
-  <section class="hero">
-    <div class="hero-top">
-      <svg class="hero-pic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="4.5" y="6.5" width="26" height="18" rx="3.5"/>
-        <path d="M9.5 12.5h12M9.5 17h8"/>
-        <rect x="17" y="23" width="26.5" height="18.5" rx="3.5"/>
-        <circle cx="25" cy="29.8" r="2.3"/>
-        <path d="M21.4 37c.9-2.1 2.9-3.2 3.6-3.2s2.7 1.1 3.6 3.2M33 29.5h6M33 34.5h6"/>
-      </svg>
-      <div>
-        <h1>레드카펫</h1>
-        <p class="hero-sub">부동산 현장 안내 · 생활안전 · 테크앤머니</p>
-      </div>
+  <header class="hero">
+    <div class="hero-avatar" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 8h13.6l-1.1 11a1.6 1.6 0 0 1-1.6 1.4H7.9a1.6 1.6 0 0 1-1.6-1.4L5.2 8Z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/><path d="M9.5 12.2h5" opacity=".65"/></svg>
     </div>
-    <p class="hero-desc">현장에서 직접 보고 확인한 이야기만 정직하게 정리해 나눕니다. 궁금한 항목이나 사진을 누르면 크게 볼 수 있어요.</p>
-    <div class="hero-actions">
-      <a class="btn btn-white" href="https://open.kakao.com/o/s3XfPB1i">카카오톡 문의</a>
-      <a class="btn btn-glass" href="https://m.blog.naver.com/redcarpet1_">블로그 바로가기</a>
+    <h1>🛍️ 꿀템상점</h1>
+    <p class="hero-sub">영상 속 신기한 생활꿀템 모음 · 무료배송</p>
+    <p class="hero-guide">릴스에서 본 번호를 누르거나 검색하시면 쿠팡 최저가 페이지로 바로 연결돼요!</p>
+    <div class="hero-tags" aria-hidden="true">
+      <span>생활꿀템 13종</span>
+      <span>모두 무료배송</span>
+      <span>번호로 바로 찾기</span>
     </div>
-  </section>
+  </header>
 
-  <nav class="tabs" role="tablist" aria-label="안내 메뉴">
-    <button class="tab" role="tab" aria-selected="false" data-tab="estate">부동산 현장</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="items">추천 상품</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="safety">안전·보험</button>
-    <button class="tab active" role="tab" aria-selected="true" data-tab="store">내 스토어</button>
-  </nav>
-
-  <section class="panel" id="panel-estate">
-    <article class="card card-news">
-      <div class="card-head">
-        <div class="card-title-wrap">
-          <h2 class="card-title">최근 부동산 소식</h2>
-          <p class="card-meta">새 소식이 올라오면 이곳에서 바로 안내해 드립니다</p>
-        </div>
-      </div>
-      <div class="list">
-        <button class="list-btn" data-detail="gyeyang-first-movein-news">
-          <div>
-            <strong>3기 신도시 첫 입주 인천계양…대장홍대선 계양역 연장과 셔틀버스 9대, 입주·청약 전에 확인할 숫자들</strong>
-            12월 29일 정리 · 12월 31일 인천계양 1,285가구 첫 입주 · 대장홍대선 계양역 연장 7.12킬로미터·홍대입구까지 약 29분 · 셔틀버스 3개 노선 9대
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="gimpo-altitude-news">
-          <div>
-            <strong>김포공항 고도제한 개정과 29일 서울시 포럼…강서·양천 재건축이 확인해야 할 숫자들</strong>
-            12월 28일 정리 · 12월 29일 오후 2시 서울역사박물관 포럼 · 현행 활주로 반경 4킬로미터·45미터(해발 57.86미터) · 국제기준 2030년 11월 21일 전면 시행
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="asan-inju-news">
-          <div>
-            <strong>아산 인주지구 토지거래허가구역 오늘부터 3년…충남경제자유구역 3개 지구, 계약 전에 확인할 것</strong>
-            12월 27일 정리 · 충남도 고시 제2026-2296호 · 아산 인주지구 3.66제곱킬로미터 3년간 토지거래허가구역 시행 및 허가 기준 요약
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="seoul-31188-news">
-          <div>
-            <strong>서울 정비사업 3만 1,188호 착공…노량진 4·5·7구역과 목동 8단지로 본 서남권 흐름과 체크포인트</strong>
-            12월 26일 정리 · 정비사업장 25곳 3만 1,188호 착공(목표의 104퍼센트) · 노량진 4·5·7구역 2,138가구 착공 실적 · 목동 8단지 대우건설 시공사 선정
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="hanam9-news">
-          <div>
-            <strong>하남 9호선 연장 2공구 수의계약 전환, 강일~미사 우선 개통 추진과 교산지구 입주 전 기반시설 건의</strong>
-            12월 25일 정리 · 9호선 연장 2공구 6,203억 원 수의계약 절차 착수 · 강일~미사 우선 개통 요구 예정 · 교산 2029년 6월 입주 전 기반시설 건의
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="sillim2-news">
-          <div>
-            <strong>신림뉴타운 2구역 21년 만에 실착공…1만 5천 가구 신축단지로 가는 신림동</strong>
-            12월 24일 정리 · 2구역 1,487가구 12월 23일 실착공 · 4구역 심의 통과 · 신림 일대 1만 5,657가구
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="gahyeon-news">
-          <div>
-            <strong>인천 검단 대곡동 가현구역 도시개발, 환경영향평가 주민 의견 공개와 29층 아파트 계획의 쟁점</strong>
-            12월 24일 정리 · 대곡동 81만 6,866제곱미터 · 최고 29층 11개 동 · 환경영향평가 본안 협의 남아
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="noryangjin4-news">
-          <div>
-            <strong>노량진4구역 정기총회 가결…두 채 분양 추가주택 11억 4,894만 원에 조합원 반발</strong>
-            12월 24일 정리 · 12월 19일 정기총회 세 안건 가결 · 내년 상반기 266가구 일반분양 목표
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="rail-news">
-          <div>
-            <strong>철도지하화 종합계획 첫 고시와 광역교통 시행계획, 대방·노량진과 하남 교산 축에서 확인한 숫자들</strong>
-            2026년 12월 23일 고시 · 전국 12곳 122.4킬로미터 · 위례신사선 하남 연장·교산 광역급행철도
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="noryangjin-news">
-          <div>
-            <strong>노량진뉴타운 4·7구역 착공신고 수리, 내년 625가구 일반분양과 2028년 첫 입주 흐름</strong>
-            2026년 12월 22일 보도 · 8개 구역 9,381가구 · 1구역 3,103가구
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="asan-fez">
-          <div>
-            <strong>충남 천안·아산·서산·당진 8.36㎢, 12년 만에 경제자유구역 지정</strong>
-            2026년 12월 21일 의결 · 아산 인주지구 차세대 디스플레이 거점 등 4개 지구
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="land-permit">
-          <div>
-            <strong>서울 전역·경기 12곳 토지거래허가구역 6개월 연장</strong>
-            2027년 1월 1일~6월 30일 재지정 · 실거주 의무 등 핵심 정리
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-      </div>
-    </article>
-
-    <article class="card">
-      <button class="card-link" data-detail="sillim">
-        <div class="card-head">
-          <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 10.8 11 4l8 6.8"/>
-          <path d="M5 9.6V19a1 1 0 0 0 1 1h5"/>
-          <circle cx="16" cy="16.2" r="3.3"/>
-          <path d="m18.4 18.6 2.1 2.1"/>
-        </svg>
-          <div class="card-title-wrap">
-            <h2 class="card-title">서울 관악구 신림동 · 신림뉴타운</h2>
-            <p class="card-meta">도림천 남측 · 신림5구역 맞은편</p>
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </div>
-        <p class="card-body">신림뉴타운 2구역(1,487가구)이 12월 23일 21년 만에 실착공에 들어갔고, 촉진지구 마지막 구역인 신림4구역은 12월 18일 서울시 도시계획위원회 심의를 통과했습니다(최고 33층·998가구). 신통기획 5~8구역까지 합치면 신림 일대 규모는 1만 5,657가구에 달합니다. 2호선·신림선·서부선 등 교통 호재가 함께 진행되는 서울 서남권 핵심 현장입니다.</p>
-      </button>
-      <div class="photo-strip">
-        <button class="photo-thumb" data-zoom="sillim-news.jpg"><img src="sillim-news.jpg" alt="신림동 호재 안내"></button>
-        <button class="photo-thumb" data-zoom="sillim-reason.jpg"><img src="sillim-reason.jpg" alt="신림동 투자 포인트"></button>
-      </div>
-      <div class="pill-row">
-        <button class="pill-btn" data-detail="sillim-news">신림동 호재 요약 <svg aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg></button>
-        <button class="pill-btn" data-detail="sillim-reason">현장 입지·계약 안내 <svg aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg></button>
-      </div>
-      <div class="card-foot">
-        <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">신림동 자료 문의하기</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <button class="card-link" data-detail="daebang">
-        <div class="card-head">
-          <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h7A1.5 1.5 0 0 1 14 6.5V21"/>
-          <path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/>
-          <path d="M2.5 21h19"/>
-          <path d="M7.5 9h3M7.5 12.5h3M7.5 16h3M16.5 14h1M16.5 17.5h1"/>
-        </svg>
-          <div class="card-title-wrap">
-            <h2 class="card-title">서울 대방역세권 · 노량진뉴타운</h2>
-            <p class="card-meta">여의도 한 정거장 · 핵심 도심 현장</p>
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </div>
-        <p class="card-body">1호선과 신림선이 만나는 대방역 일대와 9,381가구 규모 노량진뉴타운의 최신 흐름을 현장에서 살피고 있습니다. 4구역은 12월 19일 정기총회에서 추가주택 분양가 변경안 등 세 안건이 가결됐습니다.</p>
-      </button>
-      <button class="banner-btn" data-zoom="daebang-hero.png"><img src="daebang-hero.png" alt="대방역세권 여의도 인접 도심 풍경"></button>
-      <div class="pill-row">
-        <button class="pill-btn" data-detail="daebang-station">여의도 한 정거장 <svg aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg></button>
-        <button class="pill-btn" data-detail="noryangjin">노량진뉴타운 현황 <svg aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg></button>
-        <button class="pill-btn" data-detail="noryangjin4-news">노량진4구역 총회 결과 <svg aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg></button>
-        <button class="pill-btn" data-detail="analysis">권리분석 자료 <svg aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg></button>
-      </div>
-      <div class="card-foot">
-        <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">현장 자료 문의하기</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <button class="card-link" data-detail="gogi">
-        <div class="card-head">
-          <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 11 12 3.5 21 11"/>
-          <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/>
-          <path d="M9.5 21v-5.5h5V21"/>
-        </svg>
-          <div class="card-title-wrap">
-            <h2 class="card-title">용인 고기동 · 남판교 생활권</h2>
-            <p class="card-meta">판교 인접 · 자연과 주거 개발 호재</p>
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </div>
-        <p class="card-body">남판교와 맞닿은 용인 수지구 고기동 일대 개발 흐름과 최근 분양을 앞둔 '남판교 더힐' 892세대 소식을 정리해 드립니다.</p>
-      </button>
-      <button class="banner-btn" data-zoom="gogidong-hero.png"><img src="gogidong-hero.png" alt="용인 고기동 남판교 숲세권 주거지 풍경"></button>
-      <div class="pill-row">
-        <button class="pill-btn" data-detail="gogi-pangyo">남판교 인접 입지 <svg aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg></button>
-        <button class="pill-btn" data-detail="gogi-thehill">남판교 더힐 소식 <svg aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg></button>
-      </div>
-      <div class="card-foot">
-        <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">자세히 물어보기</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <button class="card-link" data-detail="chungung">
-        <div class="card-head">
-          <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 21s6.5-5.4 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.6 12 21 12 21Z"/>
-          <circle cx="12" cy="10.5" r="2.3"/>
-        </svg>
-          <div class="card-title-wrap">
-            <h2 class="card-title">하남 교산 · 춘궁동 토지</h2>
-            <p class="card-meta">임야 · 자연녹지지역 · 약 500평 · 평당 295만 원</p>
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </div>
-        <p class="card-body">3기 신도시 교산지구 바로 옆 춘궁동 임야 500평입니다. 5호선 하남시청역을 이용할 수 있고, 교산 신도시와 춘궁저수지 수변공원·인공지능 혁신클러스터·케이스타월드 등 개발 소식이 이어지는 자리입니다. 9호선 연장(강동하남남양주선)도 2공구가 수의계약 절차에 들어갔습니다. 현재 남은 자리는 아주 적습니다.</p>
-      </button>
-      <div class="photo-strip">
-        <button class="photo-thumb" data-zoom="hanam-map.jpg"><img src="hanam-map.jpg" alt="하남시 교산지구 도로망 개선도"></button>
-        <button class="photo-thumb" data-zoom="hanam-view.jpg"><img src="hanam-view.jpg" alt="하남 춘궁동 현장 전경"></button>
-        <button class="photo-thumb" data-zoom="hanam-welcome.jpg"><img src="hanam-welcome.jpg" alt="하남시 안내 표지"></button>
-      </div>
-      <div class="pill-row">
-        <button class="pill-btn" data-detail="hanam9-news">하남 9호선·교산 새 소식 <svg aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg></button>
-      </div>
-      <div class="card-foot">
-        <a class="btn btn-soft" href="https://m.blog.naver.com/redcarpet1_/224521260219">블로그 글 읽기</a>
-      </div>
-    </article>
-  </section>
-
-  <section class="panel" id="panel-items">
-    <article class="card">
-      <div class="card-head">
-        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="5" y="9" width="14" height="10.5" rx="2.5"/>
-          <path d="M7 9V7.2A1.2 1.2 0 0 1 8.2 6h7.6A1.2 1.2 0 0 1 17 7.2V9"/>
-          <path d="M5 12.5h14M10.5 15.5h3"/>
-        </svg>
-        <div class="card-title-wrap">
-          <h2 class="card-title">홀드랩 써마3 + 볼륨 필 리프팅 젤 세트</h2>
-          <p class="card-meta">화이트 · 1세트 · 로켓배송 · 무료배송</p>
-        </div>
-      </div>
-      <div class="item-showcase">
-        <button class="item-photo-btn" data-zoom="item-holdlab.jpg"><img src="item-holdlab.jpg" alt="홀드랩 써마3 볼륨 필 리프팅 젤 세트"></button>
-        <div class="item-info">
-          <p class="card-body">집에서 얼굴 탄력과 윤곽 관리를 하는 써마3 리프팅 기기와 전용 볼륨 필 리프팅 젤을 함께 구성한 세트입니다. 기기 단품보다 1만 원만 더하면 전용 젤까지 함께 받아요. 사용 전에는 전용 젤을 충분히 바르고, 피부가 붉어지거나 따가우면 바로 멈춰 주세요.</p>
-          <div class="price">129,000원</div>
-          <p class="card-meta">12월 25일 기준</p>
-        </div>
-      </div>
-      <p class="notice" style="padding:8px 0 0">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <div class="card-foot" style="flex-direction:column">
-        <a class="btn btn-key" href="https://link.coupang.com/a/jJSRrv0OXY">상품 보러가기</a>
-        <a class="btn btn-soft" href="https://m.blog.naver.com/redcarpet1_/224530661849">블로그 글 읽기</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22v-5"/>
-          <path d="M9 8V2"/>
-          <path d="M15 8V2"/>
-          <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>
-        </svg>
-        <div class="card-title-wrap">
-          <h2 class="card-title">현대일렉트릭 국산 과부하차단 멀티탭</h2>
-          <p class="card-meta">개별 스위치 · 3구 · 1.5미터</p>
-        </div>
-      </div>
-      <div class="item-showcase">
-        <button class="item-photo-btn" data-zoom="item-multitap.jpg"><img src="item-multitap.jpg" alt="현대일렉트릭 과부하차단 멀티탭"></button>
-        <div class="item-info">
-          <p class="card-body">겨울철 전열기구 과부하를 막기 위해 꼭 확인해야 할 차단 기능과 개별 스위치를 갖춘 기본형 국산 제품입니다.</p>
-          <div class="price">13,200원</div>
-        </div>
-      </div>
-      <div class="card-foot">
-        <a class="btn btn-key" href="https://link.coupang.com/a/jBxHq7vtuu">상품 보러가기</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="8.5" y="8.5" width="7" height="12.5" rx="2"/>
-          <path d="M10.5 8.5V6.5h3v2"/>
-          <path d="M15.5 5.5 18 4.5"/>
-          <path d="M13.5 6.5c2.5 0 4.5 1.6 5 4"/>
-          <path d="M6 12.5h2.5"/>
-          <path d="M14 12h1.6M14 15h1.6"/>
-        </svg>
-        <div class="card-title-wrap">
-          <h2 class="card-title">아이로드 자동차겸용 분말 소화기</h2>
-          <p class="card-meta">1.5킬로그램 · 5인승 이상 의무 비치</p>
-        </div>
-      </div>
-      <div class="item-showcase">
-        <button class="item-photo-btn" data-zoom="item-extinguisher.jpg"><img src="item-extinguisher.jpg" alt="아이로드 자동차겸용 분말 소화기"></button>
-        <div class="item-info">
-          <p class="card-body">작년 12월부터 5인승 이상 승용차도 차량용 소화기가 의무화되었습니다. 운전석 가까이 두기 좋은 규격 제품입니다.</p>
-          <div class="price">23,500원</div>
-        </div>
-      </div>
-      <div class="card-foot">
-        <a class="btn btn-key" href="https://link.coupang.com/a/jzMoY0Cn2B">상품 보러가기</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="7" y="10.5" width="10" height="10.5" rx="2.5"/>
-          <path d="M9.5 13.5v3.5"/>
-          <path d="M12 3.5c-1.2 1.6-1.8 2.6-1.8 3.4a1.8 1.8 0 0 0 3.6 0c0-.8-.6-1.8-1.8-3.4Z"/>
-          <path d="M12 17.5h1"/>
-        </svg>
-        <div class="card-title-wrap">
-          <h2 class="card-title">듀플렉스 3.5리터 초음파 가습기</h2>
-          <p class="card-meta">위에서 물 붓는 방식 · 넉넉한 용량</p>
-        </div>
-      </div>
-      <div class="item-showcase">
-        <button class="item-photo-btn" data-zoom="item-humidifier.jpg"><img src="item-humidifier.jpg" alt="듀플렉스 3.5리터 초음파 가습기"></button>
-        <div class="item-info">
-          <p class="card-body">건조한 사무실 책상이나 안방에 두고 쓰기 편한 대용량 가습기입니다.</p>
-          <div class="price">23,800원</div>
-        </div>
-      </div>
-      <div class="card-foot">
-        <a class="btn btn-key" href="https://naver.me/FIcB21LJ">상품 보러가기</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6.5 9v6M3.5 10.5v3M17.5 9v6M20.5 10.5v3M6.5 12h11"/>
-        </svg>
-        <div class="card-title-wrap">
-          <h2 class="card-title">펄스로프 전신 연소 트레이닝 로프</h2>
-          <p class="card-meta">4×46센티미터 · 1평 공간 전신 운동 · 무료배송</p>
-        </div>
-      </div>
-      <div class="item-showcase">
-        <button class="item-photo-btn" data-zoom="item-pulserope.jpg"><img src="item-pulserope.jpg" alt="펄스로프 전신 연소 트레이닝 로프"></button>
-        <div class="item-info">
-          <p class="card-body">줄 없이 짧은 주름 로프를 흔드는 방식이라 좁은 거실에서도 층간소음 걱정이 적어요. 30초씩 나눠 몸에 무리가 가지 않는 강도로 시작하시고, 손목·어깨·허리에 병이 있으면 의사와 먼저 상의하세요.</p>
-          <div class="price">48,900원</div>
-        </div>
-      </div>
-      <p class="notice" style="padding:8px 0 0">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <div class="card-foot" style="flex-direction:column">
-        <a class="btn btn-key" href="https://link.coupang.com/a/jGp7NPjfnE">상품 보러가기</a>
-        <a class="btn btn-soft" href="https://m.blog.naver.com/redcarpet1_/224526621808">블로그 글 읽기</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="5" y="9" width="14" height="10.5" rx="2.5"/>
-          <path d="M7 9V7.2A1.2 1.2 0 0 1 8.2 6h7.6A1.2 1.2 0 0 1 17 7.2V9"/>
-          <path d="M5 12.5h14M10.5 15.5h3"/>
-        </svg>
-        <div class="card-title-wrap">
-          <h2 class="card-title">셀리맥스 어성초 지우개 필링 패드 60매</h2>
-          <p class="card-meta">60매 · 125밀리리터 · 양면 패드 · 로켓배송</p>
-        </div>
-      </div>
-      <div class="item-showcase">
-        <button class="item-photo-btn" data-zoom="item-celimax.jpg"><img src="item-celimax.jpg" alt="셀리맥스 어성초 지우개 필링 패드 60매"></button>
-        <div class="item-info">
-          <p class="card-body">겨울철 세안 뒤 피부 결을 정돈하고 싶은 날 보조로 쓰는 양면 패드입니다. 엠보싱 면으로 부드럽게 닦고 거즈 면으로 코 옆·턱처럼 각질이 쌓이기 쉬운 곳을 한 번 더 닦은 뒤, 남은 토너를 가볍게 두드려 흡수시켜요. 상처나 붉어짐·가려움이 있는 날에는 쉬시고, 쓰고 나면 보습제를 충분히 발라 주세요. 아토피피부염·습진처럼 염증이 있는 시기에는 병원 처방 치료와 보습제가 먼저입니다.</p>
-          <div class="price">9,000원</div>
-          <p class="card-meta">정가 17,000원 · 12월 23일 기준</p>
-        </div>
-      </div>
-      <p class="notice" style="padding:8px 0 0">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <div class="card-foot" style="flex-direction:column">
-        <a class="btn btn-key" href="https://link.coupang.com/a/jH4CIQjSa4">쿠팡에서 보기</a>
-        <a class="btn btn-soft" href="https://m.blog.naver.com/redcarpet1_/224528209860">블로그 글 읽기</a>
-      </div>
-    </article>
-
-        <article class="card">
-      <div class="card-head">
-        <div class="card-title-wrap">
-          <h2 class="card-title">테크앤머니 내 스토어</h2>
-          <p class="card-meta">직접 고른 생활용품 10선</p>
-        </div>
-      </div>
-      <p class="card-body">테크앤머니가 직접 판매하는 생활용품 열 가지는 「내 스토어」 탭에 따로 모아 두었어요. 휴지통 30리터도 그곳에서 보실 수 있습니다.</p>
-      <div class="card-foot">
-        <button class="btn btn-key" data-goto="store">내 스토어 보러가기</button>
-      </div>
-    </article>
-
-<p class="notice">위의 쿠팡 파트너스 링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받으며, 네이버 링크는 네이버 쇼핑 커넥트 활동의 일환으로 판매 발생 시 수수료를 제공받습니다.</p>
-  </section>
-
-  <section class="panel" id="panel-safety">
-    <article class="card card-partner">
-      <div class="card-head">
-        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6.2L12 3.5Z"/>
-          <path d="m8.8 12 2.2 2.2 4.2-4.4"/>
-        </svg>
-        <div class="card-title-wrap">
-          <h2 class="card-title">메리츠화재 파트너스</h2>
-          <p class="card-meta">레드카펫 · 정식 설계사</p>
-        </div>
-      </div>
-      <p class="card-body">화재·운전자·실손보험 등 생활 속 보험 상담을 도와드립니다. 가입하신 보험의 궁금한 점이 있으셔도 편하게 물어보세요.</p>
-      <div class="card-foot">
-        <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">카카오톡으로 보험 상담하기</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6.2L12 3.5Z"/>
-          <path d="m8.8 12 2.2 2.2 4.2-4.4"/>
-        </svg>
-        <div class="card-title-wrap">
-          <h2 class="card-title">겨울철 집과 이웃을 지키는 상식</h2>
-          <p class="card-meta">항목을 누르면 자세한 안내가 열립니다</p>
-        </div>
-      </div>
-      <button class="banner-btn" data-zoom="safety-hero.png"><img src="safety-hero.png" alt="겨울철 따뜻한 거실과 생활 안전"></button>
-      <div class="list">
-        <button class="list-btn" data-detail="safety-heater">
-          <div>
-            <strong>1. 전기히터는 벽 콘센트에 바로 꽂기</strong>
-            문어발 멀티탭 화재 예방법 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-car">
-          <div>
-            <strong>2. 5인승 이상 승용차 소화기 의무</strong>
-            차량 화재 대비와 비치 기준 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-liability">
-          <div>
-            <strong>3. 화재배상 vs 일상생활 배상 구분하기</strong>
-            우리 집 불이나 누수로 이웃집에 피해가 갔을 때
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-ice">
-          <div>
-            <strong>4. 겨울철 도로 살얼음, 맑은 날 더 위험합니다</strong>
-            빙판길 대처와 자동차보험·운전자보험 상식 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-fall">
-          <div>
-            <strong>5. 겨울철 빙판길 낙상, 손목·고관절 골절 예방</strong>
-            낙상 예방 수칙과 골절진단비·실손보험 상식 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-exercise">
-          <div>
-            <strong>6. 겨울철 집 안 1평 실내운동, 중년 대사·관절 건강</strong>
-            상해·질병 구분과 실손보험 상식 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-skin">
-          <div>
-            <strong>7. 겨울철 건조한 피부, 각질·장벽 관리와 피부과 진료</strong>
-            급여·비급여 구분과 실손보험 상식 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-hygiene">
-          <div>
-            <strong>8. 겨울철 닫아 둔 집 안 공기, 쓰레기통 악취·곰팡이 관리 습관</strong>
-            호흡기 질환 실손·질병입원일당 상식 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-homecare">
-          <div>
-            <strong>9. 중년 피부 탄력과 겨울 홈케어, 집에서 미용기기 쓰기 전에 알아야 할 것</strong>
-            화상·접촉피부염 주의와 실손·화상진단비 상식 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-cardio">
-          <div>
-            <strong>10. 겨울철 한파와 혈압 급변, 아침 외출 전 심뇌혈관 예방 수칙</strong>
-            뇌·심장 진단비와 산정특례·실손 상식 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-stomach">
-          <div>
-            <strong>11. 연말 모임 잦은 겨울철 속쓰림·역류성 식도염, 식후 3시간 습관</strong>
-            위·대장 내시경 건강검진과 실손·질병수술비 상식 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-eye">
-          <div>
-            <strong>12. 겨울철 난방·건조한 실내와 눈 피로·안구건조증, 40도 온찜질·인공눈물 습관</strong>
-            백내장 수술 건강보험·실손·질병수술비 상식 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-        <button class="list-btn" data-detail="safety-sleep">
-          <div>
-            <strong>13. 겨울철 코골이·수면무호흡증과 숙면 습관, 수면다원검사·양압기 급여</strong>
-            수면다원검사·양압기 건강보험 급여와 실손·질병수술비 상식 보기
-          </div>
-          <svg class="chevron" aria-hidden="true"><use href="/store/#glyph-chevron-right"></use></svg>
-        </button>
-      </div>
-      <div class="card-foot" style="flex-direction:column">
-        <a class="btn btn-key" href="https://open.kakao.com/o/s3XfPB1i">안전·보험 상식 물어보기</a>
-        <p class="notice" style="text-align:center;padding:2px 0 0">보험 상담 · 메리츠화재 파트너스 레드카펫</p>
-      </div>
-    </article>
-  </section>
-
-  <section class="panel active" id="panel-store">
-    <article class="card store-head">
-      <div class="card-head">
-        <svg class="card-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/>
-          <path d="M9 8V6.4a3 3 0 0 1 6 0V8"/>
-        </svg>
-        <div class="card-title-wrap">
-          <h2 class="card-title">테크앤머니 스토어</h2>
-          <p class="card-meta">직접 선별한 생활용품 13선</p>
-        </div>
-      </div>
-      <p class="card-body">테크앤머니가 직접 골라 쿠팡에서 판매하는 생활용품 열세 가지입니다. 인스타그램 릴스에 나온 01번~10번 번호 그대로 상품을 찾을 수 있어요. 모두 무료배송이고, 사진을 누르면 크게 볼 수 있어요. 가격은 12월 29일 밤 기준입니다.</p>
-    </article>
-
-    <div class="store-filter" role="group" aria-label="상품 분류">
-      <button class="filter-btn active" data-filter="all" aria-pressed="true">전체(13)</button>
-      <button class="filter-btn" data-filter="storage" aria-pressed="false">수납·선반(8)</button>
-      <button class="filter-btn" data-filter="kitchen" aria-pressed="false">주방·생활(5)</button>
+  <div class="toolbar" role="search" aria-label="상품 검색과 번호 바로가기">
+    <div class="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 01, 샤워커튼봉, 행거..." aria-label="번호 또는 상품명 검색">
+      <button type="button" class="search-clear" id="search-clear" aria-label="검색어 지우기" hidden>✕</button>
     </div>
-
-    <div class="store-grid" id="store-grid">
-    <article class="card store-card" data-cat="kitchen">
-      <div class="store-thumb">
-        <button class="store-photo" data-zoom="store-shower-rod.jpg" aria-label="01번 키밍 욕실 ㄷ자 샤워커튼봉 사진 크게 보기"><img src="store-shower-rod.jpg" alt="01번 키밍 욕실 ㄷ자 샤워커튼봉"></button>
-        <span class="store-num" aria-hidden="true">01번</span>
-      </div>
-      <h3 class="store-name">키밍 욕실 ㄷ자 샤워커튼봉</h3>
-      <p class="store-line">욕실 코너에 다는 ㄷ자 스테인리스 샤워커튼봉 110cm, 커튼 별도</p>
-      <div class="store-price-row">
-        <span class="store-price">56,780원</span>
-        <span class="store-was">72,900원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9121047459?itemId=27448323563&amp;vendorItemId=96531850414" aria-label="01번 키밍 욕실 ㄷ자 샤워커튼봉 스토어에서 보기">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="storage">
-      <div class="store-thumb">
-        <button class="store-photo" data-zoom="store-hanger.jpg" aria-label="02번 회전식 트리플 옷걸이 행거 사진 크게 보기"><img src="store-hanger.jpg" alt="02번 회전식 트리플 옷걸이 행거"></button>
-        <span class="store-num" aria-hidden="true">02번</span>
-      </div>
-      <h3 class="store-name">회전식 트리플 옷걸이 행거</h3>
-      <p class="store-line">360도 회전하는 2단 옷걸이 행거, 블랙·화이트와 바퀴 유무 선택</p>
-      <div class="store-price-row">
-        <span class="store-price">47,000원~</span>
-        <span class="store-was">55,900원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/7735228505?itemId=17971669599&amp;vendorItemId=96531871905" aria-label="02번 회전식 트리플 옷걸이 행거 스토어에서 보기">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="storage">
-      <div class="store-thumb">
-        <button class="store-photo" data-zoom="store-booth.jpg" aria-label="03번 접이식 간이 가판대 사진 크게 보기"><img src="store-booth.jpg" alt="03번 접이식 간이 가판대"></button>
-        <span class="store-num" aria-hidden="true">03번</span>
-      </div>
-      <h3 class="store-name">접이식 간이 가판대</h3>
-      <p class="store-line">접어서 가방에 넣어 이동하는 50×90cm 알루미늄 간이 가판대</p>
-      <div class="store-price-row">
-        <span class="store-price">71,500원</span>
-        <span class="store-was">79,900원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/8853427997?itemId=28215805584&amp;vendorItemId=96531894326" aria-label="03번 접이식 간이 가판대 스토어에서 보기">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="kitchen">
-      <div class="store-thumb">
-        <button class="store-photo" data-zoom="item-trashcan.jpg" aria-label="04번 무소음 스텐페달휴지통 30L 사진 크게 보기"><img src="item-trashcan.jpg" alt="04번 무소음 스텐페달휴지통 30L"></button>
-        <span class="store-num" aria-hidden="true">04번</span>
-      </div>
-      <h3 class="store-name">무소음 스텐페달휴지통 30L</h3>
-      <p class="store-line">발로 밟아 열고 소리 없이 닫히는 스테인리스 30리터 휴지통</p>
-      <div class="store-price-row">
-        <span class="store-price">59,800원</span>
-        <span class="store-was">69,900원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9745386754?itemId=29173609672&amp;vendorItemId=96517727262" aria-label="04번 무소음 스텐페달휴지통 30L 스토어에서 보기">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="kitchen">
-      <div class="store-thumb">
-        <button class="store-photo" data-zoom="store-soundproof.jpg" aria-label="05번 방마다방음 현관문 방음재 사진 크게 보기"><img src="store-soundproof.jpg" alt="05번 방마다방음 현관문 방음재"></button>
-        <span class="store-num" aria-hidden="true">05번</span>
-      </div>
-      <h3 class="store-name">방마다방음 현관문 방음재</h3>
-      <p class="store-line">현관문에 붙여 문 여닫는 소리와 바깥 소음을 줄이는 방음판</p>
-      <div class="store-price-row">
-        <span class="store-price">158,900원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/8665917196?itemId=16836983925&amp;vendorItemId=96518328298" aria-label="05번 방마다방음 현관문 방음재 스토어에서 보기">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="kitchen">
-      <div class="store-thumb">
-        <button class="store-photo" data-zoom="store-cereal.jpg" aria-label="06번 대용량 시리얼 디스펜서 사진 크게 보기"><img src="store-cereal.jpg" alt="06번 대용량 시리얼 디스펜서"></button>
-        <span class="store-num" aria-hidden="true">06번</span>
-      </div>
-      <h3 class="store-name">대용량 시리얼 디스펜서</h3>
-      <p class="store-line">눌러서 한 잔씩 덜어 먹는 유리 시리얼 통, 7.5·10리터</p>
-      <div class="store-price-row">
-        <span class="store-price">87,800원~</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884597445?itemId=29615568281&amp;vendorItemId=96517810875" aria-label="06번 대용량 시리얼 디스펜서 스토어에서 보기">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="storage">
-      <div class="store-thumb">
-        <button class="store-photo" data-zoom="store-shelf.jpg" aria-label="07번 5단 메탈 철제선반 사진 크게 보기"><img src="store-shelf.jpg" alt="07번 5단 메탈 철제선반"></button>
-        <span class="store-num" aria-hidden="true">07번</span>
-      </div>
-      <h3 class="store-name">5단 메탈 철제선반</h3>
-      <p class="store-line">좁은 자리도 위로 쌓아 쓰는 900×400×1800 철제 선반</p>
-      <div class="store-price-row">
-        <span class="store-price">59,590원~</span>
-        <span class="store-was">79,000원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9762686280?itemId=29221498477&amp;vendorItemId=96517750131" aria-label="07번 5단 메탈 철제선반 스토어에서 보기">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="storage">
-      <div class="store-thumb">
-        <button class="store-photo" data-zoom="store-washerangle.jpg" aria-label="08번 세탁기앵글90 2단 180 사진 크게 보기"><img src="store-washerangle.jpg" alt="08번 세탁기앵글90 2단 180"></button>
-        <span class="store-num" aria-hidden="true">08번</span>
-      </div>
-      <h3 class="store-name">세탁기앵글90 2단 180</h3>
-      <p class="store-line">세탁기 위 빈 공간을 2단 수납장으로 바꾸는 철제 앵글</p>
-      <div class="store-price-row">
-        <span class="store-price">86,600원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9797663241?itemId=29337324138&amp;vendorItemId=96518320202" aria-label="08번 세탁기앵글90 2단 180 스토어에서 보기">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="kitchen">
-      <div class="store-thumb">
-        <button class="store-photo" data-zoom="store-grill.jpg" aria-label="09번 자연석 돌 구이판 사진 크게 보기"><img src="store-grill.jpg" alt="09번 자연석 돌 구이판"></button>
-        <span class="store-num" aria-hidden="true">09번</span>
-      </div>
-      <h3 class="store-name">자연석 돌 구이판</h3>
-      <p class="store-line">가스불 위에서도 고르게 익는 두툼한 자연석 구이판</p>
-      <div class="store-price-row">
-        <span class="store-price">82,000원~</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884591096?itemId=29615542619&amp;vendorItemId=96517786404" aria-label="09번 자연석 돌 구이판 스토어에서 보기">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="storage">
-      <div class="store-thumb">
-        <button class="store-photo" data-zoom="store-bookcart.jpg" aria-label="10번 국산 북카트 북선반 트롤리 사진 크게 보기"><img src="store-bookcart.jpg" alt="10번 국산 북카트 북선반 트롤리"></button>
-        <span class="store-num" aria-hidden="true">10번</span>
-      </div>
-      <h3 class="store-name">국산 북카트 북선반 트롤리</h3>
-      <p class="store-line">책과 잡지를 세워 꽂아 두는 바퀴 달린 2단 국산 북카트</p>
-      <div class="store-price-row">
-        <span class="store-price">69,900원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884605361?itemId=29615597875&amp;vendorItemId=96517839866" aria-label="10번 국산 북카트 북선반 트롤리 스토어에서 보기">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="storage">
-      <button class="store-photo" data-zoom="store-trolley3.jpg" aria-label="월넛우드 3단 대 트롤리 사진 크게 보기"><img src="store-trolley3.jpg" alt="월넛우드 3단 대 트롤리"></button>
-      <h3 class="store-name">월넛우드 3단 대 트롤리</h3>
-      <p class="store-line">넓은 3단 상판에 손잡이와 바퀴를 더한 원목 트롤리</p>
-      <div class="store-price-row">
-        <span class="store-price">158,400원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9561619528?itemId=28534004817&amp;vendorItemId=96518312055">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="storage">
-      <button class="store-photo" data-zoom="store-trolley2.jpg" aria-label="월넛우드 2단 중 트롤리 사진 크게 보기"><img src="store-trolley2.jpg" alt="월넛우드 2단 중 트롤리"></button>
-      <h3 class="store-name">월넛우드 2단 중 트롤리</h3>
-      <p class="store-line">좁은 자리에도 들어가는 2단 원목 트롤리</p>
-      <div class="store-price-row">
-        <span class="store-price">126,900원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/8644840678?itemId=25091138722&amp;vendorItemId=96518304673">스토어에서 보기</a>
-    </article>
-
-    <article class="card store-card" data-cat="storage">
-      <button class="store-photo" data-zoom="store-pp3.jpg" aria-label="플라스틱 피피 3단 특대 트롤리 사진 크게 보기"><img src="store-pp3.jpg" alt="플라스틱 피피 3단 특대 트롤리"></button>
-      <h3 class="store-name">플라스틱 피피 3단 특대 트롤리</h3>
-      <p class="store-line">물기 많은 주방에도 부담 없는 플라스틱 3단 대형 트롤리</p>
-      <div class="store-price-row">
-        <span class="store-price">103,900원</span>
-      </div>
-      <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9884743603?itemId=29616072273&amp;vendorItemId=96518291599">스토어에서 보기</a>
-    </article>
+    <div class="chips num-chips" role="group" aria-label="번호 빠른 선택">
+        <button type="button" class="chip num-chip active" data-num="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip num-chip" data-num="01" aria-pressed="false">01</button>
+        <button type="button" class="chip num-chip" data-num="02" aria-pressed="false">02</button>
+        <button type="button" class="chip num-chip" data-num="03" aria-pressed="false">03</button>
+        <button type="button" class="chip num-chip" data-num="04" aria-pressed="false">04</button>
+        <button type="button" class="chip num-chip" data-num="05" aria-pressed="false">05</button>
+        <button type="button" class="chip num-chip" data-num="06" aria-pressed="false">06</button>
+        <button type="button" class="chip num-chip" data-num="07" aria-pressed="false">07</button>
+        <button type="button" class="chip num-chip" data-num="08" aria-pressed="false">08</button>
+        <button type="button" class="chip num-chip" data-num="09" aria-pressed="false">09</button>
+        <button type="button" class="chip num-chip" data-num="10" aria-pressed="false">10</button>
+        <button type="button" class="chip num-chip" data-num="trolley" aria-pressed="false">트롤리</button>
     </div>
-
-    <p class="notice">가격과 재고는 쿠팡 사정에 따라 바뀔 수 있어요. 실제 가격은 「스토어에서 보기」를 눌러 쿠팡 상품 화면에서 확인해 주세요.</p>
-  </section>
-</div>
-
-<div class="sheet-bg" id="sheet-bg">
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <div class="sheet-top">
-      <div>
-        <h3 class="sheet-title" id="sheet-title"></h3>
-        <p class="sheet-sub" id="sheet-sub"></p>
-      </div>
-      <button class="sheet-close" id="sheet-close" aria-label="닫기">
-        <svg class="glyph" aria-hidden="true"><use href="/store/#glyph-x"></use></svg>
-      </button>
-    </div>
-    <div class="sheet-photos" id="sheet-photos"></div>
-    <div class="sheet-body" id="sheet-body"></div>
-    <div class="sheet-actions" id="sheet-actions"></div>
   </div>
+
+  <section class="section-bar" aria-label="상품 분류와 결과">
+    <div class="chips cat-chips" role="group" aria-label="상품 분류">
+        <button type="button" class="chip cat-chip active" data-cat="all" aria-pressed="true">전체(13)</button>
+        <button type="button" class="chip cat-chip" data-cat="storage" aria-pressed="false">수납·선반(8)</button>
+        <button type="button" class="chip cat-chip" data-cat="kitchen" aria-pressed="false">주방·생활(5)</button>
+    </div>
+    <div class="status-row">
+      <p class="status" id="status" aria-live="polite">전체 13개 상품</p>
+      <button type="button" class="reset" id="reset" hidden>전체 보기</button>
+    </div>
+  </section>
+
+  <div class="store-grid" id="store-grid">
+    <article class="store-card" data-num="01" data-cat="kitchen" data-q="키밍 욕실 ㄷ자 샤워커튼봉 욕실 코너에 다는 ㄷ자 스테인리스 샤워커튼봉 110cm, 커튼 별도 주방·생활 01 01번 1번">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-shower-rod.jpg" data-caption="01번 키밍 욕실 ㄷ자 샤워커튼봉" aria-label="01번 키밍 욕실 ㄷ자 샤워커튼봉 사진 크게 보기">
+          <img src="store-shower-rod.jpg" alt="01번 키밍 욕실 ㄷ자 샤워커튼봉" decoding="async">
+        </button>
+        <span class="num" aria-hidden="true">01번</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">키밍 욕실 ㄷ자 샤워커튼봉</h3>
+      <p class="line">욕실 코너에 다는 ㄷ자 스테인리스 샤워커튼봉 110cm, 커튼 별도</p>
+      <div class="price-row">
+        <span class="rate">22%</span>
+        <span class="price">56,780원</span>
+        <span class="was">72,900원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/9121047459?itemId=27448323563&amp;vendorItemId=96531850414" target="_blank" rel="noopener" aria-label="01번 키밍 욕실 ㄷ자 샤워커튼봉 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="02" data-cat="storage" data-q="회전식 트리플 옷걸이 행거 360도 회전하는 2단 옷걸이 행거, 블랙·화이트와 바퀴 유무 선택 수납·선반 02 02번 2번">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-hanger.jpg" data-caption="02번 회전식 트리플 옷걸이 행거" aria-label="02번 회전식 트리플 옷걸이 행거 사진 크게 보기">
+          <img src="store-hanger.jpg" alt="02번 회전식 트리플 옷걸이 행거" decoding="async">
+        </button>
+        <span class="num" aria-hidden="true">02번</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">회전식 트리플 옷걸이 행거</h3>
+      <p class="line">360도 회전하는 2단 옷걸이 행거, 블랙·화이트와 바퀴 유무 선택</p>
+      <div class="price-row">
+        <span class="rate">16%</span>
+        <span class="price">47,000원~</span>
+        <span class="was">55,900원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/7735228505?itemId=17971669599&amp;vendorItemId=96531871905" target="_blank" rel="noopener" aria-label="02번 회전식 트리플 옷걸이 행거 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="03" data-cat="storage" data-q="접이식 간이 가판대 접어서 가방에 넣어 이동하는 50×90cm 알루미늄 간이 가판대 수납·선반 03 03번 3번">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-booth.jpg" data-caption="03번 접이식 간이 가판대" aria-label="03번 접이식 간이 가판대 사진 크게 보기">
+          <img src="store-booth.jpg" alt="03번 접이식 간이 가판대" decoding="async">
+        </button>
+        <span class="num" aria-hidden="true">03번</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">접이식 간이 가판대</h3>
+      <p class="line">접어서 가방에 넣어 이동하는 50×90cm 알루미늄 간이 가판대</p>
+      <div class="price-row">
+        <span class="rate">11%</span>
+        <span class="price">71,500원</span>
+        <span class="was">79,900원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/8853427997?itemId=28215805584&amp;vendorItemId=96531894326" target="_blank" rel="noopener" aria-label="03번 접이식 간이 가판대 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="04" data-cat="kitchen" data-q="무소음 스텐페달휴지통 30l 발로 밟아 열고 소리 없이 닫히는 스테인리스 30리터 휴지통 주방·생활 04 04번 4번">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="item-trashcan.jpg" data-caption="04번 무소음 스텐페달휴지통 30L" aria-label="04번 무소음 스텐페달휴지통 30L 사진 크게 보기">
+          <img src="item-trashcan.jpg" alt="04번 무소음 스텐페달휴지통 30L" decoding="async">
+        </button>
+        <span class="num" aria-hidden="true">04번</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">무소음 스텐페달휴지통 30L</h3>
+      <p class="line">발로 밟아 열고 소리 없이 닫히는 스테인리스 30리터 휴지통</p>
+      <div class="price-row">
+        <span class="rate">14%</span>
+        <span class="price">59,800원</span>
+        <span class="was">69,900원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/9745386754?itemId=29173609672&amp;vendorItemId=96517727262" target="_blank" rel="noopener" aria-label="04번 무소음 스텐페달휴지통 30L 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="05" data-cat="kitchen" data-q="방마다방음 현관문 방음재 현관문에 붙여 문 여닫는 소리와 바깥 소음을 줄이는 방음판 주방·생활 05 05번 5번">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-soundproof.jpg" data-caption="05번 방마다방음 현관문 방음재" aria-label="05번 방마다방음 현관문 방음재 사진 크게 보기">
+          <img src="store-soundproof.jpg" alt="05번 방마다방음 현관문 방음재" decoding="async">
+        </button>
+        <span class="num" aria-hidden="true">05번</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">방마다방음 현관문 방음재</h3>
+      <p class="line">현관문에 붙여 문 여닫는 소리와 바깥 소음을 줄이는 방음판</p>
+      <div class="price-row">
+        <span class="price">158,900원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/8665917196?itemId=16836983925&amp;vendorItemId=96518328298" target="_blank" rel="noopener" aria-label="05번 방마다방음 현관문 방음재 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="06" data-cat="kitchen" data-q="대용량 시리얼 디스펜서 눌러서 한 잔씩 덜어 먹는 유리 시리얼 통, 7.5·10리터 주방·생활 06 06번 6번">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-cereal.jpg" data-caption="06번 대용량 시리얼 디스펜서" aria-label="06번 대용량 시리얼 디스펜서 사진 크게 보기">
+          <img src="store-cereal.jpg" alt="06번 대용량 시리얼 디스펜서" decoding="async">
+        </button>
+        <span class="num" aria-hidden="true">06번</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">대용량 시리얼 디스펜서</h3>
+      <p class="line">눌러서 한 잔씩 덜어 먹는 유리 시리얼 통, 7.5·10리터</p>
+      <div class="price-row">
+        <span class="price">87,800원~</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/9884597445?itemId=29615568281&amp;vendorItemId=96517810875" target="_blank" rel="noopener" aria-label="06번 대용량 시리얼 디스펜서 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="07" data-cat="storage" data-q="5단 메탈 철제선반 좁은 자리도 위로 쌓아 쓰는 900×400×1800 철제 선반 수납·선반 07 07번 7번">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-shelf.jpg" data-caption="07번 5단 메탈 철제선반" aria-label="07번 5단 메탈 철제선반 사진 크게 보기">
+          <img src="store-shelf.jpg" alt="07번 5단 메탈 철제선반" decoding="async">
+        </button>
+        <span class="num" aria-hidden="true">07번</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">5단 메탈 철제선반</h3>
+      <p class="line">좁은 자리도 위로 쌓아 쓰는 900×400×1800 철제 선반</p>
+      <div class="price-row">
+        <span class="rate">25%</span>
+        <span class="price">59,590원~</span>
+        <span class="was">79,000원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/9762686280?itemId=29221498477&amp;vendorItemId=96517750131" target="_blank" rel="noopener" aria-label="07번 5단 메탈 철제선반 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="08" data-cat="storage" data-q="세탁기앵글90 2단 180 세탁기 위 빈 공간을 2단 수납장으로 바꾸는 철제 앵글 수납·선반 08 08번 8번">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-washerangle.jpg" data-caption="08번 세탁기앵글90 2단 180" aria-label="08번 세탁기앵글90 2단 180 사진 크게 보기">
+          <img src="store-washerangle.jpg" alt="08번 세탁기앵글90 2단 180" decoding="async">
+        </button>
+        <span class="num" aria-hidden="true">08번</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">세탁기앵글90 2단 180</h3>
+      <p class="line">세탁기 위 빈 공간을 2단 수납장으로 바꾸는 철제 앵글</p>
+      <div class="price-row">
+        <span class="price">86,600원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/9797663241?itemId=29337324138&amp;vendorItemId=96518320202" target="_blank" rel="noopener" aria-label="08번 세탁기앵글90 2단 180 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="09" data-cat="kitchen" data-q="자연석 돌 구이판 가스불 위에서도 고르게 익는 두툼한 자연석 구이판 주방·생활 09 09번 9번">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-grill.jpg" data-caption="09번 자연석 돌 구이판" aria-label="09번 자연석 돌 구이판 사진 크게 보기">
+          <img src="store-grill.jpg" alt="09번 자연석 돌 구이판" decoding="async">
+        </button>
+        <span class="num" aria-hidden="true">09번</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">자연석 돌 구이판</h3>
+      <p class="line">가스불 위에서도 고르게 익는 두툼한 자연석 구이판</p>
+      <div class="price-row">
+        <span class="price">82,000원~</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/9884591096?itemId=29615542619&amp;vendorItemId=96517786404" target="_blank" rel="noopener" aria-label="09번 자연석 돌 구이판 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="10" data-cat="storage" data-q="국산 북카트 북선반 트롤리 책과 잡지를 세워 꽂아 두는 바퀴 달린 2단 국산 북카트 수납·선반 10 10번 10번">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-bookcart.jpg" data-caption="10번 국산 북카트 북선반 트롤리" aria-label="10번 국산 북카트 북선반 트롤리 사진 크게 보기">
+          <img src="store-bookcart.jpg" alt="10번 국산 북카트 북선반 트롤리" decoding="async">
+        </button>
+        <span class="num" aria-hidden="true">10번</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">국산 북카트 북선반 트롤리</h3>
+      <p class="line">책과 잡지를 세워 꽂아 두는 바퀴 달린 2단 국산 북카트</p>
+      <div class="price-row">
+        <span class="price">69,900원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/9884605361?itemId=29615597875&amp;vendorItemId=96517839866" target="_blank" rel="noopener" aria-label="10번 국산 북카트 북선반 트롤리 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="trolley" data-cat="storage" data-q="월넛우드 3단 대 트롤리 넓은 3단 상판에 손잡이와 바퀴를 더한 원목 트롤리 수납·선반">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-trolley3.jpg" data-caption="월넛우드 3단 대 트롤리" aria-label="월넛우드 3단 대 트롤리 사진 크게 보기">
+          <img src="store-trolley3.jpg" alt="월넛우드 3단 대 트롤리" decoding="async">
+        </button>
+        <span class="num trolley" aria-hidden="true">트롤리</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">월넛우드 3단 대 트롤리</h3>
+      <p class="line">넓은 3단 상판에 손잡이와 바퀴를 더한 원목 트롤리</p>
+      <div class="price-row">
+        <span class="price">158,400원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/9561619528?itemId=28534004817&amp;vendorItemId=96518312055" target="_blank" rel="noopener" aria-label="월넛우드 3단 대 트롤리 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="trolley" data-cat="storage" data-q="월넛우드 2단 중 트롤리 좁은 자리에도 들어가는 2단 원목 트롤리 수납·선반">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-trolley2.jpg" data-caption="월넛우드 2단 중 트롤리" aria-label="월넛우드 2단 중 트롤리 사진 크게 보기">
+          <img src="store-trolley2.jpg" alt="월넛우드 2단 중 트롤리" decoding="async">
+        </button>
+        <span class="num trolley" aria-hidden="true">트롤리</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">월넛우드 2단 중 트롤리</h3>
+      <p class="line">좁은 자리에도 들어가는 2단 원목 트롤리</p>
+      <div class="price-row">
+        <span class="price">126,900원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/8644840678?itemId=25091138722&amp;vendorItemId=96518304673" target="_blank" rel="noopener" aria-label="월넛우드 2단 중 트롤리 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="store-card" data-num="trolley" data-cat="storage" data-q="플라스틱 피피 3단 특대 트롤리 물기 많은 주방에도 부담 없는 플라스틱 3단 대형 트롤리 수납·선반">
+      <div class="thumb">
+        <button type="button" class="photo" data-zoom="store-pp3.jpg" data-caption="플라스틱 피피 3단 특대 트롤리" aria-label="플라스틱 피피 3단 특대 트롤리 사진 크게 보기">
+          <img src="store-pp3.jpg" alt="플라스틱 피피 3단 특대 트롤리" decoding="async">
+        </button>
+        <span class="num trolley" aria-hidden="true">트롤리</span>
+        <span class="ship" aria-hidden="true">무료배송</span>
+      </div>
+      <h3 class="name">플라스틱 피피 3단 특대 트롤리</h3>
+      <p class="line">물기 많은 주방에도 부담 없는 플라스틱 3단 대형 트롤리</p>
+      <div class="price-row">
+        <span class="price">103,900원</span>
+      </div>
+      <a class="go" href="https://www.coupang.com/vp/products/9884743603?itemId=29616072273&amp;vendorItemId=96518291599" target="_blank" rel="noopener" aria-label="플라스틱 피피 3단 특대 트롤리 쿠팡에서 바로 보기">쿠팡에서 바로 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+  </div>
+
+  <div class="empty" id="empty" hidden>
+    <div class="empty-icon" aria-hidden="true">🔎</div>
+    <h2>찾으시는 상품이 없어요</h2>
+    <p>번호(예: 01)나 상품 이름 일부로 다시 검색해 보세요.</p>
+    <button type="button" id="empty-reset">전체 상품 보기</button>
+  </div>
+
+  <footer class="foot">
+    <p class="notice">가격과 재고는 쿠팡 사정에 따라 실시간 변동될 수 있습니다.</p>
+    <p class="foot-brand">🛍️ 꿀템상점</p>
+  </footer>
 </div>
 
-<div class="zoom-bg" id="zoom-bg">
-  <button class="zoom-close" id="zoom-close" aria-label="닫기">
-    <svg class="glyph" aria-hidden="true"><use href="/store/#glyph-x"></use></svg>
-  </button>
-  <img id="zoom-img" src="" alt="">
+<div class="zoom-bg" id="zoom-bg" role="dialog" aria-modal="true" aria-label="상품 사진 크게 보기">
+  <button type="button" class="zoom-close" id="zoom-close" aria-label="사진 닫기">✕</button>
+  <figure class="zoom-inner">
+    <img id="zoom-img" alt="">
+    <figcaption class="zoom-cap" id="zoom-cap"></figcaption>
+  </figure>
 </div>
 
 <script>
-const DETAILS = {
-  'asan-fez': {
-    title: '충남 천안·아산·서산·당진 8.36㎢, 12년 만에 경제자유구역 지정',
-    sub: '2026년 12월 21일 제150차 경제자유구역위원회 의결 · 충남도 전망 기준',
-    body: '• 2026년 12월 21일 산업통상부 장관 주재로 열린 제150차 경제자유구역위원회에서 충남경제자유구역 지정안이 원안 의결됐습니다.\n• 2014년 황해경제자유구역 해제 이후 12년 만이고, 비수도권 단일 시·도 지정 가운데 가장 큰 8.36제곱킬로미터 규모입니다.\n• 4개 지구는 동천안(반도체), 아산 인주(첨단소재·부품산업과 연계한 차세대 디스플레이), 당진 송산(수소), 서산 지곡(이차전지)이며 서로 연계해 조성할 계획입니다.\n• 충남도 전망 기준 생산유발 32조 2천억 원, 취업유발 9만 7천 명 규모입니다(전망치).\n• 산업통상부는 2027년 상반기 지정 고시, 하반기 충남경제자유구역청 개청 절차를 이어간다고 밝혔습니다.\n\n지구별 개발계획과 사업시행자 확보 등은 앞으로 정해질 사항이어서, 확정된 내용은 정부·충남도 발표로 확인하시는 것이 정확합니다.',
-    newsUrl: 'https://www.yna.co.kr/view/AKR20261221133200063',
-    newsLabel: '연합뉴스 원문 기사 보기'
-  },
-  'land-permit': {
-    title: '서울 전역·경기 12곳 토지거래허가구역 6개월 연장',
-    sub: '2027년 1월 1일~6월 30일 재지정 · 연말 거래 전에 챙길 것들',
-    body: '• 국토교통부 12월 18일 발표: 서울 25개 자치구 전역과 경기 12개 지역이 2027년 1월 1일부터 6월 30일까지 6개월 연장·재지정\n• 경기 12곳: 과천·광명·성남 분당·수정·중원, 수원 영통·장안·팔달, 안양 동안, 용인 수지, 의왕, 하남\n• 투기과열지구·조정대상지역은 현행 유지, 화성 동탄구·용인 기흥구·구리시는 2027년 12월 31일까지 유지\n• 허가 대상: 아파트, 같은 단지에 아파트가 있는 연립·다세대 / 대지지분이 주거 6제곱미터(상업·공업 15, 녹지 20)를 넘으면 대상\n• 계약 전에 매도인·매수인이 함께 구청에 신청해 허가를 받은 뒤 계약(원칙 15일 처리). 허가 없이 맺은 계약은 효력 없음\n• 실거주 의무: 허가일부터 4개월 안에 취득·등기·입주, 취득일부터 2년 직접 거주. 기존 주택은 허가일부터 6개월 기준 처리계획 제출\n• 허가 없이 계약하면 2년 이하 징역 또는 토지가격 30퍼센트 이하 벌금, 목적 외 이용 시 취득가액의 10퍼센트 범위 이행강제금\n\n개별 주소가 어느 구역에 들어가는지는 토지이음이나 서울부동산정보광장에서, 허가 가능 여부는 관할 구청에서 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224524768769',
-    blogLabel: '토지거래허가구역 글 보기'
-  },
-  sillim: {
-    title: '서울 관악구 신림동 · 신림뉴타운',
-    sub: '재개발과 교통 호재가 모이는 핵심 입지',
-    photos: ['sillim-news.jpg', 'sillim-reason.jpg'],
-    body: '신림뉴타운 2구역(1,487가구)이 12월 23일 뉴타운 지정 21년 만에 실착공에 들어갔고, 촉진지구 마지막 구역인 신림4구역은 12월 18일 서울시 도시계획위원회 심의를 통과했습니다(최고 33층·998가구, 분양 763·공공 235). 촉진지구 1~4구역과 신속통합기획 5~8구역을 합치면 신림 일대 규모는 1만 5,657가구에 달합니다.\n\n2호선·신림선·난곡선·서부선 교통망이 함께 진행되고 있습니다.\n\n사진을 누르시면 크게 보실 수 있어요.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224529067534',
-    blogLabel: '신림뉴타운 2구역·4구역 글 보기'
-  },
-  'sillim-news': {
-    title: '지금, 신림동이 뜨는 이유',
-    sub: '재개발 확정 · 트리플 환승 거점',
-    photos: ['sillim-news.jpg'],
-    body: '• 신림2구역 12월 23일 실착공 · 1,487가구·20개 동·최고 28층(2005년 지정 후 21년 만)\n• 신림4구역 최고 33층·998가구(분양 763·공공 235), 서울시 도시계획위원회 수정가결 통과(12/18 심의, 12/20 발표)\n• 신림5·8구역 총 6,230가구 정비구역 지정 완료, 신통기획 5~8구역까지 합치면 신림 일대 1만 5,657가구\n• 2호선·신림선 운행 중 + 난곡선·서부선 재추진으로 교통망 강화',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224529067534',
-    blogLabel: '신림뉴타운 2구역·4구역 글 보기'
-  },
-  'sillim-reason': {
-    title: '신림동 현장 입지 · 계약 안내',
-    sub: '도림천 남측 · 신림5구역 맞은편',
-    photos: ['sillim-reason.jpg'],
-    body: '• 도림천 바로 건너 신림5구역 맞은편 입지\n• 노후도 60% 이상으로 재개발 요건 충족\n• 상습침수구역 지정에 따른 재개발 방재·배수 개선 기대\n• 재개발 추진위원장과 직접 협의·계약 진행 가능',
-    blogUrl: null
-  },
-  daebang: {
-    title: '서울 대방역세권 · 노량진뉴타운',
-    sub: '핵심 도심 현장 안내',
-    body: '대방역은 여의도까지 한 정거장 거리라 직장인 수요가 꾸준한 곳입니다.\n\n주변 대방 공공주택지구와 노량진뉴타운 재개발이 맞물려 서남권 핵심 주거 벨트로 주목받고 있습니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224521379086',
-    blogLabel: '대방·노량진 블로그 글 보기'
-  },
-  'daebang-station': {
-    title: '여의도 한 정거장, 대방역세권',
-    sub: '교통 입지 포인트',
-    body: '지하철 1호선과 신림선이 지나는 대방역은 여의도·용산·강남 접근성이 모두 뛰어납니다.\n\n앞으로 서부선 경전철까지 이어지면 서울 서남부에서 여의도와 신촌을 잇는 핵심 환승 거점으로 가치가 더 커질 전망입니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224521379086',
-    blogLabel: '블로그에서 자세히 보기'
-  },
-  'noryangjin-news': {
-    title: '노량진뉴타운 4·7구역 착공신고 수리, 내년 625가구 일반분양과 2028년 첫 입주 흐름',
-    sub: '2026년 12월 22일 보도 기준 · 8개 구역 9,381가구',
-    body: '• 7구역(드파인 그란디아·576가구)은 12월 17일 착공신고필증을 받았고, 4구역(디에이치 알티움·835가구)은 12월 18일 착공신고가 수리됐습니다.\n• 두 구역의 착공 예정일은 2027년 1월 1일이며, 7구역 실제 착공은 내년 1분기로 보입니다.\n• 노량진뉴타운은 8개 구역 모두 합쳐 9,381가구 규모입니다. 1구역(오티에르 동작·3,103가구)은 이주 중으로 내년 말 착공이 목표입니다.\n• 내년 일반분양은 4·5·7구역 625가구(5구역 284·4구역 266·7구역 75)로, 올해 825가구보다 200가구 줄어든 규모입니다.\n• 6구역(라클라체자이드파인·1,499가구)이 2028년 12월 첫 입주 예정이고, 내년 말 8개 구역 모두 착공이 목표입니다.\n\n착공 예정일과 분양 물량은 확정 공고 전까지 조합·시공사 일정에 따라 달라질 수 있으니, 입주자 모집공고와 관할 구청 공고로 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224526289534',
-    blogLabel: '노량진뉴타운 블로그 글 보기'
-  },
-  noryangjin: {
-    title: '노량진뉴타운 1·4·7구역 현황',
-    sub: '최근 사업 진행 소식 · 8개 구역 9,381가구',
-    body: '노량진뉴타운은 8개 구역을 모두 합쳐 9,381가구 규모입니다. 가장 규모가 큰 1구역(오티에르 동작·3,103가구)은 이주 중으로 내년 말 착공을 목표로 하고 있습니다.\n\n7구역(드파인 그란디아·576가구)은 12월 17일 착공신고필증을 받았고, 4구역(디에이치 알티움·835가구)은 12월 18일 착공신고가 수리됐습니다. 내년에는 4·5·7구역에서 625가구가 일반분양에 나올 전망이고, 6구역이 2028년 12월 첫 입주 예정입니다.\n\n12월 19일 4구역 정기총회에서는 추가 1주택 분양가격 변경안 등 세 안건이 모두 가결됐습니다. 두 채 분양 추가주택(전용 59제곱미터) 분양가는 11억 4,894만 원으로 정해졌고, 일부 조합원은 법적 대응을 추진하고 있습니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224526289534',
-    blogLabel: '최신 정리 글 보러가기'
-  },
-  analysis: {
-    title: '권리분석 · 현장 안내 자료',
-    sub: '1:1 맞춤 확인',
-    body: '공개된 기사만으로는 알기 어려운 실제 지분 구조, 입지 조건, 주의할 점은 직접 자료를 보며 설명해 드리고 있습니다.\n\n카카오톡으로 편하게 말씀 주시면 현장 자료를 챙겨 보내 드릴게요.',
-    blogUrl: null
-  },
-  gogi: {
-    title: '용인 고기동 · 남판교 생활권',
-    sub: '현장 특징 요약',
-    body: '용인시 수지구 고기동은 판교 테크노밸리와 가까우면서도 쾌적한 자연환경을 갖춘 곳입니다.\n\n최근 남판교 더힐 등 굵직한 주거 개발 소식이 이어지며 실거주와 투자 문의가 꾸준히 늘고 있습니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224522908633',
-    blogLabel: '고기동 블로그 글 보기'
-  },
-  'gogi-pangyo': {
-    title: '남판교 인접 입지',
-    sub: '판교·분당 생활권 공유',
-    body: '서판교와 바로 맞닿아 있어 판교·분당의 생활 편의시설을 누리면서도 여유로운 주거 환경을 찾을 때 많이 검토하는 지역입니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224522908633',
-    blogLabel: '블로그 글 보러가기'
-  },
-  'gogi-thehill': {
-    title: '남판교 더힐 분양 소식',
-    sub: '용인 고기동 892세대 규모',
-    body: '고기동 일대에 892세대 규모로 공급이 예고된 대형 주거 단지로, 주변 상권과 교통 여건에 대한 관심이 높습니다.\n\n세부 일정이 나오는 대로 블로그와 안내 페이지에 바로 반영해 드릴게요.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224522908633',
-    blogLabel: '연말 현장 글 읽기'
-  },
-  chungung: {
-    title: '하남 교산 · 춘궁동 토지',
-    sub: '경기도 하남시 춘궁동 · 임야 · 자연녹지지역',
-    photos: ['hanam-map.jpg', 'hanam-view.jpg', 'hanam-welcome.jpg'],
-    body: '• 위치: 경기도 하남시 춘궁동\n• 지목·용도지역: 임야 · 자연녹지지역\n• 면적·가격: 약 500평 · 평당 295만 원\n• 교통: 5호선 하남시청역 운행 중, 3호선(송파하남선) 2032년 개통 목표 추진 중, 9호선 연장(강동하남남양주선) 2공구 수의계약 절차 착수·2031년 개통 목표(보도 기준), 광역급행철도 디 노선·위례신사선 하남 연장은 제5차 국가철도망 구축계획안 반영\n• 주변 개발: 하남교산 3기 신도시(약 208만 평), 춘궁저수지 수변공원, 인공지능 혁신클러스터, 미사 일대 케이스타월드 추진 등\n\n교통과 개발 사업은 공식 발표와 추진 계획을 기준으로 정리한 것이며, 세부 일정과 내용은 바뀔 수 있습니다. 현재 남은 자리는 아주 적습니다.\n\n지도를 누르시면 크게 보실 수 있어요.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224521260219',
-    blogLabel: '춘궁동 안내 글 읽기',
-    videoUrl: 'https://youtu.be/PMCWsvfxLDE',
-    videoLabel: '하남도시공사 공식 소개 영상 보기'
-  },
-  'safety-heater': {
-    title: '전기히터 · 멀티탭 화재 예방법',
-    sub: '겨울철 생활 안전 수칙',
-    body: '전기히터나 온풍기처럼 열을 내는 가전은 전기를 많이 먹습니다. 반드시 벽면 콘센트에 단독으로 꽂아 쓰시고, 멀티탭을 쓰실 때는 과부하 차단 기능이 있는지 확인해 주세요.\n\n먼지가 쌓인 낡은 멀티탭은 1~2년마다 새것으로 바꿔 주는 것이 안전합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224522910128',
-    blogLabel: '관련 블로그 글 읽기'
-  },
-  'safety-car': {
-    title: '5인승 이상 승용차 소화기 의무',
-    sub: '겨울철 차량 화재 대비',
-    body: '작년 12월부터 5인승 이상 모든 승용차에도 차량용 소화기 비치가 의무화되었습니다.\n\n트렁크 깊숙이 넣기보다 운전석이나 조수석 아래처럼 위급할 때 바로 꺼낼 수 있는 곳에 두셔야 제 역할을 합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224521738493',
-    blogLabel: '차량 안전 글 읽기'
-  },
-  'safety-liability': {
-    title: '화재배상 vs 일상생활 배상',
-    sub: '이웃집 피해에 대비하는 상식',
-    body: '우리 집 전열기구 불이 옆집으로 번졌을 때는 일반 일상생활 배상책임이 아니라 주택화재배상책임이 적용되는 경우가 많습니다.\n\n아파트 단체보험에는 세대 내부 살림이나 옆집 배상이 빠진 경우가 많으니 미리 증권을 확인해 두시는 게 좋습니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224522910128',
-    blogLabel: '배상 책임 글 읽기'
-  },
-  'safety-ice': {
-    title: '겨울철 도로 살얼음, 맑은 날 더 위험한 빙판길',
-    sub: '빙판길 대처와 자동차보험·운전자보험 상식',
-    body: '• 최근 5년 도로 결빙 교통사고 4,620건, 사망 81명. 숨진 사람은 맑은 날이 41퍼센트로 가장 많았습니다.\n• 빙판길 제동거리는 시속 30킬로미터에서 마른 노면 1.5미터, 빙판 10.7미터로 약 7배 늘어납니다.\n• 결빙 구간에서는 제한속도의 절반으로 줄이고, 앞차와는 평소보다 두 배 이상 거리를 두며 급제동·급핸들 조작을 피합니다.\n• 혼자 미끄러진 단독 사고는 내 차 수리비(자기차량손해, 단독 사고 보장 특약 확인)와 내 몸(자기신체사고와 자동차상해 중 무엇을 가입했는지 확인)이 따로 처리됩니다.\n• 상대를 다치게 해 12대 중과실(중앙선 침범 등)에 해당하면 자동차보험과 별개로 운전자보험의 형사합의금·벌금 특약을 함께 확인해야 합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224523893462',
-    blogLabel: '빙판길·보험 글 읽기'
-  },
-  'safety-fall': {
-    title: '겨울철 빙판길 낙상, 손목·고관절 골절 예방',
-    sub: '낙상 예방 수칙과 골절진단비·실손보험 상식',
-    body: '• 2024년 응급실 낙상 환자 약 2만 6천 명, 70세 이상이 35.3퍼센트. 낙상 장소는 인도·도로·공원 43.2퍼센트, 화장실·욕실 18.9퍼센트\n• 겨울철 낙상 입원율 51.7퍼센트로 다른 계절보다 높고, 65세 이상 겨울 낙상 입원환자의 고관절 골절 평균 입원일수는 25일\n• 빙판길에서는 보폭을 10~20퍼센트 줄이고, 장갑을 끼어 손을 주머니 밖에 두며, 계단과 건물 입구에서는 난간·바닥을 확인\n• 넘어질 때 손으로 짚으면 몸무게의 약 3배 충격을 완화. 통증이 심하거나 고관절·머리·목이 의심되면 움직이지 말고 119\n• 골절진단비는 골절 진단이 확정되면 정액으로 지급(계약마다 별도, 깁스·수술 여부보다 진단 확정이 기준). 깁스치료비는 통깁스만 인정하는 약관이 많아 처치명 확인\n• 실손의료비 자기부담금: 4세대 급여 20퍼센트·비급여 30퍼센트, 5세대는 비급여를 중증(30퍼센트)과 비중증(50퍼센트)으로 구분. 여러 개 가입 시 비례 분담',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224525221708',
-    blogLabel: '낙상·보험 글 읽기'
-  },
-  'safety-exercise': {
-    title: '겨울철 집 안 1평 실내운동, 중년 대사·관절 건강',
-    sub: '상해·질병 구분과 실손보험 상식',
-    body: '• 2024년 지역사회건강조사에서 중강도 이상 신체활동을 실천한 성인은 26.6퍼센트, 신체활동 부족률은 58.1퍼센트로 세계 평균(31.3퍼센트)의 약 1.9배\n• 대사증후군 유병률은 30세 이상 25.7퍼센트, 65세 이상 39.0퍼센트. 65세 이상 골관절염 유병률은 30.2퍼센트(여성 43.5퍼센트)\n• 목표는 일주일에 중강도 유산소 150~300분(숨이 조금 가쁠 정도, 10분씩 나눠도 됨)과 근력운동 주 2회 이상. 65세 이상은 균형 운동을 주 3회 이상\n• 1평 10분 루틴: 준비운동 2분 → 의자 스쿼트 → 벽 짚고 팔굽혀펴기 → 제자리 걷기 → 플랭크 → 짧은 로프 흔들기 → 정리운동. 매트를 깔고 미끄럼 방지 양말을 신으며, 가슴 통증·어지럼증이 오면 즉시 멈추고 119\n• 보험에서 상해는 급격하고 우연한 외래의 사고로 인한 다침, 관절염·디스크는 질병으로 나뉩니다. 증권에서 상해수술비·상해입원일당·상해후유장해와 질병 담보를 각각 확인\n• 도수치료·체외충격파는 4세대는 별도 특약(연 350만 원·50회 한도, 70퍼센트 보장), 5세대 비중증 특약에서는 보장 대상에서 빠짐. 도수치료는 2026년 7월부터 관리급여(본인부담률 95퍼센트, 주 2회·연 15회)로 변경',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224526621808',
-    blogLabel: '실내운동·보험 글 읽기'
-  },
-  'rail-news': {
-    title: '철도지하화 종합계획 첫 고시와 광역교통 시행계획, 대방·노량진과 하남 교산 축에서 확인한 숫자들',
-    sub: '2026년 12월 23일 고시 기준 · 제1차 철도지하화 종합계획 · 제5차 대도시권 광역교통시행계획',
-    body: '• 12월 23일 제1차 철도지하화통합개발 종합계획이 고시됐습니다. 전국 12곳(선도사업 3곳+신규 9곳), 길이 122.4킬로미터, 개발 구역 792만 제곱미터, 추정 사업비 53조 6천억 원입니다.\n• 가장 큰 사업은 경부선 서울역~금천구청역 34.7킬로미터 구간입니다. 18개 역, 185만 9천 제곱미터, 추정 사업비 17조 2천억 원 규모의 지하화 사업입니다. 다만 이번 보도자료에는 개별 역명이 적혀 있지 않아, 노량진·대방은 이 구간이 지나는 축 수준으로 확인됩니다.\n• 동작구가 공개해 온 한강철교~대방역 약 2.1킬로미터 상부의 문화·여가 인프라 구상은 구 차원의 구상 단계입니다. 이미 확정된 사실은 노량진뉴타운 정비사업(8개 구역 9,381가구, 내년 4·5·7구역 625가구 일반분양)입니다.\n• 12월 22일 확정된 제5차 대도시권 광역교통시행계획(2026~2030년)은 178개 사업, 149조 1천억 원 규모입니다. 위례신사선을 위례~하남 감일까지 약 5킬로미터 연장하는 사업과 교산~왕숙2, 인천공항~교산·장기·원주 광역급행철도 3개 신규 사업이 포함됐습니다.\n• 신규 철도 지하화 9곳은 계획 보완과 사전타당성 조사, 기본계획 수립 순서로 진행되며, 서울역~금천구청역 구간은 사업 기간이 약 17년으로 추산됩니다. 계획에 이름이 오른 것과 실제 착공·개통은 다른 단계입니다.\n\n개별 지역의 확정 내용은 국토교통부 고시문과 지자체 공고로 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224527673276',
-    blogLabel: '철도지하화·광역교통 글 보기'
-  },
-  'safety-skin': {
-    title: '겨울철 난방·건조한 바람에 마른 피부, 각질·장벽 관리 습관과 피부과 진료 실손·건강보험 상식',
-    sub: '급여·비급여 구분과 실손의료비 상식',
-    body: '• 2024년 피부건조증 진료 환자는 약 40만 명. 월별로 10월 3만 280명 → 11월 3만 7,284명 → 12월 4만 6,516명으로 12월이 연중 가장 많습니다\n• 실내 적정온도 18~20도·습도 40~50퍼센트(아토피피부염이 있으면 20~22도·45~55퍼센트). 목욕은 27~30도의 미지근한 물로 10~20분 이내, 때를 밀거나 뜨거운 물은 피하기\n• 목욕 후 물기가 마르기 전 3분 이내 보습제를 바르고, 평소 하루 2~3회 이상·건조하거나 피부염이 있으면 4~5회 충분히 바릅니다. 각질은 긁거나 밀지 말고 불려서 닦기\n• 피부과 진료는 병명이 아니라 목적에 따라 갈립니다. 아토피피부염·습진(건조습진)·접촉성 피부염·두드러기 등 일상생활에 불편을 주는 피부 질환의 진찰·검사·치료는 건강보험(급여)입니다\n• 주근깨·점·여드름의 미용 목적 관리, 주름 보톡스·필러·피부 리프팅·스킨부스터·여드름 흉터 시술 등은 비급여입니다. 진료 전에 급여 여부와 비용을 물어보고, 비급여로 냈어도 급여 대상이면 심평원에 급여 여부 확인을 요청해 돌려받을 수 있습니다\n• 실손의료비는 4·5세대 모두 미용·성형 등은 보상 제외입니다. 질병 치료 목적의 비급여 진료비는 가입한 비급여 특약 한도 안에서 청구합니다(4세대 비급여 연 5,000만 원·자기부담 30퍼센트, 5세대는 중증·비중증 특약 구분). 보험금 청구권은 3년입니다\n\n실제 진료비와 보험금 지급 여부는 의료기관의 진료와 가입하신 보험사 약관·심사 결과에 따릅니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224528209860',
-    blogLabel: '건조 피부·피부과 보험 글 읽기'
-  },
-  'sillim2-news': {
-    title: '신림뉴타운 2구역 21년 만에 실착공…1만 5천 가구 신축단지로 가는 신림동',
-    sub: '2026년 12월 24일 정리 · 매일경제 보도 기준 · 신림 일대 1만 5,657가구',
-    body: '• 2005년 뉴타운으로 지정된 지 21년 만에 신림2구역이 12월 23일 실착공에 들어갔습니다(매일경제 보도). 롯데건설·대우건설 컨소시엄은 12월 18일 조합에 12월 23일 실착공한다고 알린 뒤 예고한 날짜에 공사를 시작했습니다.\n• 사업지: 신림동 324-25 일대 9만 5,795제곱미터, 지하 4층~지상 최고 28층, 20개 동, 1,487가구. 경전철 신림선 서울대벤처타운역과 가까운 자리입니다.\n• 2021년 관리처분인가와 이주 이후에도 관악산 인접·높이 규제·무허가 건물 밀집·시공사 교체와 조합 내홍으로 착공이 늦어졌습니다. 보도에서 예상한 내년 일반분양 물량은 511가구(전망치)입니다.\n• 촉진지구 마지막 구역인 4구역은 12월 18일 서울시 도시계획위원회 재정비분과 심의를 통과했습니다. 기준용적률을 156.9퍼센트에서 186.9퍼센트로 30퍼센트포인트 완화하고 법정상한용적률도 280퍼센트 이하로 넓혔으며, 정비구역 지정·사업시행인가 등 남은 절차가 있습니다.\n• 1구역(4,185가구)은 내년 이주 목표이고, 3구역(서울대벤처타운역 푸르지오 571가구)은 12월 14일 전용 84제곱미터 1가구 임의공급(9억 3,796만 원)에 3,535건이 접수됐습니다.\n• 촉진지구 1~4구역에 신속통합기획 5~8구역(5구역 3,800·6구역 957·7구역 1,402·8구역 2,257가구)을 더하면, 9·10구역을 빼고도 신림 일대 전체 규모는 1만 5,657가구에 달합니다.\n\n착공과 분양 시점, 가구 수는 인허가와 조합 사정에 따라 달라질 수 있어 서울시 고시와 조합 공고로 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224529067534',
-    blogLabel: '신림뉴타운 2구역·4구역 글 보기'
-  },
-  'gahyeon-news': {
-    title: '인천 검단 대곡동 가현구역 도시개발, 환경영향평가 주민 의견 공개와 29층 아파트 계획의 쟁점',
-    sub: '2026년 12월 24일 정리 · 인천시 12월 21일 주민 의견 수렴 결과 공개',
-    body: '• 가현구역 도시개발사업은 인천 검단구 대곡동 39-1 일원 81만 6,866제곱미터에 환지 방식으로 주거단지를 조성하는 사업입니다. 2024년 7월 고시한 개발계획의 주거용지 38만 8,060제곱미터 가운데 타운하우스용지가 9만 534제곱미터(11.1퍼센트)로 따로 잡혀 있었습니다.\n• 일정은 계획상 내년 6월 실시계획인가를 거쳐 2028년 1월 착공입니다.\n• 쟁점은 환경영향평가서 초안의 공동6 부지입니다. 조합은 이곳을 공동주택용지로 바꾸고 10층~29층 아파트 11개 동(20층 이상 8개 동, 10~15층 3개 동)을 배치했습니다.\n• 한강유역환경청은 2022년 4월 전략환경영향평가 협의 때 이 땅을 저층·저밀 타운하우스로 협의된 지역으로 지정했고, 이번 초안 의견에서도 당초 계획대로 단독주택용지로 유지해야 한다는 의견을 두 차례 요구했습니다.\n• 조합은 녹지축의 개방성을 고려해 건물 층고를 낮추는 방안을 검토하겠다고 답했지만, 단독주택용지로 되돌리겠다는 확답은 없었습니다.\n• 초안은 최종 계획이 아닙니다. 조합은 이달 중 환경영향평가 본안 협의를 요청할 예정이고, 본안 협의 결과에 따라 동 배치와 가구 수가 달라질 수 있습니다.\n\n면적과 층수, 일정은 변경될 수 있는 계획 단계의 숫자이며, 확정 내용은 인천시 공고와 조합 자료로 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224529075437',
-    blogLabel: '가현구역 도시개발 글 보기'
-  },
-  'noryangjin4-news': {
-    title: '노량진4구역 정기총회 가결…두 채 분양 추가주택 11억 4,894만 원에 조합원 반발',
-    sub: '2026년 12월 24일 정리 · 12월 19일 정기총회 · 8개 동 835가구',
-    body: '• 노량진4구역 재개발조합은 12월 19일 정기총회에서 추가 1주택 분양가격 변경안, 관리처분계획 변경안, 시공사 공사도급계약 변경안을 모두 가결했습니다.\n• 사업지: 동작구 노량진동 227-121 일대, 지하 5층~지상 최고 35층 8개 동 835가구. 시공은 현대건설, 단지 이름은 디에이치 알티움입니다. 12월 18일 착공신고가 수리됐고 내년 상반기 266가구 일반분양이 목표입니다.\n• 갈등의 중심은 두 채 분양(1+1 분양)의 추가주택 가격입니다. 2022년 관리처분계획 인가 때는 두 채 모두에 조합원 분양가를 적용하기로 했지만, 이번 변경안은 추가로 공급하는 한 채에 추정 일반분양가의 60퍼센트를 적용했습니다.\n• 이 기준으로 전용 59제곱미터 추가주택 분양가는 11억 4,894만 원입니다. 같은 주택형 평균 조합원 분양가 5억 2,129만 원보다 6억 원 이상 높습니다.\n• 전체 조합원 370명 가운데 두 채 분양을 신청한 조합원은 63명이고, 일부는 이미 인가받은 분양 조건을 뒤늦게 바꾸는 것은 신뢰보호 원칙에 어긋난다며 법적 대응을 추진하고 있습니다. 조합은 차액을 전액 유보해 두고 소송 결과에 따라 정산하겠다는 입장입니다.\n• 메트로신문 보도에 따르면 추가주택 분양가 변경안에는 244명이 찬성했습니다. 조합이 의뢰한 법률 자문은 재적 조합원 3분의 2 이상(247표)이 필요하다는 의견이어서 3표가 모자랐습니다. 별도로 표결한 관리처분계획 변경안은 252표로 가결됐습니다.\n• 조합은 내년 1월 4일부터 10일까지 기존에 두 채 분양을 신청한 조합원을 대상으로 추가주택 분양신청 철회를 받기로 했습니다.\n\n총회 결과와 착공·분양 일정은 조합 공고와 관할 구청 자료로 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224529080009',
-    blogLabel: '노량진4구역 총회 글 보기'
-  },
-  'hanam9-news': {
-    title: '하남 9호선 연장 2공구 수의계약 전환, 강일~미사 우선 개통 추진과 교산지구 입주 전 기반시설 건의',
-    sub: '2026년 12월 25일 정리 · 하남시 12월 24일 보도자료 기준 · 강동하남남양주선 17.59킬로미터·정거장 8곳',
-    body: '• 강동하남남양주선은 9호선을 서울 강동구에서 하남 미사강변도시를 거쳐 남양주 왕숙신도시·진접2지구까지 잇는 광역철도입니다. 총연장 17.59킬로미터, 총사업비 2조 9,334억 원, 정거장 8곳 규모로 2024년 12월 국토교통부 대도시권광역교통위원회의 기본계획 승인을 받았고, 보도 기준 2031년 개통을 목표로 추진 중입니다.\n• 하남 미사강변도시~남양주 다산지구 2공구(공사비 6,203억 원)는 설계·시공 일괄입찰에서 네 차례 연속 유찰됐습니다. 경기도는 12월 22일 조달청에 계약방법 변경(수의계약)을 요청했고, 공사비 3,861억 원의 5공구도 같은 날 전환 대상이 됐습니다. 두 공구를 합치면 1조 64억 원입니다.\n• 2공구는 하남시 망월동~남양주시 다산동 4.304킬로미터로 한강 하저터널이 들어가는 구간이고, 5공구는 남양주시 진건읍 신월리~진접읍 연평리 2.920킬로미터입니다. 3·4·6공구는 이미 실시설계에 들어갔습니다.\n• 하남시는 기본설계 과정에서 미사강변도시 안 944정거장(가칭 신미사역) 일반열차 회차선을 활용한 강일~미사 구간 우선 개통과 보행자 출입구 설치를 요구할 계획입니다. 아직 확정된 개통 계획이 아닙니다.\n• 같은 날 국토교통부 장관 면담에서는 2029년 6월 예정인 교산지구 입주에 앞서 필수 생활 기반 시설을 적기에 조성해 달라고 건의했습니다. 2025년 3월 말 한국토지주택공사와 합의했으나 답보 상태인 생활 기반 시설 무상귀속 문제와 중부고속도로 만남의 광장 일원 소음 문제의 조정을 요청했습니다.\n• 면담에서는 하남미사·하남감일 2지구 자족도시 조성, 선교통·후입주 원칙, 장기임대주택 비율 축소와 하남시민 우선공급 확대, 수도권광역급행철도 디 노선과 위례신사선 하남 연장의 예비타당성조사 지원도 함께 건의됐습니다. 국토교통부 장관은 검토하겠다고 답한 단계입니다.\n• 수의계약 절차 착수는 착공한 것이 아니며, 계약 체결과 기본설계·실시설계가 이어져야 합니다. 2031년 개통 목표와 교산지구 2029년 6월 입주 시점도 확정된 날짜가 아닌 예정·목표치입니다.\n\n공구별 계약과 설계 진행은 경기도·조달청 공고에서, 교산지구 일정은 사업시행자 공고에서 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224530167737',
-    blogLabel: '하남 9호선·교산 글 보기'
-  },
-  'seoul-31188-news': {
-    title: '서울 정비사업 3만 1,188호 착공…노량진 4·5·7구역과 목동 8단지로 본 서남권 흐름과 체크포인트',
-    sub: '2026년 12월 26일 정리 · 서울시 12월 24일 발표·보도 기준 · 정비사업장 25곳 3만 1,188호 착공',
-    body: '• 12월 24일 서울시 발표: 올해 정비사업장 25곳에서 3만 1,188호가 착공에 들어가 연간 목표 3만 호의 104퍼센트를 달성했습니다.\n• 10월 기준으로는 25곳 가운데 14곳, 1만 5,071가구만 착공한 상태였습니다. 10월 13일 공동협력 협약을 맺은 11개 사업장(1만 6,117가구)이 두 달 만에 모두 착공하며 목표를 넘어섰습니다.\n• 뉴타운 10곳이 1만 3,967가구로 전체 착공 물량의 44.8퍼센트를 차지했습니다. 용산구 한남3구역(5,970가구)은 뉴타운 지정 23년 만에 첫 삽을 떴습니다.\n• 멈춰 있던 사업장의 발목은 대개 공사비 갈등이었습니다. 방배13구역은 시공사가 3.3제곱미터당 485만 원을 1,032만 원으로 올려 달라고 했고, 서울시 중재로 여섯 차례 회의 끝에 840만 원에 합의했습니다(요구액보다 18.6퍼센트 낮음).\n• 노량진뉴타운 4·5·7구역은 모두 2,138가구가 12월 착공 실적에 이름을 올렸습니다. 4구역은 835가구, 5구역은 727가구, 7구역은 576가구(임대 98가구)입니다.\n• 내년 일반분양은 4구역 266가구·5구역 284가구·7구역 75가구를 합쳐 625가구로, 올해 2·6·8구역 825가구보다 200가구 적습니다.\n• 4구역과 7구역의 착공 예정일은 2027년 1월 1일입니다. 7구역 조합장은 실제 공사 시작이 2~3개월가량 늦어질 수 있다고 밝혔습니다. 착공신고 수리와 실제 첫 삽은 다른 날짜입니다.\n• 목동 8단지는 12월 12일 총회에서 대우건설을 시공사로 골랐습니다(찬성률 92.1퍼센트). 지하 4층~지상 49층 10개 동 1,851가구, 공사비 1조 1,799억 원(3.3제곱미터당 954만 원) 규모입니다.\n• 같은 날 신월시영아파트 재건축도 대우건설을 시공사로 선정했습니다(지하 5층~지상 21층 24개 동 3,171가구·1조 2,551억 원). 두 사업장을 합치면 2조 4,350억 원입니다.\n• 목동 신시가지 14개 단지는 모두 정비구역 지정을 마쳤고, 계획 세대수를 합하면 4만 7,438세대로 기존보다 2만 809세대(78.1퍼센트) 늘어납니다. 올해 시공사를 정한 곳은 6·10·12·13·8단지 다섯 곳이고, 4단지는 우선협상대상자 단계, 7단지 입찰 마감은 2027년 1월 18일 예정입니다.\n• 챙길 점: 착공에서 입주까지 보통 2~3년 이상이 걸립니다. 시공사 선정 뒤에도 사업시행계획인가·관리처분계획인가·이주·철거가 남아 있고, 공사비 단가와 세대 수는 본계약 전까지 달라질 수 있습니다(목동 8단지는 자료마다 1,851~1,881가구).\n• 서울시는 내년 상반기 14개 사업장 약 1만 4,000호 착공을 추진하고, 2031년까지 31만 호 착공 계획을 밝혔습니다(기존 주택 멸실분을 빼고 약 8만 7,000가구 순증 추산).\n\n착공과 분양 일정, 세대 수는 확정 공고 전까지 달라질 수 있으니 서울시 정비사업 정보몽땅과 조합 공고, 사업시행자 공지로 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224531363106',
-    blogLabel: '블로그 글 읽기'
-  },
-  'asan-inju-news': {
-    title: '아산 인주지구 토지거래허가구역 오늘부터 3년…충남경제자유구역 3개 지구, 계약 전에 확인할 것',
-    sub: '2026년 12월 27일 정리 · 충남도 고시 제2026-2296호·아산시 공고 제2026-4542호 기준 · 2026년 12월 27일~2029년 12월 26일',
-    body: '• 12월 21일 제150차 경제자유구역위원회에서 충남경제자유구역(천안·아산·서산·당진 4개 지구, 8.36제곱킬로미터)이 신규 지정됐고, 다음 날 충청남도가 충청남도 고시 제2026-2296호로 3개 지구를 토지거래허가구역으로 공고했습니다. 12월 23일에는 아산시가 아산시 공고 제2026-4542호로 같은 내용을 공고했습니다.\n• 지정 기간은 12월 27일부터 2029년 12월 26일까지 3년입니다. 대상은 아산 인주지구(염치읍 산양리, 인주면 해암리·도흥리 일원 3.66제곱킬로미터), 서산 지곡지구 1.33제곱킬로미터, 당진 송산지구 1.78제곱킬로미터로 세 지구 합계 6.77제곱킬로미터·4,227필지입니다.\n• 천안 동천안지구(1.59제곱킬로미터)는 이미 일반산업단지계획이 승인·고시돼 착공 단계에 있어 제외됐습니다. 네 지구 가운데 아산 인주지구가 면적이 가장 크고, 2035년까지 추정사업비는 1조 1,637억 원(충남경제자유구역 전체 2조 5,711억 원)입니다.\n• 허가 기준(도시지역 밖): 농지는 500제곱미터 초과, 임야는 1,000제곱미터 초과, 그 밖의 토지는 250제곱미터 초과일 때 관할 시장의 허가를 받아야 합니다. 기준 이하는 허가 없이 거래할 수 있습니다.\n• 도시지역 안은 법 시행령 제9조의 기본 기준(주거지역 60·상업지역 150·공업지역 150·녹지지역 200·용도지역 미지정 60제곱미터)에 이번 공고문의 별도 기준이 있는지 함께 확인해야 합니다.\n• 2024년 6월 주민설명회·2025년 3월 자료에서는 인주지구 5.71제곱킬로미터(냉정리·금성리 포함)였지만, 최종 공고는 3.66제곱킬로미터·3개 마을입니다. 계약 전에 토지이음의 충청남도 고시 제2026-2296호와 아산시청 고시공고의 아산시 공고 제2026-4542호(공고문·토지조서·지형도면)에서 지번을 직접 대조하고, 토지대장·등기사항전부증명서로 지목·면적을, 토지이용계획확인서로 용도지역을 확인하시는 것이 순서입니다.\n• 허가 대상이면 계약서를 쓰기 전에 매도인과 매수인이 공동으로 허가를 신청해야 합니다(아산 인주지구 담당: 아산시 토지관리과). 허가 없이 체결한 토지거래계약은 효력이 발생하지 않으며, 1년 안에 같은 토지 일부를 더 사거나 지정 뒤 토지를 쪼개거나 공유지분으로 거래하는 우회도 기준 초과 거래로 봅니다.\n• 허가받은 목적대로 거주용 주택·영농 등은 2년, 공익사업 등은 4년, 그 밖의 경우는 5년 동안 이용해야 합니다. 이행하지 않으면 취득가액의 10퍼센트 범위에서 매년 이행강제금이 부과되고, 무허가·부정 거래는 2년 이하의 징역 또는 계약 체결 당시 토지 가격의 30퍼센트 이하 벌금 대상입니다.\n• 후속 절차: 2027년 상반기 지정 고시·하반기 충남경제자유구역청 개청 예정이며, 지구별 개발계획 구체화·사업시행자 선정·실시계획 인가가 이어집니다. 2029년 12월 26일 기간이 끝나면 연장·해제·기준 변경을 다시 정합니다.\n• 문의: 아산시 토지관리과 토지행정팀 041-540-2417·041-540-2435·041-536-8477. 이 내용은 충남도 공고와 산업통상부 발표, 각 시 보도자료·언론 보도를 정리한 것으로 특정 필지 매수 권유나 땅값 전망이 아닙니다.\n\n지정 범위와 필지별 규제는 토지이음과 각 시 고시공고의 공고문·토지조서·지형도면 원문으로 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224532219686',
-    blogLabel: '블로그 글 읽기'
-  },
-  'gyeyang-first-movein-news': {
-    title: '3기 신도시 첫 입주 인천계양…대장홍대선 계양역 연장과 셔틀버스 9대, 입주·청약 전에 확인할 숫자들',
-    sub: '2026년 12월 29일 정리 · 대도시권광역교통위원회 12월 28일 보도자료·국토교통부고시 제2026-861호 기준 · 12월 31일 인천계양 1,285가구 첫 입주',
-    body: '• 3기 신도시 가운데 첫 입주가 12월 31일 인천계양 지구에서 시작됩니다. 첫 입주는 1,285가구로 공공분양 747가구(계양 루시안트)와 신혼희망타운 538가구(계양 리프포레)이며, 입주 지정기간은 12월 31일부터 2027년 2월 28일까지입니다. 2029년부터 본격적인 입주가 이어진다고 대도시권광역교통위원회는 설명했습니다.\n• 12월 28일 오후 국토교통부 대도시권광역교통위원회가 「인천계양·부천대장 광역교통 개선대책 추진방안」을 발표했고, 12월 29일에는 국토교통부고시 제2026-861호로 「제5차 대도시권 광역교통시행계획(2026~2030)」이 관보에 고시됐습니다. 인천계양 지구 안에는 아직 철도역이 없습니다.\n• 인천계양 테크노밸리 공공주택지구는 인천 계양구 귤현·동양·박촌·병방·상야동과 경기 부천시 대장동, 서울 강서구 오곡동 일원 3,350,904제곱미터(약 335만 제곱미터·약 101만 4천 평)입니다. 계획 세대수 17,980세대(단독주택 204·공동주택 등 17,776), 계획 인구 43,869명, 사업시행자는 인천광역시·한국토지주택공사·인천도시공사이며 2019년 10월 15일 지정됐습니다.\n• 대장홍대선(부천대장~서울 홍대입구, 본선 2032년 준공 목표)을 인천도시철도 1호선·공항철도가 만나는 계양역까지 잠정 7.12킬로미터 연장하는 방안이 추진됩니다. 개통하면 인천계양에서 홍대입구까지 약 29분이 걸린다고 대도시권광역교통위원회는 설명했습니다.\n• 당초 정부는 6,500억 원을 들여 김포공항역~인천계양~부천대장~부천종합운동장역 17킬로미터 구간에 고급형 간선급행버스체계를 넣을 계획이었으나 철회하는 방향으로 가고 있고, 인천계양 몫 2,900억 원은 철도 연장에 활용하는 방안을 검토합니다. 연장 사업비는 인천시 추산 9,000억 원대로 2,900억 원의 3배가 넘으며, 국비 지원 규모는 아직 정해지지 않았습니다.\n• 절차: 내년 1월까지 인천시·한국토지주택공사 등이 사업비와 운영 손실 분담 방안을 마련하고 기획예산처와 국비를 협의한 뒤, 내년 상반기 광역교통 개선대책을 바꿉니다. 공사는 기존 노선 터널 선시공 → 2032년 본선 준공 → 연장 구간 준공 순서로, 김태병 상임위원은 개통이 2032년보다 늦어질 것이라고 말했습니다. 청라 연장은 계양역 연장과 별개이며 확정된 사업이 아니라고 선을 그었습니다(2031년 제6차 국가철도망 구축계획에서 검토 예정).\n• 12월 31일부터 셔틀버스 3개 노선 9대가 다닙니다(출퇴근 시간대 오전 6~8시, 김포공항역 방면 5대·박촌역·계양역 방면 2대·부천종합운동장역 방면 2대). 단지에서 박촌역 5분·계양역 10분·김포공항역 25분 거리입니다. 7701번 시내버스는 10월 31일부터 운행 중이고, 내년 1월 초부터 강남 고속버스터미널 직행 셔틀버스, 내년 8월에는 양재꽃시장행 광역급행버스 운행이 목표입니다(11월 노선위원회 신설 결정).\n• 도로: 경명대로 확장 2027년 준공, 장제로 확장·교차로 개선 2027년 하반기 착공~2030년 준공, 국도 39호선 연계도로 2028년 상반기 착공~2030년 준공, 인천공항고속도로 나들목·접속도로 2028년 상반기 착공~2031년 준공입니다. 벌말로(국도 39호선 확장)는 서울·부천 구간이 2025년 12월 착공했으나 총사업비가 46퍼센트 늘어 타당성 재조사를 받고 있고, 인천·김포 구간 5.1킬로미터는 2028년 말 착공해 2031년 준공 목표입니다(저촉 구간 8차로→6차로).\n• 부천대장 지구는 면적 3,448,888제곱미터·20,318세대, 내년 11월 첫 입주 2,505가구입니다. 오정로 확장·봉오나들목·오정나들목 신설 2027년 상반기 착공~2030년 준공, 신월지하차도 2027년 하반기~2031년, 신흥로 2030년 하반기~2032년, 소사로 확장(소송 구간 제외) 2030년, 고강나들목 연결도로 2031년, 북측 우회도로 굴포천 횡단교량 2031년 준공 계획입니다.\n• 제5차 대도시권 광역교통시행계획(12월 22일 심의·의결, 12월 29일 고시)은 178개 사업·총사업비 149조 1,000억 원(국비 55조 4,000억 원, 2030년까지 쓰는 국비 10조 3,052억 원)입니다. 6개 대도시권 평균 출퇴근 시간을 89분(2025년)에서 80분(2030년)으로 줄인다는 목표입니다. 신규 광역철도 21개(수도권 11·지방 10)가 이름을 올렸고, 대장홍대선 청라 연장은 수도권 추가검토 13개에 들어 있습니다. 계양역 연장은 이번 시행계획에 담기지 않았습니다.\n• 2021년 개선대책 기준 두 신도시 교통사업은 31개·1조 7,805억 원(인천계양 15개·9,229억 원, 부천대장 16개·8,576억 원)이며, 공사 중은 4개(모두 인천계양)·협의·인허가 23개·계획 변경 4개입니다. 광역철도는 국가계획에 반영되고 개통까지 평균 13년이 걸립니다(국토교통부 자료). 김태병 상임위원은 「선교통 후입주」를 선언적 목표로 설명하며, 입주율 80퍼센트에 도달했을 때 광역교통시설 준공률 100퍼센트를 높이는 것이 실제 목표라고 말했습니다.\n• 제도: 시·도 경계를 넘는 도로는 국토교통부가 직접 승인해 28가지 인허가를 한꺼번에 처리하며, 첫 대상은 벌말로 인천·김포 구간과 굴포천 다리입니다. 내년 1월에는 인허가 의무 기한과 인허가 전 조기 토지 보상을 담은 광역교통법 개정안 발의가 예정돼 있습니다. 지구 안 첫 초등학교는 2029년 3월 개교 예정입니다.\n\n계획에 이름이 올랐다고 개통이 확정되는 것은 아닙니다. 개별 사업의 일정과 노선, 입주 일정은 국토교통부 고시문·지구계획 고시·입주자모집공고와 입주 안내문 원문으로 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224535081377',
-    blogLabel: '블로그 글 읽기'
-  },
-  'gimpo-altitude-news': {
-    title: '김포공항 고도제한 개정과 29일 서울시 포럼…강서·양천 재건축이 확인해야 할 숫자들',
-    sub: '2026년 12월 28일 정리 · 서울시 보도자료·부천시 안내·유태정 교수 논문 기준 · 12월 29일 오후 2시 서울역사박물관 야주개홀 포럼',
-    body: '• 12월 29일 화요일 오후 2시 서울 종로구 서울역사박물관 야주개홀에서 서울시 「김포공항 고도제한 적용방안 포럼」이 열립니다. 사전 등록 없이 시민 누구나 참석할 수 있고, 주제발표 3건·패널토론·청중 질의응답 순서입니다. 포럼은 결정하는 자리가 아니라 의견을 모아 국토교통부에 건의하는 자리이며, 김포공항에 적용할 새 표면과 높이는 아직 확정되지 않았습니다.\n• 국제민간항공기구가 1955년부터 쓰던 장애물 제한표면 기준을 70여 년 만에 전면 개정했습니다. 2025년 3월 28일 채택, 같은 해 8월 4일 효력 발생, 2030년 11월 21일 전면 시행입니다. 기존에는 높이를 한 줄로 막았지만, 앞으로는 설치를 원칙적으로 금지하는 금지표면과 항공학적 검토 뒤 영향이 경미하면 허용할 수 있는 평가표면으로 나뉩니다.\n• 현행 김포공항 기준: 수평표면은 활주로 반경 4킬로미터·높이 45미터(활주로 기준 높이 약 12.86미터를 더한 해발 57.86미터)이고, 원추표면은 4~5.1킬로미터·57.86~112.86미터, 진입표면은 활주로 기준 15킬로미터·12.86~372.86미터, 전이표면은 반경 465미터·10.5~57.86미터입니다. 현행 장애물 제한표면 전체 면적은 약 181.7제곱킬로미터로 산출됐습니다.\n• 국제민간항공기구 표준안을 그대로 대입하면 수평표면은 반경 3.35킬로미터 45미터, 5.35킬로미터 60미터, 10.75킬로미터 90미터(공항 기준고도 18미터를 더하면 63·78·108미터)입니다. 표준안을 김포공항 제1활주로에 대입한 학술 분석에서는 원종동·화곡동이 57.8→63.0미터로 약 5미터 높아지고, 신월동은 87.01→80.14미터, 신정동은 108.01→78.0미터로 낮아지며, 현행 구역 밖이던 목동(6,057미터)은 90미터 구역 안에 들어갑니다. 전부 완화되는 개편이 아닙니다.\n• 강서 방화2·3·5·6구역은 합계 약 25만 7,000제곱미터·4,430가구·최고 15~16층(방화3구역 1,476가구·48미터·용적률 217.8퍼센트, 2026년 5월 관리처분계획인가)이고, 양천 신월시영아파트는 2,256→3,149가구·최고 63미터 이하·21층 이하(서울특별시고시 제2025-436호, 2025년 8월 7일)로 이미 고도제한 안에서 높이가 정해진 단지입니다.\n• 목동 신시가지 14개 단지는 2만 6,629세대를 4만 7,438세대로 늘리고(+2만 809세대, 78.1퍼센트) 최고 40~49층·130~180미터를 계획하고 있습니다. 12월 18일 기준 8개 단지가 통합심의를 마쳤지만 사업시행인가를 받은 단지는 아직 없습니다. 60미터 제한이면 약 17층, 90미터 제한이면 약 25~30층으로 낮춰야 할 수 있다는 분석이 있습니다(조선비즈 2026년 9월 10일).\n• 서울시는 새 기준 도입 전 사업시행계획인가를 받은 정비사업에 종전 기준을 적용하는 경과 규정을 마련해 달라고 국토교통부에 건의했고, 관련 시뮬레이션 용역을 2026년 말까지 진행합니다. 확인 순서는 ① 토지이용계획확인서의 「공항시설보호」 용도지구 → ② 국토교통부 장애물 제한표면 도면 → ③ 정비계획 결정 고시의 최고 높이·층수 → ④ 내 사업 단계(정비구역 지정·통합심의·사업시행인가·관리처분계획인가) → ⑤ 용적률과 일반분양 물량입니다.\n\n국제민간항공기구 표준안이 김포공항에 그대로 적용되는 것은 아니며, 공항별 표면과 높이는 국토교통부가 비행절차와 특성을 고려해 정합니다. 개별 필지의 제한 높이는 공항시설법에 따른 고시 도면과 정비계획 결정 고시, 토지이용계획확인서 원문으로 확인하시는 것이 가장 정확합니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224533507101',
-    blogLabel: '블로그 글 읽기'
-  },
-  'safety-hygiene': {
-    title: '겨울철 닫아 둔 집 안 공기, 쓰레기통 악취·곰팡이 관리 습관과 호흡기 질환 실손·질병보험 상식',
-    sub: '환기·습도 관리와 호흡기 질환 실손·질병입원일당 상식',
-    body: '• 질병관리청 한파 대비 건강수칙: 실내 적정온도 18~20도, 적정 습도 40~50퍼센트. 하루 2~3시간 간격으로 세 번, 한 번에 최소 10~30분 창문을 열어 환기\n• 질병관리청 국가건강정보포털: 이산화탄소 농도가 1,000~2,000으로 높아지면 불쾌감, 더 높으면 호흡과 맥박이 빨라지고 두통·졸음·현기증이 나타날 수 있습니다. 공기청정기는 이산화탄소·휘발성 유기화합물까지 제거하지 못해 미세먼지가 심한 날에도 짧게라도 환기(국민건강보험공단 건강 소식지)\n• 곰팡이는 높은 습도와 수분만 있으면 생기고 포자를 오래 들이마시면 천식·알레르기 비염·호흡기 감염을 유발하거나 악화시킬 수 있습니다. 창틀·외벽·배관의 물기와 결로를 바로 닦아 말리고, 곰팡이 제거제는 암모니아가 든 표백제와 섞지 말고 장갑·마스크를 쓰고 창문을 연 채 사용\n• 집먼지진드기는 침대·이불·베개·소파의 먼지에 많아 커버를 씌우고 일주일에 한 번 이상 55도 이상의 뜨거운 물로 세탁해 말리기(환경부 주택 실내공기질 관리 안내)\n• 한국소비자원: 음식물 쓰레기는 수분이 80퍼센트라 물기만 걸러 버려도 미생물 번식 예방에 도움. 탈수망·신문지·키친타월로 물기를 빼고 뚜껑을 닫아 두며, 음식물 수거용기는 일주일에 한 번 이상 세척·소독(지자체 안내). 베이킹소다·식초·녹차 가루·커피 찌꺼기는 악취를 줄이는 데 도움\n• 질병관리청 호흡기감염병 예방수칙: 기침할 때 휴지나 옷소매로 가리고 사용한 휴지·마스크는 바로 버리며 흐르는 물에 비누로 30초 이상 손을 씻기. 손으로 여는 뚜껑은 세균이 옮겨질 수 있어 발로 밟아 여는 페달식이 위생적\n• 2025년 심사결정분(심평원): 상세불명 병원체 폐렴 입원 22만 5,346명, 1인당 진료비 416만 2,085원·입원일수 12.65일. 독감 입원 14만 2,957명, 1인당 진료비 127만 2,356원·입원일수 4.48일\n• 실손의료비(금융위원회 5세대 실손 자료): 급여 입원은 4·5세대 모두 보장대상 의료비의 20퍼센트 자기부담. 급여 통원은 4세대 20퍼센트와 최소 자기부담금(병·의원·약국 1만 원, 상급·종합병원·약국 2만 원) 가운데 큰 금액, 5세대는 건강보험 본인부담률까지 비교해 가장 큰 금액\n• 4세대 비급여 특약: 연 5,000만 원·통원 회당 20만 원 한도, 자기부담률 입원 30퍼센트, 통원은 30퍼센트와 3만 원 가운데 큰 금액\n• 5세대 중증 비급여: 연 5,000만 원 한도·자기부담률 30퍼센트, 상급·종합병원 입원은 연간 자기부담 상한 500만 원. 비중증 비급여: 연 1,000만 원(입원 회당 300만 원·통원 하루 20만 원) 한도, 자기부담률 입원 50퍼센트, 통원은 50퍼센트와 5만 원 가운데 큰 금액. 근골격계 물리치료·체외충격파·비급여 주사제·미등재 신의료기술은 비중증 특약에서 보장하지 않음\n• 질병입원일당은 실손과 별개로 입원일수만큼 정액을 받는 보험(같은 입원에 실손과 각각 청구 가능). 보통 가입 후 90일 면책기간, 1회 입원 180일 한도이며 상품마다 조건이 다름\n• 보험금 청구권은 3년. 가입 전 이미 알고 있던 질병·증상·병원 진료·투약 사실은 계약 전 알릴 의무\n\n실제 보험금 지급 여부는 가입하신 보험사 약관과 심사 결과에 따릅니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224529451501',
-    blogLabel: '실내 공기·호흡기 보험 글 읽기'
-  },
-  'safety-homecare': {
-    title: '중년 피부 탄력과 겨울 홈케어, 집에서 미용기기 쓰기 전에 알아야 할 화상·접촉피부염·실손 상식',
-    sub: '콜라겐 감소와 겨울 난방 건조, 홈케어 기기 주의와 화상·접촉피부염 실손·화상진단비 상식',
-    body: '• 피부 탄력은 진피층이 좌우합니다. 식약처 식품안전나라 안내로 진피층의 90퍼센트가 콜라겐이고 탄력섬유인 엘라스틴은 3~4퍼센트입니다\n• 15세부터 93세까지 148명의 팔뚝 피부를 측정한 1975년 연구에서는 콜라겐 밀도가 성인기 이후 해마다 약 1퍼센트씩 줄었습니다. 질병관리청 국가건강정보포털은 콜라겐이 폐경 후 첫 5년 동안 약 30퍼센트 소실되고 그 뒤 20년 동안 해마다 약 2.1퍼센트씩 줄어든다고 안내합니다\n• 겨울 난방은 실내 습도를 떨어뜨립니다. 질병관리청 한파 대비 건강수칙은 실내 18~20도·습도 40~50퍼센트, 하루 2~3시간 간격으로 세 번 10~30분 환기를 권합니다. 세안은 미온수로 짧게 하고 3분 이내 보습제를 바르며, 겨울에도 외출 전 자외선 차단제를 바르고 낮에 10~15분 걷거나 스트레칭을 합니다\n• 집에서 쓰는 미용기기도 작용 원리와 성능이 의료기기와 같으면 의료기기법 적용을 받을 수 있습니다(제2조 정의, 제26조 제7항 비의료기기의 오인 광고 금지). 2026년 12월 10일 시행 개정 의료기기법은 개발·수입 단계에서 식약처에 의료기기 해당 여부와 등급분류를 미리 검토 요청할 수 있게 했습니다\n• 한국소비자원 2025년 10월 핸디형 피부관리기 10개 제품 조사에서 7개 제품이 주름 개선·리프팅·세포 재생 같은 의료기기 오인 문구를 표시·광고했습니다. 한 제품은 주파수가 434만 8,000헤르츠, 실효전류가 59밀리암페어까지 올라 과도한 자극 우려가 있었고, 표면온도는 2개 제품이 40도, 1개 제품이 38도까지 올랐습니다(10분 이상 43도 기준은 모두 통과). 위해 사례는 2023년 22건, 2024년 33건, 2025년 8월까지 35건으로 늘었습니다\n• 산 전에 포장·설명서의 식약처 의료기기 허가번호(제인·수인)를 확인하고, 식약처 의료기기 통합정보시스템에서 허가 내용과 광고 효능이 맞는지 살펴야 합니다. 허가번호가 없으면 일반 미용기기로 보고 치료·재생 같은 표현은 믿지 않도록 합니다\n• 저온화상은 뜨겁지 않게 느껴질 정도의 온도에 오래 노출돼 생깁니다. 40도 안팎도 피부에 오래 닿으면 깊은 곳부터 데일 수 있고, 통증이 거의 없어 모르는 사이 2·3도 화상으로 깊어질 수 있습니다. 전기장판 화상 902건 가운데 12~2월이 48.5퍼센트·2도 화상이 63.1퍼센트였고, 2020~2024년 난방용품 안전사고 4,154건 중 위해 증상이 확인된 579건의 85.3퍼센트(494건)가 화상이었습니다\n• 자극성 접촉피부염도 주의해야 합니다. 심평원 2025년 진료 통계 기준 알레르기성 접촉피부염 진료는 약 422만 명, 자극성은 약 126만 명이며 60대가 가장 많고 여성이 약 58퍼센트였습니다\n• 사용 수칙: 판매처 기준 사용 시간과 강도(한쪽 면 2분·1회 5분 이내·하루 1회 등)를 지키고, 헤드를 한곳에 머물게 하지 않으며, 전용 젤을 충분히 바릅니다(유분 베이스 젤·오일은 피하기). 처음에는 낮은 강도로 팔 안쪽에 테스트하고, 붉은기·열감·따가움이 오래가면 멈춥니다. 눈 주변, 목 앞쪽·중앙, 상처·염증 부위, 피부과 시술 직후에는 쓰지 않으며 임신 중이거나 피부 질환 치료 중이면 의료진과 상의합니다\n• 화상이 의심되면 안전한 곳으로 옮겨 흐르는 찬물에 20분 이상 식히고, 물집은 터뜨리지 않으며 장신구를 먼저 뺍니다. 얼음을 직접 대지 말고 2도 이상 화상은 병원에서 진료받습니다\n• 화상·접촉피부염 진료는 원칙적으로 급여이지만 미용 목적 시술·흉터 제거는 비급여입니다. 2도 화상 20퍼센트 이상, 3도 화상 10퍼센트 이상, 얼굴·손·발목·발의 3도 화상 등 중증화상으로 등록되면 1년 동안 요양급여비용의 5퍼센트만 부담합니다(확진일부터 30일 안에 신청하면 확진일까지 소급)\n• 실손의료비는 화상을 상해, 접촉피부염을 질병으로 보고 급여·비급여 특약에 따라 보상합니다. 저온화상은 우연한 외래의 사고로 인정되는지에 따라 심사에서 다툼이 생길 수 있어 진단서에 화상 부위·깊이·면적·원인을 적어 두는 것이 중요합니다. 미용·성형은 4·5세대 모두 보장 제외이고, 5세대 비중증 비급여는 연 1,000만 원 한도·자기부담률 입원 50퍼센트, 통원은 50퍼센트와 5만 원 가운데 큰 금액입니다\n• 화상진단비는 실손과 별개로 약관의 화상 분류표에 드는 화상으로 진단이 확정되면 정액을 지급하는 특약입니다. 대개 심재성 2도 이상이 기준이며 1도 화상은 대상이 아닌 경우가 많고, 중증화상 및 부식 진단비는 신체표면적 20퍼센트 이상 3도 화상 등 더 높은 기준을 둡니다. 진료비 계산서·영수증·급여와 비급여가 구분된 세부내역서·진단서를 챙기고, 보험금 청구권 3년 안에 청구합니다\n\n실제 진료와 보험금 지급 여부는 의료기관의 진단과 가입하신 보험사 약관·심사 결과에 따릅니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224530661849',
-    blogLabel: '피부 탄력·홈케어 보험 글 읽기'
-  },
-  'safety-cardio': {
-    title: '겨울철 한파와 혈압 급변, 아침 외출 전 심뇌혈관 예방 수칙과 뇌·심장 진단비·실손 상식',
-    sub: '한파와 혈압 상승, 아침 외출 수칙·가정혈압 측정법, 뇌·심장 진단비 약관 분류표 차이, 산정특례 5퍼센트·5세대 실손 중증 비급여',
-    body: '• 질병관리청 한랭질환 응급실 감시체계(12월 1일~24일): 전국 응급실 신고 한랭질환자 67명·추정 사망 2명. 지난 절기 같은 기간 81명·2명, 지난 절기 전체 364명·사망 14명(그 전 절기 334명·8명). 12월 22일까지 신고 환자 66명 가운데 저체온증 64명(97.0퍼센트), 실외 44명(66.7퍼센트)·집 안 14명(21.2퍼센트), 65세 이상 38명(57.6퍼센트)·80세 이상 22명(33.3퍼센트)\n• 질병관리청 국가건강정보포털: 심뇌혈관질환 사망자는 12월~2월에 가장 많고(2011~2020년 겨울 10만 3,935명, 1월 3만 6,366명으로 정점), 지난 절기 한랭질환 환자는 오전 6~9시(20.9퍼센트)·오전 9~12시(15.7퍼센트)에 가장 많았습니다. 찬 공기로 교감신경계가 활성화되면 말초동맥 수축·혈압 상승·심박수 증가, 체온이 낮아지면 혈소판 활성화·혈액 점도 상승으로 혈전이 생기기 쉬움\n• 기온이 1도 내려갈 때 수축기 혈압은 평균 0.40밀리미터에이치지, 이완기 혈압은 0.13밀리미터에이치지 오름(2017년 《카디올로지 플러스》 15개 연구 메타분석). 고혈압이 있는 65세 이상은 1.06밀리미터에이치지 올랐고 고혈압이 없는 사람은 뚜렷한 변화가 없었음(2024년 《환경인터내셔널》)\n• 2025년 본태성 고혈압 진료 환자 774만 171명(60대 241만 명으로 가장 많고 남성 52퍼센트), 한 해 진료비 1조 3,321억 원(심평원 질병정보서비스 공개 통계)\n• 한파 아침 수칙(질병관리청): 실내 18~20도·습도 40~50퍼센트, 환기는 하루 두세 시간 간격으로 세 번 10~30분. 기상 후 바로 나가지 말고 실내에서 겹쳐 입은 뒤 모자·목도리·장갑·마스크로 머리·손·목·얼굴을 감싸고 외출 전 체감온도를 확인. 술·카페인은 피하고 물은 조금씩 나눠 마시며, 오한이 오면 즉시 실내로. 빙판길은 보폭과 속도를 10~20퍼센트 줄이기. 고혈압·심뇌혈관질환이 있으면 이른 아침 눈 치우기 같은 무리한 활동은 자제\n• 가정혈압: 국제적으로 검증된 위팔 자동혈압계를 쓰고 커프 중심은 심장 높이, 아래쪽 끝은 팔꿈치 안쪽에서 3센티미터 위에 둡니다. 등받이 의자에 기대어 5분 안정한 뒤 1~2분 간격으로 두 번 이상 재서 평균(차이가 20밀리미터에이치지 이상이면 세 번째 측정). 아침은 기상 후 1시간 안에 소변을 본 뒤 식사 전·고혈압 약 복용 전, 저녁은 잠자기 전에 측정합니다. 가정혈압 고혈압 기준은 135/85 이상, 진료실 기준은 140/90 이상\n• 조기증상: 갑자기 한쪽 얼굴·팔·다리 힘이 빠짐, 말이 어눌해짐, 시야 장애, 어지럼증, 심한 두통은 뇌졸중. 갑자기 가슴 통증·압박감, 턱·목·등 통증, 숨참, 팔·어깨 통증은 심근경색증. 혈전용해제는 발생 4시간 30분 안, 심근경색증 골든타임은 2시간 이내이며 직접 운전하지 말고 지체 없이 119에 연락\n• 뇌출혈·뇌졸중·뇌혈관질환 진단비는 이름이 아니라 약관 분류표의 질병분류코드가 범위를 가릅니다. 뇌출혈 진단비는 거미막하출혈·뇌내출혈·기타 비외상성 두개내출혈 3가지, 뇌졸중 진단비는 여기에 뇌경색증과 뇌전동맥·대뇌동맥의 폐쇄 및 협착을 더한 6가지, 뇌혈관질환 진단비는 파열되지 않은 뇌동맥류·모야모야병·후유증까지 가장 넓습니다. 일과성 뇌허혈발작과 외상성 두개내출혈은 세 담보 밖이 보통이고, 뇌경색증은 뇌출혈 진단비로 받을 수 없습니다\n• 급성심근경색증 진단비는 급성 심근경색증·후속 심근경색증·급성 심근경색증 후 특정 현존 합병증 3가지, 허혈성심장질환 진단비는 협심증·기타 급성 허혈심장질환·만성 허혈심장병을 더한 6가지입니다. 협심증으로 스텐트를 넣었어도 급성심근경색증 진단비만 있으면 분류표 밖으로 판단될 수 있습니다\n• 산정특례: 뇌혈관질환·급성심근경색증은 해당 상병 치료 수술을 받거나 조건을 채워 입원하면 최대 30일 동안 요양급여비용의 5퍼센트만 부담합니다(보건복지부 고시 제2026-243호, 2026년 12월 1일 시행). 뇌혈관질환·심장질환은 따로 신청서 없이 병원이 요양급여를 청구할 때 적용됩니다\n• 5세대 실손(2026년 5월 6일 출시): 비급여를 중증과 비중증으로 나눕니다. 중증 비급여는 암·뇌혈관·심장질환·희귀난치성질환 등 산정특례 대상 질환을 연 5,000만 원 한도·자기부담률 30퍼센트로 보장하고 상급·종합병원 입원은 연간 자기부담 상한 500만 원. 비중증 비급여는 연 1,000만 원 한도·자기부담률 입원 50퍼센트·통원 50퍼센트와 5만 원 가운데 큰 금액입니다. 진단비와 실손은 각각 청구할 수 있고 보험금 청구권은 3년\n\n실제 진료와 보험금 지급 여부는 의료기관의 진단과 가입하신 보험사 약관·심사 결과에 따릅니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224531752244',
-    blogLabel: '블로그 글 읽기'
-  },
-  'safety-stomach': {
-    title: '연말 모임 잦은 겨울철 속쓰림·역류성 식도염, 식후 3시간 습관과 위·대장 내시경 건강검진·실손·질병수술비 상식',
-    sub: '연말 식탁과 야식, 식후 3시간·상체 15~20센티미터·왼쪽으로 누워 자기, 국가암검진 위·대장 내시경 기준, 검진 내시경과 용종 절제의 실손·질병수술비 상식',
-    body: '• 건강보험심사평가원 월별 통계(2014~2018년): 위식도역류질환 진료 환자는 12월이 평균 74만 4,777명으로 가장 많았고, 11~1월 평균(66만 6,524명)이 2~10월(56만 5,517명)보다 18퍼센트 많았습니다. 2018년 12월 76만 3,930명, 2019년 12월 81만 5,242명, 2020년 12월 78만 5,955명\n• 2025년 위식도역류질환 진료 환자 4,653,477명, 한 해 진료비 3,523억 원(1인당 약 7만 원), 60대 1,016,673명·여성 57퍼센트. 위염·십이지장염은 약 515만 명·진료비 4,100억 원을 넘었고 60대가 가장 많고 여성 58퍼센트\n• 서울대학교 국민건강지식센터: 역류성 식도염 환자의 절반 이상은 내시경에서 이상이 나타나지 않고, 내시경상 점막 손상이 없는 비미란성 역류질환이 60~70퍼센트라는 소화기내과 설명도 있습니다. 2024년 지역사회건강조사 성인 월간음주율 58.3퍼센트\n• 식도조임근을 약하게 하는 것(질병관리청 국가건강정보포털): 카페인(커피·청량음료), 술, 과식, 기름진 음식, 흡연. 가슴 쓰림·신물 외에 목 이물감·쉰 목소리·마른기침·입 냄새로만 나타나기도 하며, 2주 이상 이어지면 소화기내과 위내시경으로 점막 상태를 확인\n• 대한소화기학회지 2025년 종설 생활습관 10가지: 눕거나 잠자기 3시간 전 음식 먹지 않기, 왼쪽으로 눕거나 상체 올려 잠자기, 식후 가볍게 운동하고 과격한 운동 피하기, 꽉 끼는 옷 피하기, 복부 비만 줄이기, 복식호흡 자주 하기, 천천히 꼭꼭 씹고 과식 않기, 금연과 절주, 카페인·탄산음료 피하기, 고지방·가공·자극 음식 줄이기\n• 잠자리 자세: 베개만 높이지 말고 침대 머리 쪽을 15~20센티미터 올려 상체 전체를 완만하게 올리기, 위가 왼쪽에 있어 왼쪽으로 누워 자기. 식후 20분 정도 가볍게 걷고 윗몸일으키기·고중량·복부를 조이는 운동은 2~3시간 피하기. 2020년 위식도역류질환 서울 합의안이 생활습관 가운데 명시적으로 권고한 것은 체중 감량이고, 생활습관 교정만으로 낫지 않아 약물치료와 함께 해야 합니다\n• 국가암검진(보건복지부 고시 암검진 실시기준, 2025년 12월 24일 개정·2026년 1월 1일 시행): 위암은 만 40세 이상 남녀 2년마다 위내시경(어려우면 위장조영검사), 검진비 공단 90퍼센트·수검자 10퍼센트, 전년도 11월 건강보험료 기준 하위 50퍼센트와 의료급여 수급권자는 본인 부담 없음. 수면내시경·헬리코박터 검사 추가 비용은 본인 부담\n• 대장암은 만 50세 이상 남녀 1년마다 분변잠혈검사, 잠혈 반응이 나오면 대장내시경·대장이중조영검사를 추가로 받고 대장암 검진비는 공단이 전액 부담합니다. 분변잠혈검사 없이 대장내시경을 바로 받으면 검사비 전액 본인 부담이고, 대장내시경을 받은 사람은 5년이 지나기 전까지 다음 대장암 검진 대상에서 빠집니다. 검진 기간은 매년 1월 1일~12월 31일, 연장 없음\n• 검진 중 의사 판단으로 하는 조직검사는 위암·대장암 검진 항목에 들어가고, 검진 중 용종을 떼면 건강보험 진료로 따로 청구됩니다. 진정내시경 환자관리료는 검진 목적이면 비급여(9월 기준 전국 중앙값 위내시경 5만 원·대장내시경 7만 원, 7천 원~21만 원)이고, 산정특례 암 환자이거나 치료 목적 시술 중 진정을 하면 급여로 바뀔 수 있습니다\n• 실손의료비 표준약관: 본인의 희망에 의한 건강검진은 보상 제외, 다만 검사결과 이상 소견에 따른 추가 의료비용은 보상(예: 대장내시경 중 발견된 용종의 제거비용, 금융감독원). 증상 때문에 의사 판단으로 받은 내시경은 진료 목적이 진료기록에 남아 있는지가 핵심이고, 보상 대상이어도 자기부담금을 빼면 받는 금액이 적을 수 있습니다\n• 4세대 실손(2021년 7월 출시): 급여 입원 20퍼센트, 급여 통원 20퍼센트와 1~2만 원 가운데 큰 금액, 비급여 입원 30퍼센트·통원 30퍼센트와 3만 원 가운데 큰 금액, 연 5,000만 원 한도. 5세대 실손(2026년 5월 6일 출시): 급여 입원 20퍼센트, 중증 비급여 연 5,000만 원·자기부담률 30퍼센트, 비중증 비급여 연 1,000만 원·입원 50퍼센트·통원 50퍼센트와 5만 원 가운데 큰 금액. 위식도역류질환·위염·대장 용종은 산정특례 대상이 아니어서 5세대에서는 비중증 비급여가 됩니다\n• 질병수술비: 용종절제술은 조직을 잘라 내는 절제라 약관에 따라 질병수술비·종수술비 대상이 될 수 있지만, 단순 생검(조직검사만)은 검사·진단을 위한 수술로 제외하는 약관이 많습니다. 1~5종 분류표는 내시경 수술 88-2항(후두·흉부장기·복부장기·척추·사지관절)을 2종, 1~7종·1~8종 분류표는 결장경 시술을 1종으로 봅니다\n• 특약 이름에 대장용종 제외가 붙은 질병수술비가 있고, 반대로 3대기관 용종 수술급여금·특정 8대기관 양성종양 및 용종 수술비 같은 용종 전용 담보도 있습니다. 같은 질병 연간 1회 한도, 수술 시작일부터 60일 안에 두 번 받아도 1회로 보는 약관, 위·대장 용종을 같은 날 함께 떼면 1회만 지급하는 경우, 가입 후 1년 안 받으면 50퍼센트만 지급하는 감액 조항도 있습니다\n• 청구 서류: 진료비 계산서·영수증, 급여와 비급여가 항목별로 나뉜 세부내역서, 검진 결과지(이상 소견 부분), 조직검사 결과지, 수술확인서 또는 질병분류기호가 적힌 진단서. 선종은 양성 병변이라 진단비 특약과는 별개이고, 보험금 청구권은 3년\n\n실제 진료와 보험금 지급 여부는 의료기관의 진단과 가입하신 보험사 약관·심사 결과에 따릅니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224532661294',
-    blogLabel: '블로그 글 읽기'
-  },
-  'safety-eye': {
-    title: '겨울철 난방·건조한 실내와 눈 피로·안구건조증, 40도 온찜질·인공눈물 습관과 백내장 수술 건강보험·실손·질병수술비 상식',
-    sub: '안구건조증·온찜질·인공눈물 습관과 백내장 수술 급여·비급여, 실손·질병수술비 상식',
-    body: '• 2025년 눈물계통의 장애로 진료받은 사람은 267만 명(2,675,536명), 건강보험 진료비는 2,208억 원이며 60~69세가 53만 1,995명·여성 66퍼센트입니다. 2009~2013년 월별 분석에서는 12월 환자가 전월보다 평균 5.6퍼센트 늘었습니다(심평원)\n• 안구건조증은 눈물막의 기름층(마이봄샘)·수성층·점액층이 흔들려 생기는 만성질환입니다. 겨울 난방과 찬바람, 화면 집중으로 깜빡임이 줄고(화면을 볼 때 정상의 절반 이하로 줄어든다는 보고), 눈이 건조한데 찬바람을 맞아 눈물이 나는 것도 안구건조증의 신호일 수 있습니다. 수돗물로 눈을 씻지 마세요(각막염 원인균 노출 위험)\n• 온찜질: 40도 안팎으로 5~10분(물수건은 2분마다 다시 적시기), 손목 안쪽에 대어 온도 확인, 피부가 붉어지거나 따가우면 즉시 중단, 자기 전에는 자동 꺼짐 시간 확인(저온화상 주의). 온찜질 뒤에는 눈꺼풀 전용 세정제로 속눈썹 뿌리를 부드럽게 닦습니다\n• 인공눈물: 자주 쓸수록 보존제가 없는 제품으로, 보존제가 있으면 하루 6회 이상 점안하지 않기. 일회용도 하루 6회를 넘기면 안과와 상의하세요. 화면은 20분마다 20초 동안 6미터 이상 먼 곳 보기, 한 시간 일하면 5~10분 눈 쉬기. 실내 습도 40~60퍼센트, 난방기·히터 바람을 얼굴에 직접 쐬지 않기, 하루 세 번 환기\n• 인공눈물을 써도 불편함이 계속되거나 통증·충혈·눈부심, 시력 저하, 한쪽 눈만 심하거나 갑자기 증상이 시작될 때, 눈곱이 많이 끼거나 눈꺼풀이 심하게 부었을 때는 안과 진료를 받습니다\n• 백내장: 눈 속 수정체가 뿌옇게 흐려지는 질환으로 60대 이상 유병률 70퍼센트·70대 이상 90퍼센트 수준입니다(금융위 2023년 12월). 2025년 노년백내장 진료 환자는 125만 명이 넘고 진료비 8,275억 원, 입원 환자 35만 2,705명으로 입원 원인 1위였습니다. 수술은 대개 국소마취로 30분 안팎·당일 퇴원하고, 혼탁한 수정체를 제거한 자리에 인공수정체(단초점·연속초점/다초점·난시교정용)를 넣습니다\n• 건강보험: 백내장 수술은 7개 질병군 포괄수가 대상이고 입원 본인부담 20퍼센트(식대 50퍼센트)입니다. 급여 인공수정체는 단초점 렌즈이고 다초점(조절성) 렌즈는 비급여로, 2024년 비급여 가격 공개 기준 한쪽 눈 중간금액 220만 원, 최저 약 29만 원~최고 680만 원(의료기관 간 최대 23배 차이)이었습니다\n• 실손의료비: 백내장 수술은 대개 당일 귀가해 실손에서는 통원으로 봅니다(2022년 6월 대법원 판결 뒤 입원 필요성 없는 백내장 수술은 통원보험금 25만 원 내외 한도로 보상, 2025년 1월 23일 대법원 2024다305643 판결). 입원 필요성이 인정되면 수술비의 80~90퍼센트, 아니면 통원 한도 안에서 20~30만 원 수준입니다. 2016년 1월 이후 가입한 실손은 급여 대상이 아닌 다초점 렌즈 값을 시력교정술로 보아 보상에서 빠집니다. 5세대에서는 백내장 수술 비급여가 비중증(연 1,000만 원·자기부담 50퍼센트)으로 분류됩니다\n• 질병수술비: 1~5종 수술분류표에서 백내장 수정체 수술은 1종(1~7종 표도 1종)이지만, 「질병수술비(백내장 및 대장용종 제외)」처럼 이름에 백내장 제외가 붙은 특약이면 지급되지 않습니다. 증권에서 특약 이름의 괄호 문구, 백내장수술비 전용 특약, 1~5종인지 1~7종인지, 실손 세대를 확인하세요. 청구 서류는 진단서(질병분류기호·수술명), 수술확인서, 진료비 계산서·세부내역서이며 청구권은 3년입니다\n\n실제 진료와 보험금 지급 여부는 의료기관의 진단과 가입하신 보험사 약관·심사 결과에 따릅니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224533970641',
-    blogLabel: '블로그 글 읽기'
-  },
-  'safety-sleep': {
-    title: '겨울철 코골이·수면무호흡증과 숙면 습관, 수면다원검사·양압기 건강보험 급여 기준과 실손·질병수술비 상식',
-    sub: '수면무호흡증·숙면 습관과 수면다원검사·양압기 건강보험 급여, 실손·질병수술비 상식',
-    body: '• 수면무호흡증 진료 환자는 2018년 4만 5,067명에서 2025년 19만 6,015명으로 약 4.3배 늘었습니다(심평원 진료 통계를 인용한 2026년 9월 보도). 질병관리청 2024년 11월 20일 보도자료 기준으로는 2018년 4만 5,067명에서 2023년 15만 3,802명으로 5년 사이 3.4배 늘었고, 남성 80.5퍼센트·여성 19.5퍼센트, 40대 남성 21.5퍼센트·60대 여성 5.3퍼센트였습니다\n• 수면무호흡증이 있으면 급성심장정지 위험이 54퍼센트 높고, 심혈관질환이 없는 18~64세에서도 76퍼센트 높았습니다(질병관리청). 60세 이상에서는 남성 60퍼센트·여성 40퍼센트가 습관적으로 코를 골며, 심한 코골이 환자의 30~70퍼센트에서 수면무호흡증이 동반됩니다. 수면무호흡증의 90퍼센트 이상은 상기도가 좁아지는 폐쇄수면무호흡증입니다\n• 수면무호흡은 10초 이상 호흡이 멈추는 것, 저호흡은 호흡량이 30퍼센트 이하로 줄며 산소 농도가 떨어지는 상태입니다. 증상이 있으면서 시간당 호흡 사건 5회 이상이거나, 증상과 상관없이 시간당 15회 이상이면 폐쇄수면무호흡증으로 봅니다(경증 5~15회 미만·중등증 15~30회 미만·중증 30회 이상)\n• 겨울에 심해지는 이유: 난방으로 건조해진 공기와 코막힘(입을 벌리면 아래턱이 뒤로 빠져 숨길이 더 좁아짐), 연말 음주(기도가 붓고 좁아짐), 수면제·진정제·항히스타민제 같은 약물, 체중 증가와 흡연(비만은 정상 체중보다 3배, 흡연자는 3배), 바로 누운 자세\n• 숙면 습관: 옆으로 누워 목이 꺾이지 않는 높이로 머리 받치기, 체중 10퍼센트 이상 줄이기, 취침 전 술·수면제·진정제·항히스타민제 피하기, 금연과 규칙적인 운동, 비염 치료와 의사 지도 아래 생리식염수 코 세척, 실내 적정 습도 유지와 규칙적인 수면 시간. 행동치료만으로는 부족해 중등도 이상은 양압기가 1차 치료법이고 구강내 장치·수술을 함께 고려합니다\n• 수면다원검사: 2018년 7월 1일부터 건강보험이 적용됐고(그 전 비급여 70만~100만 원), 입원 명세서로 청구해 입원 본인부담률 20퍼센트입니다. 증상 1개 이상에 기도 폐쇄 소견 또는 고혈압·심장질환·뇌혈관질환·당뇨 기왕력·체질량지수 30 이상 가운데 하나가 있어야 급여 조건을 갖춥니다(심평원 고시 제2023-293호, 2024년 1월 1일 시행). 단순 코골이, 독립된 수면검사실 없이 일부 항목만 시행하는 검사는 비급여입니다\n• 수면다원검사 비용(2018년 3월 보건복지부 적용 수가안): 의원 57만 8,734원(본인부담 11만 740원), 병원 55만 4,870원(11만 970원), 종합병원 63만 8,921원(12만 7,780원), 상급종합병원 71만 7,643원(14만 3,520원). 인정 횟수는 진단 1회, 양압기 적정압력 측정 1회, 치료 목적 처치·수술 뒤 1회씩입니다\n• 양압기: 2018년 7월 2일부터 공단 요양비로 지원합니다. 1형 수면다원검사 무호흡·저호흡 지수가 15 이상이거나 10 이상이면서 증상, 5 이상이면서 기저질환이 있으면 대상입니다. 월 대여료 기준금액은 지속형 76,000원·자동형 89,000원·이중형 126,000원이며, 기준금액 이내면 80퍼센트를 공단이 부담하되 최초 처방일부터 90일 순응기간에는 50퍼센트만 지원합니다. 자동형 기준 순응기간 월 44,500원, 순응을 통과하면 월 17,800원입니다\n• 양압기 순응기준: 90일 가운데 연이은 30일 사용기간에서 하루 4시간(12세 이하 3시간) 이상 사용한 날이 21일 이상이어야 합니다. 공단 등록 업소와 표준계약서로 대여하고, 인터넷에서 소모품만 따로 사면 요양비를 지급하지 않습니다. 요양비 청구기한은 3년입니다\n• 실손의료비: 표준약관(2026년 8월 28일 개정본)은 보상하지 않는 예로 “단순 코골음(수면무호흡증은 보상합니다)”을 적고 있습니다. 급여로 받은 수면다원검사 본인부담금은 실손 청구 대상이고, 4세대는 급여 입원 본인부담금의 20퍼센트를 공제합니다. 비급여 검사는 4세대 비급여 특약·5세대 비중증 비급여 특약에 가입했을 때 보장 대상이며 진단명이 수면무호흡증이어야 합니다\n• 양압기 대여료는 의료기관 진료비가 아니라 공단 등록 대여업소에 내는 요양비 지원 비용이라 실손 청구가 어렵다는 해석이 우세합니다. 구강내 장치 구입비는 금융감독원 분쟁조정(제2016-16호)과 2024년 7월 사례로 실손 보상 대상에서 제외됐습니다\n• 질병수술비: 약관은 “단순 코골음(수면무호흡증은 보상합니다)”을 보상하지 않는 사유로 적습니다. 1~7종·1~8종 수술분류표는 수면무호흡증후군 수술을 1종으로 보지만, 1~5종 표는 비골 수술 항목에서 수면중 무호흡 수술을 제외합니다. 수면무호흡증은 질병진단비 특약에서 다루는 경우가 드물어 질병수술비·질병입원일당을 따로 확인하세요. 청구 서류는 진단서(질병분류기호), 수면다원검사 결과지, 수술확인서·수술기록지, 진료비 계산서·영수증·세부내역서이며 청구권은 3년입니다\n\n실제 진료와 보험금 지급 여부는 의료기관의 진단과 가입하신 보험사 약관·심사 결과에 따릅니다.',
-    blogUrl: 'https://m.blog.naver.com/redcarpet1_/224535569806',
-    blogLabel: '블로그 글 읽기'
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.store-card'));
+  var grid = document.getElementById('store-grid');
+  var searchInput = document.getElementById('search');
+  var clearBtn = document.getElementById('search-clear');
+  var numChips = Array.prototype.slice.call(document.querySelectorAll('.num-chip'));
+  var catChips = Array.prototype.slice.call(document.querySelectorAll('.cat-chip'));
+  var statusEl = document.getElementById('status');
+  var resetBtn = document.getElementById('reset');
+  var emptyEl = document.getElementById('empty');
+  var emptyReset = document.getElementById('empty-reset');
+  var total = cards.length;
+  var state = { num: 'all', cat: 'all' };
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
-};
 
-const tabs = document.querySelectorAll('.tab');
-const panels = document.querySelectorAll('.panel');
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    const id = tab.dataset.tab;
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.classList.toggle('active', on);
-      t.setAttribute('aria-selected', on);
-    });
-    panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
-  });
-});
-
-function openTabFromAddress() {
-  let want = '';
-  try {
-    want = new URLSearchParams(location.search).get('tab') || '';
-  } catch (e) {}
-  const rawHash = location.hash.replace(/^#/, '');
-  if (rawHash) {
-    const m = rawHash.match(/^(?:tab=|panel-)?([a-z-]+)$/i);
-    if (m) want = m[1];
-  }
-  want = (want || '').toLowerCase();
-  if (!want) return;
-  const target = Array.prototype.find.call(tabs, t => t.dataset.tab === want);
-  if (target) target.click();
-}
-openTabFromAddress();
-window.addEventListener('hashchange', openTabFromAddress);
-
-const filterBtns = document.querySelectorAll('.filter-btn');
-const storeCards = document.querySelectorAll('.store-card');
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const f = btn.dataset.filter;
-    filterBtns.forEach(b => {
-      const on = b === btn;
+  function syncChips() {
+    numChips.forEach(function (b) {
+      var on = b.getAttribute('data-num') === state.num;
       b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    storeCards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.cat === f); });
-  });
-});
-
-document.querySelectorAll('[data-goto]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const t = document.querySelector('.tab[data-tab="' + btn.dataset.goto + '"]');
-    if (t) t.click();
-  });
-});
-
-const sheetBg = document.getElementById('sheet-bg');
-const sheetTitle = document.getElementById('sheet-title');
-const sheetSub = document.getElementById('sheet-sub');
-const sheetPhotos = document.getElementById('sheet-photos');
-const sheetBody = document.getElementById('sheet-body');
-const sheetActions = document.getElementById('sheet-actions');
-
-const zoomBg = document.getElementById('zoom-bg');
-const zoomImg = document.getElementById('zoom-img');
-
-function openZoom(src) {
-  zoomImg.src = src;
-  zoomBg.classList.add('open');
-}
-
-document.querySelectorAll('[data-zoom]').forEach(el => {
-  el.addEventListener('click', () => openZoom(el.dataset.zoom));
-});
-
-document.getElementById('zoom-close').addEventListener('click', () => {
-  zoomBg.classList.remove('open');
-});
-zoomBg.addEventListener('click', e => {
-  if (e.target === zoomBg) zoomBg.classList.remove('open');
-});
-
-function openDetail(key) {
-  const item = DETAILS[key];
-  if (!item) return;
-  sheetTitle.textContent = item.title;
-  sheetSub.textContent = item.sub;
-  sheetPhotos.innerHTML = '';
-  if (item.photos && item.photos.length) {
-    item.photos.forEach(src => {
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = item.title;
-      img.addEventListener('click', () => openZoom(src));
-      sheetPhotos.appendChild(img);
+    catChips.forEach(function (b) {
+      var on = b.getAttribute('data-cat') === state.cat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
-  sheetBody.textContent = item.body;
-  sheetActions.innerHTML = '';
-  if (item.blogUrl) {
-    const a = document.createElement('a');
-    a.className = 'btn btn-soft';
-    a.href = item.blogUrl;
-    a.textContent = item.blogLabel || '블로그에서 보기';
-    sheetActions.appendChild(a);
-  }
-  if (item.newsUrl) {
-    const n = document.createElement('a');
-    n.className = 'btn btn-soft';
-    n.href = item.newsUrl;
-    n.target = '_blank';
-    n.rel = 'noopener';
-    n.textContent = item.newsLabel || '원문 기사 보기';
-    sheetActions.appendChild(n);
-  }
-  if (item.videoUrl) {
-    const v = document.createElement('a');
-    v.className = 'btn btn-video';
-    v.href = item.videoUrl;
-    v.target = '_blank';
-    v.rel = 'noopener';
-    v.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
-    v.appendChild(document.createTextNode(item.videoLabel || '공식 소개 영상 보기'));
-    sheetActions.appendChild(v);
-  }
-  const kakao = document.createElement('a');
-  kakao.className = 'btn btn-key';
-  kakao.href = 'https://open.kakao.com/o/s3XfPB1i';
-  kakao.textContent = '카카오톡으로 바로 물어보기';
-  sheetActions.appendChild(kakao);
-  sheetBg.classList.add('open');
-}
 
-document.querySelectorAll('[data-detail]').forEach(el => {
-  el.addEventListener('click', () => openDetail(el.dataset.detail));
-});
+  function apply() {
+    var raw = norm(searchInput.value);
+    var tokens = raw ? raw.split(' ') : [];
+    var shown = 0;
+    cards.forEach(function (c) {
+      var okNum = state.num === 'all' || c.getAttribute('data-num') === state.num;
+      var okCat = state.cat === 'all' || c.getAttribute('data-cat') === state.cat;
+      var q = c.getAttribute('data-q') || '';
+      var okQ = tokens.every(function (t) { return q.indexOf(t) !== -1; });
+      var on = okNum && okCat && okQ;
+      c.hidden = !on;
+      if (on) shown += 1;
+    });
+    grid.hidden = shown === 0;
+    emptyEl.hidden = shown !== 0;
+    clearBtn.hidden = searchInput.value.length === 0;
 
-document.getElementById('sheet-close').addEventListener('click', () => {
-  sheetBg.classList.remove('open');
-});
-sheetBg.addEventListener('click', e => {
-  if (e.target === sheetBg) sheetBg.classList.remove('open');
-});
+    var filtered = raw !== '' || state.num !== 'all' || state.cat !== 'all';
+    resetBtn.hidden = !filtered;
+
+    if (!filtered) {
+      statusEl.textContent = '전체 ' + total + '개 상품';
+    } else if (raw !== '') {
+      statusEl.textContent = '‘' + searchInput.value.trim() + '’ 검색 결과 ' + shown + '개';
+    } else if (state.num !== 'all') {
+      var chip = numChips.filter(function (b) { return b.getAttribute('data-num') === state.num; })[0];
+      var label = chip ? chip.textContent.trim() : state.num;
+      statusEl.textContent = (state.num === 'trolley' ? label : label + '번') + ' · ' + shown + '개 상품';
+    } else {
+      var cc = catChips.filter(function (b) { return b.getAttribute('data-cat') === state.cat; })[0];
+      var clabel = cc ? cc.textContent.replace(/\(\d+\)\s*$/, '').trim() : '';
+      statusEl.textContent = clabel + ' · ' + shown + '개 상품';
+    }
+    syncChips();
+  }
+
+  function scrollToGrid() {
+    try { grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { grid.scrollIntoView(); }
+  }
+  function setNum(num) {
+    state.num = num;
+    state.cat = 'all';
+    searchInput.value = '';
+    apply();
+  }
+  function setCat(cat) {
+    state.cat = cat;
+    state.num = 'all';
+    searchInput.value = '';
+    apply();
+  }
+  function resetAll() {
+    state.num = 'all';
+    state.cat = 'all';
+    searchInput.value = '';
+    apply();
+  }
+
+  numChips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      setNum(b.getAttribute('data-num'));
+      scrollToGrid();
+    });
+  });
+  catChips.forEach(function (b) {
+    b.addEventListener('click', function () { setCat(b.getAttribute('data-cat')); });
+  });
+  searchInput.addEventListener('input', function () {
+    state.num = 'all';
+    state.cat = 'all';
+    apply();
+  });
+  clearBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    state.num = 'all';
+    state.cat = 'all';
+    apply();
+    searchInput.focus();
+  });
+  resetBtn.addEventListener('click', resetAll);
+  emptyReset.addEventListener('click', resetAll);
+
+  // 주소 끝에 #01, #10, #trolley 를 붙여 들어오면 그 번호 상품만 보여 주기
+  function fromHash() {
+    var h = location.hash.replace(/^#/, '');
+    if (!h) return;
+    var m = h.match(/^(?:no-)?(\d{1,2})$/i);
+    var want = m ? (m[1].length === 1 ? '0' + m[1] : m[1]) : h.toLowerCase();
+    var exists = numChips.some(function (b) { return b.getAttribute('data-num') === want; });
+    if (exists) setNum(want);
+  }
+  fromHash();
+  apply();
+
+  // 사진 크게 보기
+  var zoomBg = document.getElementById('zoom-bg');
+  var zoomImg = document.getElementById('zoom-img');
+  var zoomCap = document.getElementById('zoom-cap');
+  var zoomClose = document.getElementById('zoom-close');
+
+  function openZoom(src, cap, alt) {
+    zoomImg.src = src;
+    zoomImg.alt = alt || cap || '';
+    zoomCap.textContent = cap || '';
+    zoomBg.classList.add('open');
+    document.body.classList.add('zoom-open');
+    zoomClose.focus();
+  }
+  function closeZoom() {
+    zoomBg.classList.remove('open');
+    document.body.classList.remove('zoom-open');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.photo'), function (btn) {
+    btn.addEventListener('click', function () {
+      var img = btn.querySelector('img');
+      openZoom(btn.getAttribute('data-zoom'), btn.getAttribute('data-caption') || '', img ? img.alt : '');
+    });
+  });
+  zoomClose.addEventListener('click', closeZoom);
+  zoomBg.addEventListener('click', function (e) {
+    if (e.target === zoomBg || e.target.classList.contains('zoom-inner')) closeZoom();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeZoom();
+  });
+})();
 </script>
 </body>
 </html>
