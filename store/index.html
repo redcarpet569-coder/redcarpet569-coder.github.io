@@ -442,15 +442,29 @@ body {
     return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
+  // '01', '1', '01.', '01번' 처럼 번호만 입력하면 그 번호 상품 하나만 정확히 보여 준다.
+  function numQuery(raw) {
+    var m = raw.match(/^0*(\d{1,2})(?:\.|번)?$/);
+    if (!m) return null;
+    return m[1].length === 1 ? '0' + m[1] : m[1];
+  }
+
   function apply() {
     var raw = norm(searchInput.value);
     var tokens = raw ? raw.split(' ') : [];
+    var nq = raw ? numQuery(raw) : null;
     var shown = 0;
     items.forEach(function (c) {
-      var okNum = state.num === 'all' || c.getAttribute('data-num') === state.num;
-      var q = c.getAttribute('data-q') || '';
-      var okQ = tokens.every(function (t) { return q.indexOf(t) !== -1; });
-      var on = okNum && okQ;
+      var itemNum = c.getAttribute('data-num');
+      var on;
+      if (nq !== null) {
+        on = itemNum === nq;
+      } else {
+        var okNum = state.num === 'all' || itemNum === state.num;
+        var q = c.getAttribute('data-q') || '';
+        var okQ = tokens.every(function (t) { return q.indexOf(t) !== -1; });
+        on = okNum && okQ;
+      }
       c.hidden = !on;
       if (on) shown += 1;
     });
