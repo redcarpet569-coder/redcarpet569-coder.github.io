@@ -159,9 +159,9 @@ body {
 .item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-height: 80px;
-  padding: 9px 10px 9px 9px;
+  padding: 9px 10px 9px 10px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -205,7 +205,27 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.num { color: var(--brand-deep); font-weight: 800; }
+.num-badge {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #FF477E 0%, #E5195E 62%);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgb(229 25 94 / .34), inset 0 1px 0 rgb(255 255 255 / .28);
+  pointer-events: none;
+}
+@media (prefers-color-scheme: dark) {
+  .num-badge { box-shadow: 0 2px 8px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .22); }
+}
 .price {
   font-size: 14.5px;
   font-weight: 800;
@@ -268,143 +288,161 @@ body {
   <main>
     <div class="list" id="store-list">
     <a class="item" href="https://www.coupang.com/vp/products/9121047459?itemId=27448323563&amp;vendorItemId=96531850414" target="_blank" rel="noopener noreferrer" data-num="01" data-cat="kitchen" data-q="키밍 욕실 ㄷ자 샤워커튼봉 욕실 코너에 다는 ㄷ자 스테인리스 샤워커튼봉 110cm, 커튼 별도 주방·생활 01 01번 1번" aria-label="01번 키밍 욕실 ㄷ자 샤워커튼봉 · 56,780원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">01</span>
       <span class="thumb"><img src="store-shower-rod.jpg" alt="01번 키밍 욕실 ㄷ자 샤워커튼봉" decoding="async"></span>
       <span class="info">
-        <span class="title"><span class="num">01.</span> 키밍 욕실 ㄷ자 샤워커튼봉</span>
+        <span class="title">키밍 욕실 ㄷ자 샤워커튼봉</span>
         <span class="price">56,780원</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/7735228505?itemId=17971669599&amp;vendorItemId=96531871905" target="_blank" rel="noopener noreferrer" data-num="02" data-cat="storage" data-q="회전식 트리플 옷걸이 행거 360도 회전하는 2단 옷걸이 행거, 블랙·화이트와 바퀴 유무 선택 수납·선반 02 02번 2번" aria-label="02번 회전식 트리플 옷걸이 행거 · 47,000원~ 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">02</span>
       <span class="thumb"><img src="store-hanger.jpg" alt="02번 회전식 트리플 옷걸이 행거" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">02.</span> 회전식 트리플 옷걸이 행거</span>
+        <span class="title">회전식 트리플 옷걸이 행거</span>
         <span class="price">47,000원~</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/8853427997?itemId=28215805584&amp;vendorItemId=96531894326" target="_blank" rel="noopener noreferrer" data-num="03" data-cat="storage" data-q="접이식 간이 가판대 접어서 가방에 넣어 이동하는 50×90cm 알루미늄 간이 가판대 수납·선반 03 03번 3번" aria-label="03번 접이식 간이 가판대 · 71,500원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">03</span>
       <span class="thumb"><img src="store-booth.jpg" alt="03번 접이식 간이 가판대" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">03.</span> 접이식 간이 가판대</span>
+        <span class="title">접이식 간이 가판대</span>
         <span class="price">71,500원</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/9745386754?itemId=29173609672&amp;vendorItemId=96517727262" target="_blank" rel="noopener noreferrer" data-num="04" data-cat="kitchen" data-q="무소음 스텐페달휴지통 30l 발로 밟아 열고 소리 없이 닫히는 스테인리스 30리터 휴지통 주방·생활 04 04번 4번" aria-label="04번 무소음 스텐페달휴지통 30L · 59,800원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">04</span>
       <span class="thumb"><img src="item-trashcan.jpg" alt="04번 무소음 스텐페달휴지통 30L" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">04.</span> 무소음 스텐페달휴지통 30L</span>
+        <span class="title">무소음 스텐페달휴지통 30L</span>
         <span class="price">59,800원</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/8665917196?itemId=16836983925&amp;vendorItemId=96518328298" target="_blank" rel="noopener noreferrer" data-num="05" data-cat="kitchen" data-q="방마다방음 현관문 방음재 현관문에 붙여 문 여닫는 소리와 바깥 소음을 줄이는 방음판 주방·생활 05 05번 5번" aria-label="05번 방마다방음 현관문 방음재 · 158,900원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">05</span>
       <span class="thumb"><img src="store-soundproof.jpg" alt="05번 방마다방음 현관문 방음재" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">05.</span> 방마다방음 현관문 방음재</span>
+        <span class="title">방마다방음 현관문 방음재</span>
         <span class="price">158,900원</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/9884597445?itemId=29615568281&amp;vendorItemId=96517810875" target="_blank" rel="noopener noreferrer" data-num="06" data-cat="kitchen" data-q="대용량 시리얼 디스펜서 눌러서 한 잔씩 덜어 먹는 유리 시리얼 통, 7.5·10리터 주방·생활 06 06번 6번" aria-label="06번 대용량 시리얼 디스펜서 · 87,800원~ 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">06</span>
       <span class="thumb"><img src="store-cereal.jpg" alt="06번 대용량 시리얼 디스펜서" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">06.</span> 대용량 시리얼 디스펜서</span>
+        <span class="title">대용량 시리얼 디스펜서</span>
         <span class="price">87,800원~</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/9762686280?itemId=29221498477&amp;vendorItemId=96517750131" target="_blank" rel="noopener noreferrer" data-num="07" data-cat="storage" data-q="5단 메탈 철제선반 좁은 자리도 위로 쌓아 쓰는 900×400×1800 철제 선반 수납·선반 07 07번 7번" aria-label="07번 5단 메탈 철제선반 · 59,590원~ 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">07</span>
       <span class="thumb"><img src="store-shelf.jpg" alt="07번 5단 메탈 철제선반" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">07.</span> 5단 메탈 철제선반</span>
+        <span class="title">5단 메탈 철제선반</span>
         <span class="price">59,590원~</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/9797663241?itemId=29337324138&amp;vendorItemId=96518320202" target="_blank" rel="noopener noreferrer" data-num="08" data-cat="storage" data-q="세탁기앵글90 2단 180 세탁기 위 빈 공간을 2단 수납장으로 바꾸는 철제 앵글 수납·선반 08 08번 8번" aria-label="08번 세탁기앵글90 2단 180 · 86,600원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">08</span>
       <span class="thumb"><img src="store-washerangle.jpg" alt="08번 세탁기앵글90 2단 180" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">08.</span> 세탁기앵글90 2단 180</span>
+        <span class="title">세탁기앵글90 2단 180</span>
         <span class="price">86,600원</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/9884591096?itemId=29615542619&amp;vendorItemId=96517786404" target="_blank" rel="noopener noreferrer" data-num="09" data-cat="kitchen" data-q="자연석 돌 구이판 가스불 위에서도 고르게 익는 두툼한 자연석 구이판 주방·생활 09 09번 9번" aria-label="09번 자연석 돌 구이판 · 82,000원~ 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">09</span>
       <span class="thumb"><img src="store-grill.jpg" alt="09번 자연석 돌 구이판" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">09.</span> 자연석 돌 구이판</span>
+        <span class="title">자연석 돌 구이판</span>
         <span class="price">82,000원~</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/9884605361?itemId=29615597875&amp;vendorItemId=96517839866" target="_blank" rel="noopener noreferrer" data-num="10" data-cat="storage" data-q="국산 북카트 북선반 트롤리 책과 잡지를 세워 꽂아 두는 바퀴 달린 2단 국산 북카트 수납·선반 10 10번 10번" aria-label="10번 국산 북카트 북선반 트롤리 · 69,900원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">10</span>
       <span class="thumb"><img src="store-bookcart.jpg" alt="10번 국산 북카트 북선반 트롤리" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">10.</span> 국산 북카트 북선반 트롤리</span>
+        <span class="title">국산 북카트 북선반 트롤리</span>
         <span class="price">69,900원</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/9116479544?itemId=26814562718&amp;vendorItemId=96533328788" target="_blank" rel="noopener noreferrer" data-num="11" data-cat="kitchen" data-q="패딩 방풍커튼 현관문에 찍찍이로 붙이는 패딩 방풍커튼, 풀커버 100·120·150×220cm 주방·생활 11 11번 11번" aria-label="11번 패딩 방풍커튼 · 30,900원~ 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">11</span>
       <span class="thumb"><img src="store-windproof.jpg" alt="11번 패딩 방풍커튼" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">11.</span> 패딩 방풍커튼</span>
+        <span class="title">패딩 방풍커튼</span>
         <span class="price">30,900원~</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/9739131694?itemId=29148339801&amp;vendorItemId=96533390318" target="_blank" rel="noopener noreferrer" data-num="12" data-cat="kitchen" data-q="분리수거함 푸시도어 50l 슬림 22cm 국내생산 50l 푸시도어 분리수거함, 4가지 색상 주방·생활 12 12번 12번" aria-label="12번 분리수거함 푸시도어 50L · 27,480원~ 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">12</span>
       <span class="thumb"><img src="store-recyclebin.jpg" alt="12번 분리수거함 푸시도어 50L" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">12.</span> 분리수거함 푸시도어 50L</span>
+        <span class="title">분리수거함 푸시도어 50L</span>
         <span class="price">27,480원~</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/9889999669?itemId=29632648540&amp;vendorItemId=96533428086" target="_blank" rel="noopener noreferrer" data-num="13" data-cat="storage" data-q="종이 파티션 1세트 조립하면 3칸 126×123cm가 되는 가벼운 종이 가림막 파티션 수납·선반 13 13번 13번" aria-label="13번 종이 파티션 1세트 · 35,900원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">13</span>
       <span class="thumb"><img src="store-paperwall.jpg" alt="13번 종이 파티션" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">13.</span> 종이 파티션 1세트</span>
+        <span class="title">종이 파티션 1세트</span>
         <span class="price">35,900원</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/vp/products/8475220098?itemId=24525955793&amp;vendorItemId=96533458855" target="_blank" rel="noopener noreferrer" data-num="14" data-cat="kitchen" data-q="국내산 스텐 도마 ㄱ자형 490×300mm 포스코 스테인리스 도마, 실리콘 패드 2장 포함 주방·생활 14 14번 14번" aria-label="14번 국내산 스텐 도마 ㄱ자형 · 51,900원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">14</span>
       <span class="thumb"><img src="store-steelboard.jpg" alt="14번 국내산 스텐 도마" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">14.</span> 국내산 스텐 도마 ㄱ자형</span>
+        <span class="title">국내산 스텐 도마 ㄱ자형</span>
         <span class="price">51,900원</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
     <a class="item" href="https://www.coupang.com/np/search?q=%ED%82%A4%EB%B0%8D+2M+%EC%8B%A4%EB%A6%AC%EC%BD%98+%EB%AC%BC%EB%A7%89%EC%9D%B4+%EC%9A%95%EC%8B%A4+%EB%AC%BC%ED%8A%80%EA%B9%80%EB%B0%A9%EC%A7%80+%ED%99%94%EC%9E%A5%EC%8B%A4+%EB%AC%BC%EB%84%98%EC%B9%A8+%EB%B0%A9%EC%A7%80" target="_blank" rel="noopener noreferrer" data-num="15" data-cat="kitchen" data-q="2m 실리콘 물막이 원하는 길이로 잘라 붙이는 욕실·주방 물넘침 방지 실리콘 물막이 주방·생활 15 15번 15번" aria-label="15번 2M 실리콘 물막이 · 20,900원~ 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">15</span>
       <span class="thumb"><img src="store-waterguard.jpg" alt="15번 2M 실리콘 물막이" decoding="async" loading="lazy"></span>
       <span class="info">
-        <span class="title"><span class="num">15.</span> 2M 실리콘 물막이</span>
+        <span class="title">2M 실리콘 물막이</span>
         <span class="price">20,900원~</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
-    <a class="item" href="https://www.coupang.com/vp/products/9561619528?itemId=28534004817&amp;vendorItemId=96518312055" target="_blank" rel="noopener noreferrer" data-num="trolley" data-cat="storage" data-q="월넛우드 3단 대 트롤리 넓은 3단 상판에 손잡이와 바퀴를 더한 원목 트롤리 수납·선반" aria-label="월넛우드 3단 대 트롤리 · 158,400원 쿠팡에서 보기">
-      <span class="thumb"><img src="store-trolley3.jpg" alt="월넛우드 3단 대 트롤리" decoding="async" loading="lazy"></span>
+    <a class="item" href="https://www.coupang.com/vp/products/9561619528?itemId=28534004817&amp;vendorItemId=96518312055" target="_blank" rel="noopener noreferrer" data-num="16" data-cat="storage" data-q="월넛우드 3단 대 트롤리 넓은 3단 상판에 손잡이와 바퀴를 더한 원목 트롤리 수납·선반 16 16번 16번" aria-label="16번 월넛우드 3단 대 트롤리 · 158,400원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">16</span>
+      <span class="thumb"><img src="store-trolley3.jpg" alt="16번 월넛우드 3단 대 트롤리" decoding="async" loading="lazy"></span>
       <span class="info">
         <span class="title">월넛우드 3단 대 트롤리</span>
         <span class="price">158,400원</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
-    <a class="item" href="https://www.coupang.com/vp/products/8644840678?itemId=25091138722&amp;vendorItemId=96518304673" target="_blank" rel="noopener noreferrer" data-num="trolley" data-cat="storage" data-q="월넛우드 2단 중 트롤리 좁은 자리에도 들어가는 2단 원목 트롤리 수납·선반" aria-label="월넛우드 2단 중 트롤리 · 126,900원 쿠팡에서 보기">
-      <span class="thumb"><img src="store-trolley2.jpg" alt="월넛우드 2단 중 트롤리" decoding="async" loading="lazy"></span>
+    <a class="item" href="https://www.coupang.com/vp/products/8644840678?itemId=25091138722&amp;vendorItemId=96518304673" target="_blank" rel="noopener noreferrer" data-num="17" data-cat="storage" data-q="월넛우드 2단 중 트롤리 좁은 자리에도 들어가는 2단 원목 트롤리 수납·선반 17 17번 17번" aria-label="17번 월넛우드 2단 중 트롤리 · 126,900원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">17</span>
+      <span class="thumb"><img src="store-trolley2.jpg" alt="17번 월넛우드 2단 중 트롤리" decoding="async" loading="lazy"></span>
       <span class="info">
         <span class="title">월넛우드 2단 중 트롤리</span>
         <span class="price">126,900원</span>
       </span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </a>
-    <a class="item" href="https://www.coupang.com/vp/products/9884743603?itemId=29616072273&amp;vendorItemId=96518291599" target="_blank" rel="noopener noreferrer" data-num="trolley" data-cat="storage" data-q="플라스틱 피피 3단 특대 트롤리 물기 많은 주방에도 부담 없는 플라스틱 3단 대형 트롤리 수납·선반" aria-label="플라스틱 피피 3단 특대 트롤리 · 103,900원 쿠팡에서 보기">
-      <span class="thumb"><img src="store-pp3.jpg" alt="플라스틱 피피 3단 특대 트롤리" decoding="async" loading="lazy"></span>
+    <a class="item" href="https://www.coupang.com/vp/products/9884743603?itemId=29616072273&amp;vendorItemId=96518291599" target="_blank" rel="noopener noreferrer" data-num="18" data-cat="storage" data-q="플라스틱 피피 3단 특대 트롤리 물기 많은 주방에도 부담 없는 플라스틱 3단 대형 트롤리 수납·선반 18 18번 18번" aria-label="18번 플라스틱 피피 3단 특대 트롤리 · 103,900원 쿠팡에서 보기">
+      <span class="num-badge" aria-hidden="true">18</span>
+      <span class="thumb"><img src="store-pp3.jpg" alt="18번 플라스틱 피피 3단 특대 트롤리" decoding="async" loading="lazy"></span>
       <span class="info">
         <span class="title">플라스틱 피피 3단 특대 트롤리</span>
         <span class="price">103,900원</span>
