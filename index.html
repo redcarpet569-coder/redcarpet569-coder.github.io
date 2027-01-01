@@ -549,6 +549,30 @@ body {
   line-height: 1.5;
   color: var(--quiet);
 }
+.store-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.store-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.store-tag.tag-free { background: #EAF2FF; color: #1D5FD0; }
+.store-tag.tag-rocket { background: #E3F5EA; color: #147A43; }
+.store-tag.tag-partner { background: #FFE9F0; color: #D02F63; }
+@media (prefers-color-scheme: dark) {
+  .store-tag.tag-free { background: rgb(59 130 246 / .2); color: #A9CBFF; }
+  .store-tag.tag-rocket { background: rgb(34 197 94 / .18); color: #8DE6B4; }
+  .store-tag.tag-partner { background: rgb(244 63 94 / .2); color: #FFA8C0; }
+}
 .store-price-row {
   display: flex;
   align-items: baseline;
@@ -1270,16 +1294,18 @@ body {
         </svg>
         <div class="card-title-wrap">
           <h2 class="card-title">테크앤머니 스토어</h2>
-          <p class="card-meta">직접 선별한 생활용품 18선</p>
+          <p class="card-meta">생활용품 34가지</p>
         </div>
       </div>
-      <p class="card-body">테크앤머니가 직접 골라 쿠팡에서 판매하는 생활용품 스물세 가지입니다. 인스타그램 릴스에 나온 번호 그대로 01번~22번까지 찾을 수 있어요. 모두 무료배송이고, 사진을 누르면 크게 볼 수 있어요. 가격은 12월 31일 기준입니다.</p>
+      <p class="card-body">테크앤머니가 직접 골라 쿠팡에서 판매하는 생활용품과, 쿠팡 파트너스 제휴로 소개하는 인기 상품까지 모두 서른네 가지입니다. 인스타그램 릴스에 나온 번호 그대로 번호로 찾을 수 있어요. 모두 무료배송(로켓배송 포함)이고, 사진을 누르면 크게 볼 수 있어요. 가격은 2027년 1월 1일 기준이며, 일부 상품은 확인 날짜를 함께 적었어요.</p>
     </article>
 
+    <p class="notice" style="padding:0 6px 4px">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
     <div class="store-filter" role="group" aria-label="상품 분류">
-      <button class="filter-btn active" data-filter="all" aria-pressed="true">전체(18)</button>
-      <button class="filter-btn" data-filter="storage" aria-pressed="false">수납·선반(9)</button>
-      <button class="filter-btn" data-filter="kitchen" aria-pressed="false">주방·생활(9)</button>
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">전체(34)</button>
+      <button class="filter-btn" data-filter="storage" aria-pressed="false">수납·선반(12)</button>
+      <button class="filter-btn" data-filter="kitchen" aria-pressed="false">주방·생활(22)</button>
     </div>
 
     <div class="store-grid" id="store-grid">
@@ -1576,9 +1602,214 @@ body {
       </div>
       <a class="btn btn-key store-go" href="https://www.coupang.com/vp/products/9719339523?itemId=29085193684&amp;vendorItemId=96538158042" target="_blank" rel="noopener noreferrer" aria-label="22번 컴스 무선 미니 제트 에어건 스토어에서 보기">스토어에서 보기</a>
     </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-multipen.jpg" aria-label="23번 펜텔 슈퍼멀티8 샤프 멀티펜 세트 XPH803ST 사진 크게 보기"><img src="store-multipen.jpg" alt="23번 펜텔 슈퍼멀티8 샤프 멀티펜 세트 XPH803ST"></button>
+        <span class="store-num" aria-hidden="true">23번</span>
+      </div>
+      <h3 class="store-name">펜텔 슈퍼멀티8 샤프 멀티펜 세트 XPH803ST</h3>
+      <p class="store-line">클립을 돌려 2.0mm 샤프심·색연필·형광심 등 8가지 색을 골라 쓰고, 심은 리필로 교체하는 26년형 신형</p>
+      <div class="store-tags">
+        <span class="store-tag tag-free">무료배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">44,100원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWCscyWEfs" target="_blank" rel="noopener noreferrer" aria-label="23번 펜텔 슈퍼멀티8 샤프 멀티펜 세트 XPH803ST 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-telelens-grip.jpg" aria-label="25번 피지와이텍 아이폰17 프로맥스 레트로바 그립 망원렌즈 촬영 키트 사진 크게 보기"><img src="store-telelens-grip.jpg" alt="25번 피지와이텍 아이폰17 프로맥스 레트로바 그립 망원렌즈 촬영 키트"></button>
+        <span class="store-num" aria-hidden="true">25번</span>
+      </div>
+      <h3 class="store-name">피지와이텍 아이폰17 프로맥스 레트로바 그립 망원렌즈 촬영 키트</h3>
+      <p class="store-line">아이폰 17 Pro·Pro Max에 끼워 쓰는 촬영 그립 + 망원렌즈 키트 · 가격은 12월 16일 확인 기준</p>
+      <div class="store-tags">
+        <span class="store-tag tag-rocket">로켓배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">359,000원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWC5gcYTjo" target="_blank" rel="noopener noreferrer" aria-label="25번 피지와이텍 아이폰17 프로맥스 레트로바 그립 망원렌즈 촬영 키트 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-cheerdots.jpg" aria-label="26번 CheerDots2 치어닷2 분리형 다기능 무선마우스 5in1 에어마우스 사진 크게 보기"><img src="store-cheerdots.jpg" alt="26번 CheerDots2 치어닷2 분리형 다기능 무선마우스 5in1 에어마우스"></button>
+        <span class="store-num" aria-hidden="true">26번</span>
+      </div>
+      <h3 class="store-name">CheerDots2 치어닷2 분리형 다기능 무선마우스 5in1 에어마우스</h3>
+      <p class="store-line">분리해서 쓰는 5in1 무선 에어마우스, 금속 스크롤 휠·원형 터치패드형 다이얼 (검정·흰색) · 가격은 12월 26일 확인 기준</p>
+      <div class="store-tags">
+        <span class="store-tag tag-free">무료배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">58,000원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWCB5IAOsu" target="_blank" rel="noopener noreferrer" aria-label="26번 CheerDots2 치어닷2 분리형 다기능 무선마우스 5in1 에어마우스 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-popcornpen.jpg" aria-label="27번 동아 팝콘칼라펜 10종 세트 사진 크게 보기"><img src="store-popcornpen.jpg" alt="27번 동아 팝콘칼라펜 10종 세트"></button>
+        <span class="store-num" aria-hidden="true">27번</span>
+      </div>
+      <h3 class="store-name">동아 팝콘칼라펜 10종 세트</h3>
+      <p class="store-line">열을 가하면 그림이 팝콘처럼 부풀어 오르는 매직 칼라펜 10색 세트 · 가격은 12월 21일 확인 기준</p>
+      <div class="store-tags">
+        <span class="store-tag tag-free">무료배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">9,900원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWCTkXqaom" target="_blank" rel="noopener noreferrer" aria-label="27번 동아 팝콘칼라펜 10종 세트 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-standpouch.jpg" aria-label="28번 Equator 세워쓰는 삼각 스탠드필통 (1개, 회색) 사진 크게 보기"><img src="store-standpouch.jpg" alt="28번 Equator 세워쓰는 삼각 스탠드필통 (1개, 회색)"></button>
+        <span class="store-num" aria-hidden="true">28번</span>
+      </div>
+      <h3 class="store-name">Equator 세워쓰는 삼각 스탠드필통 (1개, 회색)</h3>
+      <p class="store-line">말랑한 실리콘 소재로 책상에 세워 쓰는 삼각 스탠드형 필통</p>
+      <div class="store-tags">
+        <span class="store-tag tag-rocket">로켓배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">10,850원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWCD5ELSE0" target="_blank" rel="noopener noreferrer" aria-label="28번 Equator 세워쓰는 삼각 스탠드필통 (1개, 회색) 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-charmera.jpg" aria-label="29번 코닥 차메라 키체인 디지털 카메라 + SD카드 세트 사진 크게 보기"><img src="store-charmera.jpg" alt="29번 코닥 차메라 키체인 디지털 카메라 + SD카드 세트"></button>
+        <span class="store-num" aria-hidden="true">29번</span>
+      </div>
+      <h3 class="store-name">코닥 차메라 키체인 디지털 카메라 + SD카드 세트</h3>
+      <p class="store-line">필름 카메라 감성의 레트로 키링 미니 디지털 카메라, 랜덤발송 + SD카드 세트</p>
+      <div class="store-tags">
+        <span class="store-tag tag-rocket">로켓배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">65,480원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWDc6qigZo" target="_blank" rel="noopener noreferrer" aria-label="29번 코닥 차메라 키체인 디지털 카메라 + SD카드 세트 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-nailprinter.jpg" aria-label="30번 코이즈미 디지털 네일 프린터 프리네일 KNP-N800P (핑크) 사진 크게 보기"><img src="store-nailprinter.jpg" alt="30번 코이즈미 디지털 네일 프린터 프리네일 KNP-N800P (핑크)"></button>
+        <span class="store-num" aria-hidden="true">30번</span>
+      </div>
+      <h3 class="store-name">코이즈미 디지털 네일 프린터 프리네일 KNP-N800P (핑크)</h3>
+      <p class="store-line">네일 아트를 인쇄하는 디지털 네일 프린터 본체, 핑크</p>
+      <div class="store-tags">
+        <span class="store-tag tag-free">무료배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">466,210원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWCHv8nxlc" target="_blank" rel="noopener noreferrer" aria-label="30번 코이즈미 디지털 네일 프린터 프리네일 KNP-N800P (핑크) 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-shoewasher.jpg" aria-label="31번 슈아르 운동화세탁기 사진 크게 보기"><img src="store-shoewasher.jpg" alt="31번 슈아르 운동화세탁기"></button>
+        <span class="store-num" aria-hidden="true">31번</span>
+      </div>
+      <h3 class="store-name">슈아르 운동화세탁기</h3>
+      <p class="store-line">운동화를 전용으로 세탁하는 가정용 미니 드럼 세척기</p>
+      <div class="store-tags">
+        <span class="store-tag tag-free">무료배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">139,000원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWCJAfyiSO" target="_blank" rel="noopener noreferrer" aria-label="31번 슈아르 운동화세탁기 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-catbox.jpg" aria-label="32번 고양이 사발 미끄럼 방지 초대형 반폐쇄 서랍형 화장실 사진 크게 보기"><img src="store-catbox.jpg" alt="32번 고양이 사발 미끄럼 방지 초대형 반폐쇄 서랍형 화장실"></button>
+        <span class="store-num" aria-hidden="true">32번</span>
+      </div>
+      <h3 class="store-name">고양이 사발 미끄럼 방지 초대형 반폐쇄 서랍형 화장실</h3>
+      <p class="store-line">계단형 출입구가 있는 하우스형 반폐쇄 고양이 화장실, 초대형·서랍형·미끄럼 방지</p>
+      <div class="store-tags">
+        <span class="store-tag tag-rocket">로켓배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">52,080원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWC68jog0W" target="_blank" rel="noopener noreferrer" aria-label="32번 고양이 사발 미끄럼 방지 초대형 반폐쇄 서랍형 화장실 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="storage">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-pegboard.jpg" aria-label="33번 스탠드형 타공판 페그보드 선반 정리대 사진 크게 보기"><img src="store-pegboard.jpg" alt="33번 스탠드형 타공판 페그보드 선반 정리대"></button>
+        <span class="store-num" aria-hidden="true">33번</span>
+      </div>
+      <h3 class="store-name">스탠드형 타공판 페그보드 선반 정리대</h3>
+      <p class="store-line">세워서 쓰는 스탠드형 타공판 선반·옷 행거·수납장</p>
+      <div class="store-tags">
+        <span class="store-tag tag-free">무료배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">92,700원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWCNcafzIi" target="_blank" rel="noopener noreferrer" aria-label="33번 스탠드형 타공판 페그보드 선반 정리대 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-dualwasher.jpg" aria-label="34번 더블퓨어 듀얼 미니세탁기 3L (USB C타입) 사진 크게 보기"><img src="store-dualwasher.jpg" alt="34번 더블퓨어 듀얼 미니세탁기 3L (USB C타입)"></button>
+        <span class="store-num" aria-hidden="true">34번</span>
+      </div>
+      <h3 class="store-name">더블퓨어 듀얼 미니세탁기 3L (USB C타입)</h3>
+      <p class="store-line">세탁조가 두 개로 나뉜 3L 듀얼 미니세탁기, USB C타입 충전 (속옷·양말용) · 가격은 12월 28일 확인 기준</p>
+      <div class="store-tags">
+        <span class="store-tag tag-free">무료배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">59,500원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWCPaN4wSq" target="_blank" rel="noopener noreferrer" aria-label="34번 더블퓨어 듀얼 미니세탁기 3L (USB C타입) 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
+
+    <article class="card store-card" data-cat="kitchen">
+      <div class="store-thumb">
+        <button class="store-photo" data-zoom="store-dishwasher.jpg" aria-label="35번 쿠쿠 마시멜로 식기세척기 3인용 CDW-BS0310TWE 사진 크게 보기"><img src="store-dishwasher.jpg" alt="35번 쿠쿠 마시멜로 식기세척기 3인용 CDW-BS0310TWE"></button>
+        <span class="store-num" aria-hidden="true">35번</span>
+      </div>
+      <h3 class="store-name">쿠쿠 마시멜로 식기세척기 3인용 CDW-BS0310TWE</h3>
+      <p class="store-line">물탱크 방식 무설치 · 75℃ 고온 열탕 살균 · 자동 문 열림 열풍 건조 · 7가지 세척 코스</p>
+      <div class="store-tags">
+        <span class="store-tag tag-rocket">로켓배송</span>
+        <span class="store-tag tag-partner">쿠팡 파트너스 제휴</span>
+      </div>
+      <div class="store-price-row">
+        <span class="store-price">264,000원</span>
+      </div>
+      <a class="btn btn-key store-go" href="https://link.coupang.com/a/jWCRtVStdk" target="_blank" rel="noopener noreferrer" aria-label="35번 쿠쿠 마시멜로 식기세척기 3인용 CDW-BS0310TWE 쿠팡에서 보기">쿠팡에서 보기</a>
+    </article>
     </div>
 
-    <p class="notice">가격과 재고는 쿠팡 사정에 따라 바뀔 수 있어요. 실제 가격은 「스토어에서 보기」를 눌러 쿠팡 상품 화면에서 확인해 주세요.</p>
+    <p class="notice">가격과 재고는 쿠팡 사정에 따라 바뀔 수 있어요. 실제 가격은 「스토어에서 보기」·「쿠팡에서 보기」를 눌러 쿠팡 상품 화면에서 확인해 주세요.</p>
+    <p class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
 </div>
 
